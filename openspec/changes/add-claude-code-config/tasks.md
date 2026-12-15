@@ -19,6 +19,10 @@
 
 - [x] 4.1 Add Neon setup steps to `README.md`; verify the variable names match `.mcp.json` and no value is included
 
+## 5. More MCP servers
+
+- [x] 5.1 Add the Context7 and mobile servers to `.mcp.json`; verify it parses, keeps Neon and Xcode and holds no literal secrets
+
 ## Workflow follow-up
 
 - Merge PR #1 before PR #2.

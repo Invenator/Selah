@@ -47,3 +47,10 @@ The Neon MCP connection SHALL be read-only and limited to one project.
 #### Scenario: Attempted write
 - **WHEN** Claude Code tries to modify data through the Neon MCP
 - **THEN** the write is not possible
+
+### Requirement: Shared MCP servers
+`.mcp.json` SHALL offer the Neon, Xcode, Context7 and mobile MCP servers.
+
+#### Scenario: Opening the repo
+- **WHEN** a developer starts Claude Code in the repo and approves the project servers
+- **THEN** all four servers are listed
