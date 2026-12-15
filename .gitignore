@@ -1,0 +1,18 @@
+# Claude Code local-only
+CLAUDE.local.md
+
+# Secrets and local environment
+.env*
+
+# Rust
+target/
+
+# Xcode
+xcuserdata/
+DerivedData/
+
+# Build output
+build/
+
+# macOS
+.DS_Store
