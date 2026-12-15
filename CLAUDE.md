@@ -11,6 +11,7 @@ Full design: `docs/ARCHITECTURE.md`. Decisions: `docs/decisions/`. App behaviour
 - Never commit `CLAUDE.local.md` or `.env*`.
 - Commits follow Conventional Commits: `type(scope): summary`. Types: feat, fix, docs, refactor, test, chore, ci, build. Scopes: core, domain, api, import, ios, android, ci, docs, claude.
 - Never push to `main`. Work on a short-lived branch and open a pull request.
+- Never delete branches, local or remote, including after a pull request is merged.
 
 ## Stack
 
