@@ -1,0 +1,21 @@
+# Tasks
+
+## 1. Settings and guard rails
+
+- [x] 1.1 Create branch `chore/claude-code-config` from `main`; verify `git log main..HEAD` is empty
+- [x] 1.2 Add `.claude/hooks/guard-push.sh`; verify by piping sample JSON that pushes to `main` and force pushes are blocked and a feature-branch push passes
+- [x] 1.3 Add `.claude/settings.json` with allow, deny, guard hook and rustfmt hook; verify it parses as JSON and the rustfmt hook formats a sample `.rs` file
+
+## 2. MCP servers
+
+- [x] 2.1 Add `.mcp.json` with Neon (read-only, project-scoped) and Xcode; verify it parses and contains no literal secrets
+
+## 3. Integration
+
+- [x] 3.1 Run the full check (cargo commands once a workspace exists) and `openspec validate add-claude-code-config`
+- [x] 3.2 Commit as `chore(claude): add shared settings and MCP config`, push, open a pull request
+
+## Workflow follow-up
+
+- After PR #1 merges, add `NEON_API_KEY` and `NEON_PROJECT_ID` setup steps to `README.md`.
+- Archive the change after review.
