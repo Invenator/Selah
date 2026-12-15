@@ -9,7 +9,7 @@ Two people build Selah with Claude Code, but the repo has no shared Claude Code 
 - Add `.claude/settings.json`: allowed commands, denied commands and hooks.
 - Add a hook script under `.claude/hooks/` that blocks pushes to `main`.
 - Add `.mcp.json` for the Neon and Xcode MCP servers, with secrets as `${VAR}` only.
-- Document the two environment variables in `README.md` (once it is on `main`).
+- Document the two environment variables in `README.md` (this branch is stacked on the docs branch from PR #1).
 
 ## Capabilities
 

@@ -15,7 +15,11 @@
 - [x] 3.1 Run the full check (cargo commands once a workspace exists) and `openspec validate add-claude-code-config`
 - [x] 3.2 Commit as `chore(claude): add shared settings and MCP config`, push, open a pull request
 
+## 4. Setup docs
+
+- [x] 4.1 Add Neon setup steps to `README.md`; verify the variable names match `.mcp.json` and no value is included
+
 ## Workflow follow-up
 
-- After PR #1 merges, add `NEON_API_KEY` and `NEON_PROJECT_ID` setup steps to `README.md`.
+- Merge PR #1 before PR #2.
 - Archive the change after review.

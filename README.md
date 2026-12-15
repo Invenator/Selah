@@ -28,6 +28,22 @@ This repo is public. Never commit secrets: no Neon connection string, no Apple o
 4. Install Claude Code and sign in with your own Claude account.
 5. Run `cargo test` at the repo root. It should pass.
 
+### Neon MCP (optional, for Claude Code)
+
+Claude Code reads the database through `.mcp.json`. The connection is read-only and limited to one project.
+
+1. In the [Neon Console](https://console.neon.tech), create an API key. Admins: switch to the organization, then **Settings** > **API keys**, and pick a project-scoped key. Others: profile menu > **Settings** > **API keys** (a personal key). The key is shown once.
+2. Copy the project ID from the project's **Settings** > **General** page.
+3. Set both as environment variables. On macOS, add these lines to `~/.zshrc` in a text editor:
+   ```
+   export NEON_API_KEY="your-key"
+   export NEON_PROJECT_ID="your-project-id"
+   ```
+   On Windows, add them under **Edit environment variables for your account**.
+4. Open a new terminal, start `claude` in the repo, approve the project's MCP servers, and check `/mcp`.
+
+Never put either value in a file inside the repo.
+
 ### iOS (Greatness, Mac only)
 
 1. Install Xcode (26.3 or later for the Xcode MCP server).
