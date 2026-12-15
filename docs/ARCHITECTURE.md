@@ -154,14 +154,7 @@ Greatness: Rust core and iOS. David: Android and the API.
 
 ## Risks
 
-| Risk | What we do |
-| --- | --- |
-| Rust-to-phone build setup eats days | Do it first, before any features |
-| WhatsApp formatting breaks the import tool | Test on at least three devotionals |
-| Rust is new to us | Small pull requests, Claude explains each one before merge |
-| Apple review slows over the holidays | Submit by Dec 21 |
-| A secret ends up in the public repo | Secrets only in Actions secrets; review every PR for keys |
-| Devotional text has no license | Log it, settle with the pastor after the beta |
+Open risks are tracked in [RISKS.md](RISKS.md).
 
 ## Open questions
 
