@@ -77,6 +77,17 @@ You can do steps 1 to 3 now. The build in step 4 needs a small working Rust func
 
 Commands marked as skills are created during setup; until they exist, use the cargo commands.
 
+## Shared core
+
+The logic both apps share is in `crates/core`. UniFFI writes the Swift and Kotlin code that calls it. Each app's build does this for you; to run it by hand from the repo root:
+
+```
+cargo build -p selah-core
+cargo run -p selah-core --features bindgen --bin uniffi-bindgen -- generate target/debug/libselah_core.dylib --language swift --no-format --out-dir target/bindings
+```
+
+Use `--language kotlin` for Android. The library file ends in `.dylib` on macOS, `.so` on Linux and `.dll` on Windows (where the name has no `lib` prefix).
+
 ## Working together
 
 - One short-lived branch per task, tracked as a GitHub issue.
