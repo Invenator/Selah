@@ -1,0 +1,74 @@
+# CLAUDE.md
+
+Selah (repo: github.com/Invenator/Selah). Church devotional app (iOS and Android). Two people build it with Claude Code: Greatness (Rust core, iOS) and David (Android, API). Target: private beta 2026-12-28.
+
+Full design: `docs/ARCHITECTURE.md`. Decisions: `docs/decisions/`. App behaviour specs: `openspec/`.
+
+## Hard rules
+
+- The repo is PUBLIC. Never write secrets, keys, tokens or connection strings into any file. Use environment variables or GitHub Actions secrets. In `.mcp.json` use `${VAR}` only.
+- Never touch the production Neon branch. Use a dev branch.
+- Never commit `CLAUDE.local.md` or `.env*`.
+- Commits follow Conventional Commits: `type(scope): summary`. Types: feat, fix, docs, refactor, test, chore, ci, build. Scopes: core, domain, api, import, ios, android, ci, docs, claude.
+- Never push to `main`. Work on a short-lived branch and open a pull request.
+
+## Stack
+
+- iOS: SwiftUI. Android: Jetpack Compose.
+- Shared core: Rust, exposed to Swift and Kotlin with UniFFI. Phone storage: SQLite.
+- API: Rust, Axum, AWS Lambda. Database: Postgres on Neon.
+- CI: GitHub Actions. Planning: OpenSpec.
+
+## Layout
+
+```
+crates/domain    shared data types (core and API)
+crates/core      phone logic, exposed to Swift and Kotlin
+crates/api       Axum server for AWS Lambda
+crates/import    converts WhatsApp text to Markdown, loads Postgres
+apps/ios         SwiftUI app
+apps/android     Compose app
+openspec/        specs and change proposals
+docs/decisions   one short note per decision
+```
+
+## Modularity rules
+
+1. Screens never call the network or the database. They call the core.
+2. Each new feature gets its own module, screen folder and API route.
+3. The core's public functions are a contract. Changing one needs the other person's review.
+4. A new dependency needs a one-line reason in the pull request.
+
+## Data model
+
+Tables: `authors`, `devotionals` (one per date, unique), `prayer_points`, `readings`. Body is Markdown. Store no Bible text: readings are references only. The key verse is KJV text.
+
+## Commands
+
+- Format: `cargo fmt --all`
+- Lint: `cargo clippy --all-targets -- -D warnings`
+- Test: `cargo test --workspace`
+- Full check: `/verify`. Release: `/ship-beta`.
+
+## Workflow
+
+- Use OpenSpec for any change bigger than a two-line fix: `/opsx:propose`, then `/opsx:apply`, then `/opsx:archive`.
+- Every task list ends with "run /verify".
+- Keep pull requests small. Explain each change in plain words in the PR description; the team is new to Rust.
+- Changes to this file, `.claude/rules/` or skills go in their own pull request.
+- Keep this file under 200 lines. Put area-specific rules in `.claude/rules/`.
+
+## Performance budgets
+
+Today's devotional on screen within 1 second of cold start. Download under 20 MB. Reading works fully offline after first sync. Measure on a mid-range Android phone.
+
+## Beta scope
+
+In: today's devotional, past devotionals, offline reading, daily reminder, share, text size, dark mode.
+Out: user accounts, payments, community features, server push, publishing dashboard, audio, full Bible reader.
+
+## Style
+
+- Explain Rust concepts simply when introducing them.
+- Be concise on specific asks. Give detail when asked for research.
+- Look: mid-premium and refined.
