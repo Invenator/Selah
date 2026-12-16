@@ -1,0 +1,94 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+}
+
+android {
+    namespace = "org.godsembassy.selah"
+    compileSdk {
+        version = release(36)
+    }
+    ndkVersion = "30.0.16248370"
+
+    defaultConfig {
+        applicationId = "org.godsembassy.selah"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            optimization {
+                enable = true
+                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            }
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        compose = true
+    }
+}
+
+dependencies {
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    testImplementation(libs.junit)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.junit)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation("net.java.dev.jna:jna:5.19.1@aar")
+}
+
+// Full path, because Android Studio opened from the Dock doesn't see your terminal's PATH
+val cargo = "${System.getProperty("user.home")}/.cargo/bin/cargo"
+// apps/android is two folders below the repo root
+val repoRoot = rootProject.projectDir.resolve("../..").canonicalFile
+// Generated files stay under build/, so Git never sees them
+val rustOut = layout.buildDirectory.dir("rustJniLibs").get().asFile.apply { mkdirs() }
+val bindingsOut = layout.buildDirectory.dir("generated/uniffi").get().asFile.apply { mkdirs() }
+
+// Builds the Rust core for the four phone CPU types
+val cargoNdk = tasks.register<Exec>("cargoNdk") {
+    workingDir = repoRoot
+    environment("ANDROID_NDK_HOME", androidComponents.sdkComponents.ndkDirectory.get().asFile.absolutePath)
+    commandLine(cargo, "ndk",
+        "-t", "arm64-v8a", "-t", "armeabi-v7a", "-t", "x86_64", "-t", "x86",
+        "-o", rustOut.absolutePath, "build", "--release", "-p", "selah-core")
+}
+
+// Generates the Kotlin code that calls the Rust functions
+val uniffiBindings = tasks.register<Exec>("uniffiBindings") {
+    dependsOn(cargoNdk)
+    workingDir = repoRoot
+    commandLine(cargo, "run", "-p", "selah-core", "--features", "bindgen", "--bin", "uniffi-bindgen", "--",
+        "generate", rustOut.resolve("arm64-v8a/libselah_core.so").absolutePath,
+        "--language", "kotlin", "--no-format", "--out-dir", bindingsOut.absolutePath)
+}
+
+// Every build runs the Rust steps first
+tasks.named("preBuild") { dependsOn(uniffiBindings) }
+
+// Adds the outputs to the app, using androidComponents as #5's design asks
+androidComponents {
+    onVariants { variant ->
+        variant.sources.jniLibs?.addStaticSourceDirectory(rustOut.absolutePath)
+        variant.sources.java?.addStaticSourceDirectory(bindingsOut.absolutePath)
+    }
+}
