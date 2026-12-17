@@ -8,10 +8,10 @@
 
 ## 2. iPhone app (Greatness)
 
-- [ ] 2.1 Add `apps/ios/build-core.sh`; verify it produces the XCFramework and Swift bindings and Git ignores them
-- [ ] 2.2 Add the SwiftUI app showing `greeting()`, minimum iOS 17.0; verify it builds in Xcode
-- [ ] 2.3 Run it on an iPhone simulator; verify with a screenshot that the core's text is shown
-- [ ] 2.4 Document the iOS steps in `README.md`; verify them on a fresh clone
+- [x] 2.1 Add `apps/ios/build-core.sh`; verify it produces the XCFramework and Swift bindings and Git ignores them
+- [x] 2.2 Add the SwiftUI app showing `greeting()`, minimum iOS 17.0; verify it builds in Xcode
+- [x] 2.3 Run it on an iPhone simulator; verify with a screenshot that the core's text is shown
+- [x] 2.4 Document the iOS steps in `README.md`; verify them on a fresh clone
 
 ## 3. Android app (David)
 
