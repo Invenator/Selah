@@ -46,12 +46,17 @@ Never put either value in a file inside the repo.
 
 ### iOS (Greatness, Mac only)
 
-1. Install Xcode (26.3 or later for the Xcode MCP server).
+1. Install Xcode 27 or later. The project file uses a format older versions cannot open.
 2. Add the iOS Rust targets:
    ```
    rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
    ```
-3. Open `apps/ios` in Xcode and run on a simulator.
+3. From the repo root, build the Rust core for iOS:
+   ```
+   ./apps/ios/build-core.sh
+   ```
+   Run it again after any change in `crates/core`.
+4. Open `apps/ios/Selah/Selah.xcodeproj`, pick an iPhone simulator and press Run.
 
 ### Android (David)
 
