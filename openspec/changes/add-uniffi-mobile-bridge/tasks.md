@@ -15,12 +15,12 @@
 
 ## 3. Android app (David)
 
-- [ ] 3.1 Install Android Studio, NDK r28 or later, the Android Rust targets and `cargo-ndk`; verify `cargo ndk --version` runs
-- [ ] 3.2 Add the Compose app in `apps/android` (minimum API 26, target 36); verify it builds
-- [ ] 3.3 Add the Gradle tasks that build the native libraries and Kotlin bindings, and add JNA; verify a clean build produces both without manual steps
-- [ ] 3.4 Show `greeting()` on screen; verify with an emulator screenshot
-- [ ] 3.5 Check the Play requirements; verify `zipalign -c -P 16 -v 4` passes on the APK and the target level is 36
-- [ ] 3.6 Document the Android steps in `README.md`; verify them on a fresh clone
+- [x] 3.1 Install Android Studio, NDK r28 or later, the Android Rust targets and `cargo-ndk`; verify `cargo ndk --version` runs
+- [x] 3.2 Add the Compose app in `apps/android` (minimum API 26, target 36); verify it builds
+- [x] 3.3 Add the Gradle tasks that build the native libraries and Kotlin bindings, and add JNA; verify a clean build produces both without manual steps
+- [x] 3.4 Show `greeting()` on screen; verify with an emulator screenshot
+- [x] 3.5 Check the Play requirements; verify `zipalign -c -P 16 -v 4` passes on the APK and the target level is 36
+- [x] 3.6 Document the Android steps in `README.md`; verify them on a fresh clone
 
 ## 4. Integration
 
