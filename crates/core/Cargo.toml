@@ -1,0 +1,22 @@
+[package]
+name = "selah-core"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+# cdylib: the library Android loads. staticlib: the library iOS links.
+# lib: lets Rust tests use it.
+crate-type = ["cdylib", "staticlib", "lib"]
+
+[features]
+# Turns on the tool that writes the Swift and Kotlin glue code.
+bindgen = ["uniffi/cli"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[dependencies]
+uniffi = "0.33"

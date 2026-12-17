@@ -2,9 +2,9 @@
 
 ## 1. Shared core (Greatness, David reviews)
 
-- [ ] 1.1 Add the Cargo workspace and `crates/core` (package `selah-core`); verify `cargo test --workspace` runs
-- [ ] 1.2 Add UniFFI, `greeting()` with a unit test and the `uniffi-bindgen` binary; verify Swift and Kotlin bindings both generate from the Mac build of the library
-- [ ] 1.3 Document the core commands in `README.md`; verify they run as written
+- [x] 1.1 Add the Cargo workspace and `crates/core` (package `selah-core`); verify `cargo test --workspace` runs
+- [x] 1.2 Add UniFFI, `greeting()` with a unit test and the `uniffi-bindgen` binary; verify Swift and Kotlin bindings both generate from the Mac build of the library
+- [x] 1.3 Document the core commands in `README.md`; verify they run as written
 
 ## 2. iPhone app (Greatness)
 
