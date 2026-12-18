@@ -8,7 +8,7 @@ Design notes for Selah. This is **not** the app's UI code. App screens live in `
 | --- | --- |
 | `design/brand/brand-notes.md` (this repo) | Church colours, fonts, tone and where we found them. Facts from the church's public site. |
 | `design/` (this repo, later) | The design sheet from design lock: colours, type, spacing. Both apps build from it. |
-| `selah-design-private` (separate private repo) | Raw inspiration: screenshots of other apps, church site captures, church logo files. |
+| `Selah--design-private` (separate private repo) | Raw inspiration: screenshots of other apps, church site captures, church logo files. |
 
 ## Why the raw files are in a private repo
 
@@ -21,7 +21,7 @@ Rule for everyone, including agents: take the idea, not the artwork. Never reuse
 Clone it next to this repo (not inside it):
 
 ```
-git clone git@github.com:Invenator/selah-design-private.git
+git clone git@github.com:Invenator/Selah--design-private.git
 ```
 
 Its README has the filing rules for new screenshots. Mockups are generated from both repos.
