@@ -7,4 +7,4 @@
 
 - [x] 2.1 Confirm `CLAUDE.md` is still under 200 lines and the current branch name follows the new format.
 - [x] 2.2 Run /verify.
-- [ ] 2.3 Commit (`docs(claude): ...`), push `greatness/docs/branch-naming`, open a pull request into `main` with a plain-words description.
+- [x] 2.3 Commit (`docs(claude): ...`), push `greatness/docs/branch-naming`, open a pull request into `main` with a plain-words description.
