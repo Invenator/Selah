@@ -32,7 +32,12 @@ apps/ios         SwiftUI app
 apps/android     Compose app
 openspec/        specs and change proposals
 docs/decisions   one short note per decision
+design/          church brand notes and design sheet (not app code); rules in design/README.md
 ```
+
+## Related repo
+
+UI inspiration and raw church material live in the private repo `Invenator/Selah--design-private`, cloned next to this one (`../Selah--design-private`). Never copy its third-party screenshots or church assets into this public repo. Take the idea, not the artwork.
 
 ## Modularity rules
 
