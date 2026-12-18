@@ -60,15 +60,19 @@ Never put either value in a file inside the repo.
 
 ### Android (David)
 
-1. Install Android Studio.
-2. In Android Studio's SDK Manager, install the NDK.
-3. Add the Android Rust targets:
+1. Install Android Studio, then the NDK (r28 or later) from **SDK Manager** > **SDK Tools**. The project pins version `30.0.16248370` in `app/build.gradle.kts`; tick **Show Package Details** to pick it.
+2. Update Rust and add the Android targets:
    ```
+   rustup update
    rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
    ```
-4. Open `apps/android` in Android Studio and run on an emulator or a phone.
+3. Install `cargo-ndk`:
+   ```
+   cargo install cargo-ndk
+   ```
+4. Open `apps/android` (not the repo root) in Android Studio and press Run. Gradle builds the Rust core and the Kotlin bindings automatically.
 
-You can do steps 1 to 3 now. The build in step 4 needs a small working Rust function pushed to the repo first.
+Note: Gradle calls cargo at `~/.cargo/bin/cargo`, so Rust must be installed with rustup.
 
 ## Commands
 
