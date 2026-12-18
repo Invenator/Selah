@@ -150,7 +150,7 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 | Dec 22-27 | Fixes |
 | Dec 28 | Private beta |
 
-**Dec 13 gate: passed.** (Confirmed 2026-12-18.) a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after Dec 28. Feature scope stays the same.
+**Dec 13 gate: passed** (confirmed 2026-12-18). The test: a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after Dec 28. Feature scope stays the same.
 
 ## Ownership (proposed, David to confirm)
 
