@@ -55,6 +55,7 @@ Tables: `authors`, `devotionals` (one per date, unique), `prayer_points`, `readi
 
 - Use OpenSpec for any change bigger than a two-line fix: `/opsx:propose`, then `/opsx:apply`, then `/opsx:archive`.
 - Every task list ends with "run /verify".
+- Name new branches `<name>/<type>/<short-topic>`: name is `greatness` or `david`, type is a commit type. Example: `david/feat/android-greeting`. Old branches keep their names.
 - Keep pull requests small. Explain each change in plain words in the PR description; the team is new to Rust.
 - Changes to this file, `.claude/rules/` or skills go in their own pull request.
 - Keep this file under 200 lines. Put area-specific rules in `.claude/rules/`.
