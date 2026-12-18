@@ -1,6 +1,6 @@
 # 0002. Conventional Commits linter
 
-Date: 2026-12-12. Status: PROPOSED, not yet confirmed. Tool not verified.
+Date: 2026-12-12. Status: PROPOSED, not yet confirmed. Tool not verified. As of 2026-12-18 no CI exists in the repo.
 
 **Decision needed:** which tool fails a pull request when a commit message breaks Conventional Commits.
 

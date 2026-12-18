@@ -2,7 +2,7 @@
 
 Repo: https://github.com/Invenator/Selah
 
-Status: first draft, 2026-12-12. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
+Status: updated 2026-12-18. Only `crates/core` exists so far, with the iOS and Android starter apps. `crates/domain`, `crates/api` and `crates/import` are planned, not yet created, and there is no `.github/` folder (so no CI) yet. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
 
 ## Summary
 
@@ -37,23 +37,25 @@ SwiftUI app ----\
 Compose app ----/                   |
                                     +--> HTTPS --> crates/api (Lambda) --> Postgres (Neon)
 
-crates/import: pastor's WhatsApp text --> Markdown --> Postgres
-crates/domain: shared types used by core and api
+crates/import: pastor's WhatsApp text --> Markdown --> Postgres   (planned)
+crates/domain: shared types used by core and api                  (planned)
 ```
+
+David's Android setup is finished. Today the apps call `crates/core` only. The API, Neon database, SQLite storage and sync are planned, not built.
 
 ## Repo layout
 
 ```
-crates/domain    shared data types (core and API)
-crates/core      phone logic, exposed to Swift and Kotlin
-crates/api       Axum server for AWS Lambda
-crates/import    converts the pastor's WhatsApp text and loads Postgres
-apps/ios         SwiftUI app
-apps/android     Compose app
-openspec/        specs and change proposals
-docs/decisions   one short note per decision
-.claude/         shared rules and skills
-.github/         CI workflows
+crates/domain    shared data types (core and API)          planned
+crates/core      phone logic, exposed to Swift and Kotlin  exists
+crates/api       Axum server for AWS Lambda                planned
+crates/import    converts the pastor's WhatsApp text and loads Postgres   planned
+apps/ios         SwiftUI app                               exists (starter)
+apps/android     Compose app                               exists (starter)
+openspec/        specs and change proposals                exists
+docs/            this file, RISKS.md, decisions/           exists
+.claude/         shared settings and hooks (rules and skills not yet) exists
+.github/         CI workflows                              planned
 ```
 
 ## Modularity rules
@@ -110,6 +112,8 @@ The repo is public.
 
 ## CI
 
+Planned, not yet set up: there is no `.github/` folder, so nothing runs on pull requests today. Run the checks by hand with the commands in the README.
+
 | Check | Runs on | When |
 | --- | --- | --- |
 | Rust format, lint (`clippy`), tests | Linux | Every pull request |
@@ -146,7 +150,7 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 | Dec 22-27 | Fixes |
 | Dec 28 | Private beta |
 
-**Dec 13 gate:** a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after Dec 28. Feature scope stays the same.
+**Dec 13 gate: passed** (confirmed 2026-12-18). The test: a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after Dec 28. Feature scope stays the same.
 
 ## Ownership (proposed, David to confirm)
 
@@ -161,4 +165,3 @@ Open risks are tracked in [RISKS.md](RISKS.md).
 - Code license: MIT or Apache-2.0 (see `docs/decisions/0003-code-license.md`).
 - Devotional text: who holds the copyright, and how is it licensed? Ask the pastor, after the beta.
 - Pastor: how simple must his publishing dashboard be? How many days ahead does he write?
-- Will David's Android environment be ready for Dec 13?

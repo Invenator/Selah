@@ -2,7 +2,7 @@
 
 Selah is a daily devotional app (sample branding: "God's Embassy | Daily Devotional"). A mobile app for iOS and Android that puts the pastor's daily devotionals in one place. Native screens (SwiftUI, Jetpack Compose) over one shared Rust core.
 
-Status: pre-beta. Target: private beta on 2026-12-28.
+Status: pre-beta (2026-12-18). The shared Rust core (`crates/core`) and starter iOS and Android apps exist. The API, database, import tool and CI are planned, not built. Target: private beta on 2026-12-28.
 
 Architecture and rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Decisions: [docs/decisions/](docs/decisions/).
 
@@ -84,7 +84,7 @@ Note: Gradle calls cargo at `~/.cargo/bin/cargo`, so Rust must be installed with
 | Everything, both apps | `/verify` (Claude Code skill) |
 | Release checklist | `/ship-beta` (Claude Code skill) |
 
-Commands marked as skills are created during setup; until they exist, use the cargo commands.
+The `/verify` and `/ship-beta` skills do not exist yet; use the cargo commands. There is no CI yet, so run these checks yourself before opening a pull request.
 
 ## Shared core
 
@@ -102,7 +102,7 @@ Use `--language kotlin` for Android. The library file ends in `.dylib` on macOS,
 - One short-lived branch per task, tracked as a GitHub issue.
 - Every change goes through a pull request the other person reviews.
 - Changes to `CLAUDE.md`, `.claude/rules/` or skills get their own pull request.
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(core): add today's devotional lookup`. CI rejects bad messages.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(core): add today's devotional lookup`. A commit-message check in CI is planned ([decision 0002](docs/decisions/0002-commit-lint-tool.md)); until it exists, follow the format by hand.
 - A new dependency needs a one-line reason in the pull request.
 - Planning: OpenSpec. Run `/opsx:propose`, then `/opsx:apply`, then `/opsx:archive`. Two-line fixes skip the proposal.
 
