@@ -12,6 +12,7 @@ Full design: `docs/ARCHITECTURE.md`. Decisions: `docs/decisions/`. App behaviour
 - Commits follow Conventional Commits: `type(scope): summary`. Types: feat, fix, docs, refactor, test, chore, ci, build. Scopes: core, domain, api, import, ios, android, ci, docs, claude.
 - Never push to `main`. Work on a short-lived branch and open a pull request.
 - Never delete branches, local or remote, including after a pull request is merged.
+- Commits and pull request bodies carry no `Co-Authored-By`, "Requested by" or other attribution lines. They go out under the person's GitHub login (Invenator).
 
 ## Stack
 
