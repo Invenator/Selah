@@ -97,6 +97,18 @@ cargo run -p selah-core --features bindgen --bin uniffi-bindgen -- generate targ
 
 Use `--language kotlin` for Android. The library file ends in `.dylib` on macOS, `.so` on Linux and `.dll` on Windows (where the name has no `lib` prefix).
 
+## Design repo (private)
+
+UI inspiration and raw church brand material live in a separate private repo, [Selah--design-private](https://github.com/Invenator/Selah--design-private). It holds screenshots of other apps and church logo files, which must not be published here. This repo keeps only the safe results in `design/` (brand notes, later the design sheet).
+
+Clone it next to this repo, not inside it (needs access; ask Greatness):
+
+```
+git clone git@github.com:Invenator/Selah--design-private.git
+```
+
+Its README has the filing rules. Take the idea, not the artwork: never reuse another app's icons, images or wording in Selah.
+
 ## Working together
 
 - One short-lived branch per task, tracked as a GitHub issue.
