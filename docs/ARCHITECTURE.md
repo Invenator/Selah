@@ -41,7 +41,7 @@ crates/import: pastor's WhatsApp text --> Markdown --> Postgres   (planned)
 crates/domain: shared types used by core and api                  (planned)
 ```
 
-Today the apps call `crates/core` only. The API, Neon database, SQLite storage and sync are planned, not built.
+David's Android setup is finished. Today the apps call `crates/core` only. The API, Neon database, SQLite storage and sync are planned, not built.
 
 ## Repo layout
 
@@ -150,7 +150,7 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 | Dec 22-27 | Fixes |
 | Dec 28 | Private beta |
 
-**Dec 13 gate** (the bridge code is in the repo; the result on a device is not recorded here, so add it when known): a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after Dec 28. Feature scope stays the same.
+**Dec 13 gate: passed.** (Confirmed 2026-12-18.) a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after Dec 28. Feature scope stays the same.
 
 ## Ownership (proposed, David to confirm)
 
@@ -165,4 +165,3 @@ Open risks are tracked in [RISKS.md](RISKS.md).
 - Code license: MIT or Apache-2.0 (see `docs/decisions/0003-code-license.md`).
 - Devotional text: who holds the copyright, and how is it licensed? Ask the pastor, after the beta.
 - Pastor: how simple must his publishing dashboard be? How many days ahead does he write?
-- Has the Dec 13 gate passed on both iPhone and Android? Record the result and date here.
