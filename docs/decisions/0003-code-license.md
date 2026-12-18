@@ -1,6 +1,6 @@
 # 0003. Code license
 
-Date: 2026-12-12. Status: OPEN.
+Date: 2026-12-12. Status: OPEN. As of 2026-12-18 the repo is public with no LICENSE file.
 
 **Decision needed:** MIT or Apache-2.0 for the code in this public repo.
 
