@@ -1,0 +1,247 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T04:53:00Z"
+ },
+ "title": "Selah – Embassy Gold",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "ios",
+   "name": "iOS"
+  },
+  {
+   "id": "android",
+   "name": "Android"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 874,
+   "title": "Cover",
+   "page": "ios"
+  },
+  "Prototype.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 402,
+   "h": 874,
+   "title": "Live prototype (press Play)",
+   "is_interactive": true,
+   "radius": 56,
+   "page": "ios"
+  },
+  "FlowMap.dc.html": {
+   "x": 0,
+   "y": 994,
+   "w": 1840,
+   "h": 1220,
+   "title": "Flow map",
+   "page": "ios"
+  },
+  "Today.dc.html": {
+   "x": 0,
+   "y": 2334,
+   "w": 1462,
+   "h": 1260,
+   "title": "Today",
+   "page": "ios"
+  },
+  "Past.dc.html": {
+   "x": 0,
+   "y": 3714,
+   "w": 1462,
+   "h": 1260,
+   "title": "Past devotionals",
+   "page": "ios"
+  },
+  "Reader.dc.html": {
+   "x": 0,
+   "y": 5094,
+   "w": 1928,
+   "h": 1260,
+   "title": "Reader and text size",
+   "page": "ios"
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 6474,
+   "w": 996,
+   "h": 1260,
+   "title": "Settings",
+   "page": "ios"
+  },
+  "Share.dc.html": {
+   "x": 0,
+   "y": 7854,
+   "w": 1462,
+   "h": 1260,
+   "title": "Share",
+   "page": "ios"
+  },
+  "Reminder.dc.html": {
+   "x": 0,
+   "y": 9234,
+   "w": 1462,
+   "h": 1260,
+   "title": "Reminder permission",
+   "page": "ios"
+  },
+  "States.dc.html": {
+   "x": 0,
+   "y": 10614,
+   "w": 2394,
+   "h": 1260,
+   "title": "First open and other states",
+   "page": "ios"
+  },
+  "Tokens.dc.html": {
+   "x": 0,
+   "y": 11994,
+   "w": 1440,
+   "h": 1720,
+   "title": "Colours, type and notes",
+   "page": "ios"
+  },
+  "Android-Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Cover, Android",
+   "page": "android"
+  },
+  "AndroidPrototype.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 412,
+   "h": 915,
+   "title": "Live prototype, Android (press Play)",
+   "is_interactive": true,
+   "radius": 40,
+   "page": "android"
+  },
+  "Android-FlowMap.dc.html": {
+   "x": 0,
+   "y": 1035,
+   "w": 1880,
+   "h": 1300,
+   "title": "Flow map, Android",
+   "page": "android"
+  },
+  "Android-Today.dc.html": {
+   "x": 0,
+   "y": 2455,
+   "w": 1492,
+   "h": 1300,
+   "title": "Android: Today",
+   "page": "android"
+  },
+  "Android-Past.dc.html": {
+   "x": 0,
+   "y": 3875,
+   "w": 1492,
+   "h": 1300,
+   "title": "Android: Past devotionals",
+   "page": "android"
+  },
+  "Android-Reader.dc.html": {
+   "x": 0,
+   "y": 5295,
+   "w": 1492,
+   "h": 1300,
+   "title": "Android: Reader",
+   "page": "android"
+  },
+  "Android-Text.dc.html": {
+   "x": 0,
+   "y": 6715,
+   "w": 1968,
+   "h": 1300,
+   "title": "Android: Text size",
+   "page": "android"
+  },
+  "Android-Settings.dc.html": {
+   "x": 0,
+   "y": 8135,
+   "w": 1492,
+   "h": 1300,
+   "title": "Android: Settings",
+   "page": "android"
+  },
+  "Android-Share.dc.html": {
+   "x": 0,
+   "y": 9555,
+   "w": 1492,
+   "h": 1300,
+   "title": "Android: Share",
+   "page": "android"
+  },
+  "Android-Reminder.dc.html": {
+   "x": 0,
+   "y": 10975,
+   "w": 1492,
+   "h": 1300,
+   "title": "Android: Reminder permission",
+   "page": "android"
+  },
+  "Android-States.dc.html": {
+   "x": 0,
+   "y": 12395,
+   "w": 2444,
+   "h": 1300,
+   "title": "Android: First open and states",
+   "page": "android"
+  },
+  "Android-Compare.dc.html": {
+   "x": 0,
+   "y": 13815,
+   "w": 2882,
+   "h": 1420,
+   "title": "iPhone and Android compared",
+   "page": "android"
+  },
+  "Android-Tokens.dc.html": {
+   "x": 0,
+   "y": 15355,
+   "w": 1440,
+   "h": 1180,
+   "title": "Token changes for Android",
+   "page": "android"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Prototype.dc.html",
+  "FlowMap.dc.html",
+  "Today.dc.html",
+  "Past.dc.html",
+  "Reader.dc.html",
+  "Settings.dc.html",
+  "Share.dc.html",
+  "Reminder.dc.html",
+  "States.dc.html",
+  "Tokens.dc.html",
+  "Android-Main.dc.html",
+  "AndroidPrototype.dc.html",
+  "Android-FlowMap.dc.html",
+  "Android-Today.dc.html",
+  "Android-Past.dc.html",
+  "Android-Reader.dc.html",
+  "Android-Text.dc.html",
+  "Android-Settings.dc.html",
+  "Android-Share.dc.html",
+  "Android-Reminder.dc.html",
+  "Android-States.dc.html",
+  "Android-Compare.dc.html",
+  "Android-Tokens.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

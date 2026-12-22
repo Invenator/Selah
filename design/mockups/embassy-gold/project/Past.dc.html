@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Past devotionals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div style="width: 1462px; height: 1260px; box-sizing: border-box; padding: 64px; background: #ECE8E0; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Epilogue', system-ui, sans-serif; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.015em; color: #1A1712">2 · Past devotionals</h2>
+<p style="margin: 0; max-width: 900px; font-family: 'Poppins', system-ui, sans-serif; font-size: 18px; line-height: 27px; color: #4A443A">Every earlier devotional, newest first, grouped by month. Tap one to read it. Titles before 18 December are placeholders for this mockup.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #1B1A17, 0 28px 60px rgba(27,26,23,0.28)">
+<dc-import name="Prototype" screen="past" hint-size="402px,874px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3D372D"><b style="font-weight: 600; color: #1A1712">Light.</b> Each row shows the date, the title and the key verse. Today's is marked in gold.</figcaption>
+</figure>
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #1B1A17, 0 28px 60px rgba(27,26,23,0.28)">
+<dc-import name="Prototype" screen="past" dark="true" hint-size="402px,874px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3D372D"><b style="font-weight: 600; color: #1A1712">Dark.</b> The list in dark mode. Everything here is saved on the phone and opens without a connection.</figcaption>
+</figure>
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #1B1A17, 0 28px 60px rgba(27,26,23,0.28)">
+<dc-import name="Prototype" screen="past" sheet="month" hint-size="402px,874px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3D372D"><b style="font-weight: 600; color: #1A1712">Calendar.</b> The calendar button jumps straight to any date. Dots mark days that have a devotional.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1462,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
