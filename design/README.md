@@ -8,6 +8,7 @@ Design notes for Selah. This is **not** the app's UI code. App screens live in `
 | --- | --- |
 | `design/brand/brand-notes.md` (this repo) | Church colours, fonts, tone and where we found them. Facts from the church's public site. |
 | `design/` (this repo, later) | The design sheet from design lock: colours, type, spacing. Both apps build from it. |
+| `design/mockups/` (this repo) | Mockups of each proposed theme, iPhone and Android, with the source that builds them. |
 | `Selah--design-private` (separate private repo) | Raw inspiration: screenshots of other apps, church site captures, church logo files. |
 
 ## Why the raw files are in a private repo

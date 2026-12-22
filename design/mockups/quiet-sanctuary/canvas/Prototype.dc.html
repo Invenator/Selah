@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Selah prototype, Quiet Sanctuary, iOS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: {{fUi}}; -webkit-font-smoothing: antialiased; transition: background 220ms ease-out">
+<sc-if value="{{mToday}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; visibility: {{dToday}}">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 104px; z-index: 10; background: {{t.bar}}; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid {{todayHair}}; transition: border-color 220ms ease-out">
+<div style="position: absolute; left: 16px; right: 16px; top: 54px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: 8px; align-items: center; min-width: 100px"><span style="display: inline-flex; align-items: flex-start; gap: 3px; padding-left: 8px"><span style="font-family: {{fRead}}; font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: 0.01em; color: {{t.ink}}">Selah</span><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; margin-top: 6px; background: #FFD700"></span></span></div>
+<div style="flex: 1; min-width: 0; text-align: center; padding: 0 4px"><span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: {{fRead}}; font-size: 17px; font-weight: 400; color: {{t.ink}}; opacity: 0; transition: opacity 220ms ease-out"></span></div>
+<div style="display: flex; gap: 8px; align-items: center; min-width: 100px; justify-content: flex-end"><button aria-label="Text and appearance" onClick="{{openAa}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}}; font-family: {{fRead}}; font-size: 18px; font-weight: 400">Aa</button><button aria-label="Share" onClick="{{openShare}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}};"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/></svg></button></div>
+</div>
+</div>
+<div ref="{{setTodayEl}}" onScroll="{{onTodayScroll}}" style="position: absolute; inset: 0; overflow-y: auto; padding-top: 104px; box-sizing: border-box">
+<sc-if value="{{isOffline}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin: 0 24px; padding: 12px 0; border-bottom: 1px solid {{t.hair}}; display: flex; gap: 10px; align-items: center; color: {{t.muted}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M8.5 13.5a5 5 0 0 1 7 0M5 10a10 10 0 0 1 4-2.3M14.5 7.6A10 10 0 0 1 19 10M12 17.5h.01"/></svg><span style="font-family: {{fUi}}; font-size: 12px; line-height: 18px">Offline. Everything saved on this phone still opens.</span></div>
+</sc-if>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; padding: 12px 24px 0">{{todayCaps}}</p>
+<div role="group" aria-label="This week" style="margin: 14px 12px 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+<sc-for list="{{week}}" as="d" hint-placeholder-count="7"><button aria-label="{{d.aria}}" aria-current="{{d.cur}}" disabled="{{d.disabled}}" onClick="{{d.pick}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; min-height: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; opacity: {{d.opacity}}; cursor: {{d.cursor}}"><span style="font-family: {{fUi}}; font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: 0.12em; color: {{t.muted}}">{{d.letter}}</span><span style="font-family: {{fRead}}; font-size: 19px; line-height: 26px; font-weight: {{d.weight}}; color: {{d.color}}">{{d.num}}</span><span style="width: 5px; height: 5px; border-radius: 3px; background: {{d.dot}}"></span></button></sc-for>
+</div>
+<div style="margin: 16px 24px 40px; height: 1px; background: {{t.hair}}"></div>
+<sc-if value="{{todayNormal}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 24px">
+<h1 style="margin: 0; font-family: {{fRead}}; font-weight: 300; font-size: {{fs.title}}px; line-height: {{fs.titleLh}}px; letter-spacing: -0.012em; color: {{t.ink}}">{{td.title}}</h1>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; margin-top: 12px">GOD'S EMBASSY | DAILY DEVOTIONAL</p>
+<section aria-label="Key verse" style="margin-top: 44px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}};">KEY VERSE</p>
+<p style="margin: 16px 0 0; max-width: 334px; font-family: {{fRead}}; font-style: italic; font-weight: 400; font-size: {{fs.verse}}px; line-height: {{fs.verseLh}}px; color: {{t.ink}}">{{td.verse}}</p>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; margin-top: 16px">{{td.refCaps}}</p>
+</section>
+<sc-if value="{{td.full}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 48px; padding-top: 40px; border-top: 1px solid {{t.hair}}">
+<sc-for list="{{td.blocks}}" as="blk" hint-placeholder-count="6">
+<sc-if value="{{blk.isP}}" hint-placeholder-val="{{ true }}"><p style="margin: {{blk.mt}}px 0 0; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.ink}}"><sc-for list="{{blk.parts}}" as="pt" hint-placeholder-count="1"><sc-if value="{{pt.b}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 600">{{pt.t}}</b></sc-if><sc-if value="{{pt.r}}" hint-placeholder-val="{{ true }}">{{pt.t}}</sc-if></sc-for></p></sc-if>
+<sc-if value="{{blk.isLi}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 16px; display: flex; gap: 12px"><span style="flex: 0 0 auto; min-width: 18px; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.muted}}">{{blk.n}}.</span><p style="margin: 0; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.ink}}"><sc-for list="{{blk.parts}}" as="pt" hint-placeholder-count="1"><sc-if value="{{pt.b}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 600">{{pt.t}}</b></sc-if><sc-if value="{{pt.r}}" hint-placeholder-val="{{ true }}">{{pt.t}}</sc-if></sc-for></p></div></sc-if>
+</sc-for>
+</div>
+<div data-anchor="readings" style="margin-top: 48px; padding-top: 40px; border-top: 1px solid {{t.hair}}">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}};">READINGS</p>
+<p style="margin: 12px 0 0; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.ink}}">{{td.readLine}}</p>
+</div>
+<section data-anchor="prayer" aria-label="Prayer" style="margin-top: 48px; padding-top: 56px; border-top: 1px solid {{t.hair}}; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}};">PRAYER</p>
+<ol style="margin: 40px 0 0; padding: 0; list-style: none; max-width: 320px; display: flex; flex-direction: column; gap: 44px">
+<sc-for list="{{td.prayer}}" as="pp" hint-placeholder-count="5"><li style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-family: {{fUi}}; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}">{{pp.n}}</span><span style="font-family: {{fRead}}; font-size: {{fs.prayer}}px; line-height: {{fs.prayerLh}}px; color: {{t.ink}}">{{pp.t}}</span></li></sc-for>
+</ol>
+</section>
+<div style="margin-top: 64px; padding-top: 56px; border-top: 1px solid {{t.hair}}; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; max-width: 320px; font-family: {{fRead}}; font-style: italic; font-size: {{fs.verse}}px; line-height: {{fs.verseLh}}px; color: {{t.ink}}">{{td.blessing}}</p>
+<p style="margin: 32px 0 0; font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Pastor Bod</p>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; margin-top: 6px">GOD'S EMBASSY</p>
+</div>
+</sc-if>
+<sc-if value="{{td.placeholder}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid {{t.hair}}; font-family: {{fUi}}; font-size: 13px; line-height: 20px; color: {{t.muted}}">Placeholder for the mockup. This date's full devotional, readings and prayer points will come from the church's archive.</p>
+</sc-if>
+<div style="height: 150px"></div>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 72px 36px 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}};">FRIDAY, DECEMBER 18</p>
+<p style="margin: 20px 0 0; font-family: {{fRead}}; font-size: 28px; line-height: 34px; font-weight: 300; color: {{t.ink}}">Today's devotional isn't here yet</p>
+<p style="margin: 16px 0 0; max-width: 300px; font-family: {{fRead}}; font-size: 17px; line-height: 27px; color: {{t.muted}}">It will appear here as soon as it is published. Yesterday's is ready to read.</p>
+<button onClick="{{openYesterday}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; margin-top: 32px; height: 48px; padding: 0 24px; border-radius: 12px; box-sizing: border-box; border: 1px solid {{t.acc}}; font-family: {{fUi}}; font-size: 15px; font-weight: 500; color: {{t.acc}}">Read yesterday's devotional</button>
+</div>
+</sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 72px 36px 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; font-family: {{fRead}}; font-size: 28px; line-height: 34px; font-weight: 300; color: {{t.ink}}">We couldn't get new devotionals</p>
+<p style="margin: 16px 0 0; max-width: 300px; font-family: {{fRead}}; font-size: 17px; line-height: 27px; color: {{t.muted}}">Check your connection and try again. Everything saved on this phone still opens.</p>
+<button onClick="{{retry}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; margin-top: 32px; height: 50px; padding: 0 32px; border-radius: 12px; background: {{t.acc}}; color: {{t.onAcc}}; font-family: {{fUi}}; font-size: 15px; font-weight: 500">Try again</button>
+<button onClick="{{goPast}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; margin-top: 8px; height: 44px; padding: 0 16px; font-family: {{fUi}}; font-size: 15px; font-weight: 500; color: {{t.acc}}">Read past devotionals</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{mPast}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; visibility: {{dPast}}">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 104px; z-index: 10; background: {{t.bar}}; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid {{pastHair}}; transition: border-color 220ms ease-out">
+<div style="position: absolute; left: 16px; right: 16px; top: 54px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: 8px; align-items: center; min-width: 100px"></div>
+<div style="flex: 1; min-width: 0; text-align: center; padding: 0 4px"><span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: {{fRead}}; font-size: 17px; font-weight: 400; color: {{t.ink}}; opacity: {{pastTitleOp}}; transition: opacity 220ms ease-out">Past</span></div>
+<div style="display: flex; gap: 8px; align-items: center; min-width: 100px; justify-content: flex-end"><button aria-label="Choose a date" onClick="{{openMonth}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}};"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM3.5 9.5h17M8 2.5v4M16 2.5v4"/></svg></button></div>
+</div>
+</div>
+<div onScroll="{{onPastScroll}}" style="position: absolute; inset: 0; overflow-y: auto; padding-top: 104px; box-sizing: border-box">
+<h1 style="margin: 0; padding: 4px 24px 0; font-family: {{fRead}}; font-size: 36px; line-height: 42px; font-weight: 300; letter-spacing: -0.01em; color: {{t.ink}}">Past</h1>
+<div style="position: sticky; top: 0; z-index: 2; background: {{t.bg}}; padding: 28px 24px 10px; border-bottom: 1px solid {{t.hair}}">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}};">DECEMBER 2026</p>
+</div>
+<div role="list">
+<sc-for list="{{past}}" as="row" hint-placeholder-count="8"><div role="listitem"><button onClick="{{row.open}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; min-height: 76px; padding: 14px 24px; box-sizing: border-box; display: flex; align-items: baseline; gap: 18px; text-align: left">
+<span style="flex: 0 0 44px; display: flex; flex-direction: column"><span style="font-family: {{fUi}}; font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: 0.14em; color: {{row.dateColor}}">{{row.wd}}</span><span style="font-family: {{fRead}}; font-size: 22px; line-height: 28px; font-weight: 300; color: {{row.dateColor}}">{{row.day}}</span></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 12px"><span style="font-family: {{fRead}}; font-size: 19px; line-height: 25px; color: {{t.ink}}">{{row.title}}</span><span style="font-family: {{fUi}}; font-size: 12px; line-height: 17px; color: {{t.muted}}">{{row.ref}}</span></span>
+</button><div style="margin-left: 86px; height: 1px; background: {{t.hair}}"></div></div></sc-for>
+</div>
+<p style="margin: 28px 24px 0; text-align: center; font-family: {{fUi}}; font-size: 12px; line-height: 18px; color: {{t.muted}}">All 18 devotionals are saved on this phone.</p>
+<div style="height: 150px"></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{mReader}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 104px; z-index: 10; background: {{t.bar}}; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid {{readerHair}}; transition: border-color 220ms ease-out">
+<div style="position: absolute; left: 16px; right: 16px; top: 54px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: 8px; align-items: center; min-width: 100px"><button aria-label="Back" onClick="{{back}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}};"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg></button></div>
+<div style="flex: 1; min-width: 0; text-align: center; padding: 0 4px"><span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: {{fRead}}; font-size: 17px; font-weight: 400; color: {{t.ink}}; opacity: {{readerTitleOp}}; transition: opacity 220ms ease-out">{{rd.title}}</span></div>
+<div style="display: flex; gap: 8px; align-items: center; min-width: 100px; justify-content: flex-end"><button aria-label="Text and appearance" onClick="{{openAa}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}}; font-family: {{fRead}}; font-size: 18px; font-weight: 400">Aa</button><button aria-label="Share" onClick="{{openShare}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}};"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/></svg></button></div>
+</div>
+</div>
+<div ref="{{setReaderEl}}" onScroll="{{onReaderScroll}}" style="position: absolute; inset: 0; overflow-y: auto; padding-top: 104px; box-sizing: border-box">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; padding: 20px 24px 24px">{{rd.dateCaps}}</p>
+<div style="padding: 0 24px">
+<h1 style="margin: 0; font-family: {{fRead}}; font-weight: 300; font-size: {{fs.title}}px; line-height: {{fs.titleLh}}px; letter-spacing: -0.012em; color: {{t.ink}}">{{rd.title}}</h1>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; margin-top: 12px">GOD'S EMBASSY | DAILY DEVOTIONAL</p>
+<section aria-label="Key verse" style="margin-top: 44px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}};">KEY VERSE</p>
+<p style="margin: 16px 0 0; max-width: 334px; font-family: {{fRead}}; font-style: italic; font-weight: 400; font-size: {{fs.verse}}px; line-height: {{fs.verseLh}}px; color: {{t.ink}}">{{rd.verse}}</p>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; margin-top: 16px">{{rd.refCaps}}</p>
+</section>
+<sc-if value="{{rd.full}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 48px; padding-top: 40px; border-top: 1px solid {{t.hair}}">
+<sc-for list="{{rd.blocks}}" as="blk" hint-placeholder-count="6">
+<sc-if value="{{blk.isP}}" hint-placeholder-val="{{ true }}"><p style="margin: {{blk.mt}}px 0 0; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.ink}}"><sc-for list="{{blk.parts}}" as="pt" hint-placeholder-count="1"><sc-if value="{{pt.b}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 600">{{pt.t}}</b></sc-if><sc-if value="{{pt.r}}" hint-placeholder-val="{{ true }}">{{pt.t}}</sc-if></sc-for></p></sc-if>
+<sc-if value="{{blk.isLi}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 16px; display: flex; gap: 12px"><span style="flex: 0 0 auto; min-width: 18px; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.muted}}">{{blk.n}}.</span><p style="margin: 0; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.ink}}"><sc-for list="{{blk.parts}}" as="pt" hint-placeholder-count="1"><sc-if value="{{pt.b}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 600">{{pt.t}}</b></sc-if><sc-if value="{{pt.r}}" hint-placeholder-val="{{ true }}">{{pt.t}}</sc-if></sc-for></p></div></sc-if>
+</sc-for>
+</div>
+<div data-anchor="readings" style="margin-top: 48px; padding-top: 40px; border-top: 1px solid {{t.hair}}">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}};">READINGS</p>
+<p style="margin: 12px 0 0; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.ink}}">{{rd.readLine}}</p>
+</div>
+<section data-anchor="prayer" aria-label="Prayer" style="margin-top: 48px; padding-top: 56px; border-top: 1px solid {{t.hair}}; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}};">PRAYER</p>
+<ol style="margin: 40px 0 0; padding: 0; list-style: none; max-width: 320px; display: flex; flex-direction: column; gap: 44px">
+<sc-for list="{{rd.prayer}}" as="pp" hint-placeholder-count="5"><li style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-family: {{fUi}}; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}">{{pp.n}}</span><span style="font-family: {{fRead}}; font-size: {{fs.prayer}}px; line-height: {{fs.prayerLh}}px; color: {{t.ink}}">{{pp.t}}</span></li></sc-for>
+</ol>
+</section>
+<div style="margin-top: 64px; padding-top: 56px; border-top: 1px solid {{t.hair}}; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p style="margin: 0; max-width: 320px; font-family: {{fRead}}; font-style: italic; font-size: {{fs.verse}}px; line-height: {{fs.verseLh}}px; color: {{t.ink}}">{{rd.blessing}}</p>
+<p style="margin: 32px 0 0; font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Pastor Bod</p>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; margin-top: 6px">GOD'S EMBASSY</p>
+</div>
+</sc-if>
+<sc-if value="{{rd.placeholder}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid {{t.hair}}; font-family: {{fUi}}; font-size: 13px; line-height: 20px; color: {{t.muted}}">Placeholder for the mockup. This date's full devotional, readings and prayer points will come from the church's archive.</p>
+</sc-if>
+<div style="height: 150px"></div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{mSettings}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; visibility: {{dSettings}}">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 104px; z-index: 10; background: {{t.bar}}; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid {{setHair}}; transition: border-color 220ms ease-out">
+<div style="position: absolute; left: 16px; right: 16px; top: 54px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: 8px; align-items: center; min-width: 100px"></div>
+<div style="flex: 1; min-width: 0; text-align: center; padding: 0 4px"><span style="display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: {{fRead}}; font-size: 17px; font-weight: 400; color: {{t.ink}}; opacity: {{setTitleOp}}; transition: opacity 220ms ease-out">Settings</span></div>
+<div style="display: flex; gap: 8px; align-items: center; min-width: 100px; justify-content: flex-end"></div>
+</div>
+</div>
+<div ref="{{setSetEl}}" onScroll="{{onSetScroll}}" style="position: absolute; inset: 0; overflow-y: auto; padding-top: 104px; box-sizing: border-box">
+<h1 style="margin: 0; padding: 4px 24px 0; font-family: {{fRead}}; font-size: 36px; line-height: 42px; font-weight: 300; letter-spacing: -0.01em; color: {{t.ink}}">Settings</h1>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; padding: 36px 24px 10px">READING</p>
+<div style="height: 1px; background: {{t.hair}}"></div>
+<button onClick="{{openAa}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; min-height: 56px; padding: 0 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Text size</span><span style="display: flex; align-items: center; gap: 8px; font-family: {{fUi}}; font-size: 14px; color: {{t.muted}}">{{sizeName}}<span style="color: {{t.muted}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span></span></button>
+<div style="margin-left: 24px; height: 1px; background: {{t.hair}}"></div>
+<button onClick="{{openAa}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; min-height: 56px; padding: 0 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Line spacing</span><span style="display: flex; align-items: center; gap: 8px; font-family: {{fUi}}; font-size: 14px; color: {{t.muted}}">{{spacingName}}<span style="color: {{t.muted}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span></span></button>
+<div style="margin-left: 24px; height: 1px; background: {{t.hair}}"></div>
+<button onClick="{{openAa}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; min-height: 56px; padding: 0 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Appearance</span><span style="display: flex; align-items: center; gap: 8px; font-family: {{fUi}}; font-size: 14px; color: {{t.muted}}">{{appearanceName}}<span style="color: {{t.muted}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span></span></button>
+<div style="height: 1px; background: {{t.hair}}"></div>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; padding: 40px 24px 10px">DAILY REMINDER</p>
+<div style="height: 1px; background: {{t.hair}}"></div>
+<div style="width: 100%; min-height: 56px; padding: 0 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span id="rem-label" style="font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Daily reminder</span>
+<button role="switch" aria-checked="{{remAria}}" aria-labelledby="rem-label" onClick="{{toggleReminder}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; position: relative; flex: 0 0 auto; width: 51px; height: 31px; border-radius: 16px; background: {{swTrack}}; transition: background 220ms ease-out"><span style="position: absolute; top: 2px; left: {{swLeft}}px; width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.22); transition: left 220ms ease-out"></span></button></div>
+<sc-if value="{{remShowTime}}" hint-placeholder-val="{{ false }}">
+<div style="margin-left: 24px; height: 1px; background: {{t.hair}}"></div>
+<div style="width: 100%; min-height: 56px; padding: 0 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Time</span>
+<button aria-expanded="{{wheelAria}}" onClick="{{toggleWheel}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid {{wheelBorder}}; font-family: {{fUi}}; font-size: 15px; font-weight: 500; color: {{wheelTextColor}}">{{timeLabel}}</button></div>
+<sc-if value="{{wheelOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; height: 190px; margin: 0 24px 8px; display: flex; justify-content: center; gap: 4px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 77px; height: 36px; border-radius: 10px; background: {{t.surface}}"></div>
+<div role="group" aria-label="Hour" style="position: relative; width: 70px; display: flex; flex-direction: column"><sc-for list="{{hourRows}}" as="w" hint-placeholder-count="5"><button aria-label="{{w.aria}}" onClick="{{w.pick}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; height: 38px; font-family: {{fSys}}; font-size: {{w.size}}px; font-weight: {{w.weight}}; color: {{w.color}}; text-align: center">{{w.label}}</button></sc-for></div><div role="group" aria-label="Minute" style="position: relative; width: 70px; display: flex; flex-direction: column"><sc-for list="{{minRows}}" as="w" hint-placeholder-count="5"><button aria-label="{{w.aria}}" onClick="{{w.pick}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; height: 38px; font-family: {{fSys}}; font-size: {{w.size}}px; font-weight: {{w.weight}}; color: {{w.color}}; text-align: center">{{w.label}}</button></sc-for></div><div role="group" aria-label="AM or PM" style="position: relative; width: 70px; display: flex; flex-direction: column"><sc-for list="{{apRows}}" as="w" hint-placeholder-count="5"><button aria-label="{{w.aria}}" disabled="{{w.blank}}" onClick="{{w.pick}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; height: 38px; font-family: {{fSys}}; font-size: {{w.size}}px; font-weight: {{w.weight}}; color: {{w.color}}; text-align: center">{{w.label}}</button></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{remPending}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 4px 24px 18px"><button onClick="{{askPermission}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; height: 48px; border-radius: 12px; background: {{t.acc}}; color: {{t.onAcc}}; font-family: {{fUi}}; font-size: 15px; font-weight: 500; text-align: center">Set reminder for {{timeLabel}}</button></div>
+</sc-if>
+</sc-if>
+<div style="height: 1px; background: {{t.hair}}"></div>
+<sc-if value="{{remDenied}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 10px 24px 0; font-family: {{fUi}}; font-size: 12px; line-height: 18px; color: {{t.muted}}">Notifications are off for Selah, so the reminder can't sound. To allow them, open your iPhone's Settings, then Notifications, then Selah.</p>
+</sc-if>
+<sc-if value="{{remNote}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 10px 24px 0; font-family: {{fUi}}; font-size: 12px; line-height: 18px; color: {{t.muted}}">One quiet reminder a day, set on this phone. It works without a connection.</p>
+</sc-if>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; padding: 40px 24px 10px">ABOUT</p>
+<div style="height: 1px; background: {{t.hair}}"></div>
+<div style="width: 100%; min-height: 56px; padding: 0 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Church</span><span style="font-family: {{fUi}}; font-size: 14px; color: {{t.muted}}">God's Embassy</span></div>
+<div style="margin-left: 24px; height: 1px; background: {{t.hair}}"></div>
+<div style="width: 100%; min-height: 56px; padding: 0 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-family: {{fRead}}; font-size: 18px; line-height: 24px; color: {{t.ink}}">Version</span><span style="font-family: {{fUi}}; font-size: 14px; color: {{t.muted}}">0.1 (beta)</span></div>
+<div style="height: 1px; background: {{t.hair}}"></div>
+<p style="margin: 10px 24px 0; font-family: {{fUi}}; font-size: 12px; line-height: 18px; color: {{t.muted}}">After the first sync, every devotional is saved on this phone, so you can read without a connection.</p>
+<div style="margin-top: 48px; display: flex; flex-direction: column; align-items: center">
+<span style="display: inline-flex; align-items: flex-start; gap: 3px"><span style="font-family: {{fRead}}; font-size: 20px; line-height: 24px; color: {{t.muted}}">Selah</span><span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 3px; margin-top: 5px; background: #FFD700"></span></span>
+<p style="margin: 4px 0 0; font-family: {{fUi}}; font-size: 11px; color: {{t.muted}}">A daily devotional from God's Embassy</p>
+</div>
+<div style="height: 150px"></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 110px; z-index: 15; pointer-events: none; background: linear-gradient(to bottom, {{t.fade}}, {{t.bg}} 78%); opacity: {{fadeOp}}; transition: opacity 220ms ease-out"></div>
+<sc-if value="{{tabsFull}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Tabs" style="position: absolute; left: 24px; right: 24px; bottom: 24px; height: 62px; z-index: 20; border-radius: 31px; padding: 4px; box-sizing: border-box; display: flex; gap: 2px; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.tabShadow}}; backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3)">
+<button aria-label="Today" aria-current="{{tab_today.cur}}" onClick="{{go_today}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; flex: 1; height: 54px; border-radius: 27px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{tab_today.bg}}; color: {{tab_today.color}}; transition: background 220ms ease-out"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13"/></svg><span style="font-family: {{fUi}}; font-size: 10px; line-height: 13px; font-weight: {{tab_today.weight}}">Today</span></button><button aria-label="Past" aria-current="{{tab_past.cur}}" onClick="{{go_past}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; flex: 1; height: 54px; border-radius: 27px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{tab_past.bg}}; color: {{tab_past.color}}; transition: background 220ms ease-out"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v3.5H8M12 8v4.3l2.8 1.7"/></svg><span style="font-family: {{fUi}}; font-size: 10px; line-height: 13px; font-weight: {{tab_past.weight}}">Past</span></button><button aria-label="Settings" aria-current="{{tab_settings.cur}}" onClick="{{go_settings}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; flex: 1; height: 54px; border-radius: 27px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: {{tab_settings.bg}}; color: {{tab_settings.color}}; transition: background 220ms ease-out"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/></svg><span style="font-family: {{fUi}}; font-size: 10px; line-height: 13px; font-weight: {{tab_settings.weight}}">Settings</span></button>
+</nav>
+</sc-if>
+<sc-if value="{{tabsMin}}" hint-placeholder-val="{{ false }}">
+<button aria-label="Show tabs" onClick="{{expandTabs}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; position: absolute; left: 24px; bottom: 28px; z-index: 20; width: 54px; height: 54px; border-radius: 27px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.tabShadow}}; backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3); color: {{t.acc}}">
+<sc-if value="{{minIsToday}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13"/></svg></sc-if><sc-if value="{{minIsPast}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v3.5H8M12 8v4.3l2.8 1.7"/></svg></sc-if>
+</button>
+</sc-if>
+</sc-if>
+<sc-if value="{{isWelcome}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 40; background: {{t.bg}}; display: flex; flex-direction: column; align-items: center; padding: 0 32px 48px; box-sizing: border-box; text-align: center">
+<div style="flex: 1"></div>
+<span style="display: inline-flex; align-items: flex-start; gap: 6px; padding-left: 12px"><span style="font-family: {{fRead}}; font-size: 68px; line-height: 76px; font-weight: 300; letter-spacing: -0.01em; color: {{t.ink}}">Selah</span><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 5px; margin-top: 16px; background: #FFD700"></span></span>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; margin-top: 14px">GOD'S EMBASSY</p>
+<div aria-hidden="true" style="margin-top: 40px; width: 32px; height: 1px; background: {{t.outline}}"></div>
+<p style="margin: 40px 0 0; max-width: 300px; font-family: {{fRead}}; font-style: italic; font-size: 21px; line-height: 32px; color: {{t.ink}}">A few quiet minutes with God's word, every morning.</p>
+<div style="flex: 1.4"></div>
+<p role="status" style="margin: 0 0 16px; font-family: {{fUi}}; font-size: 12px; color: {{t.muted}}">Today's devotional is ready</p>
+<button onClick="{{begin}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; height: 52px; border-radius: 12px; background: {{t.acc}}; color: {{t.onAcc}}; font-family: {{fUi}}; font-size: 16px; font-weight: 500; text-align: center">Begin</button>
+</div>
+</sc-if>
+<sc-if value="{{sAa}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50"><button aria-label="Close" onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-label="Text and appearance" style="position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 40px; background: {{t.sheet}}; box-shadow: 0 -10px 40px rgba(0,0,0,0.16); padding-bottom: 30px">
+<div aria-hidden="true" style="position: absolute; top: 7px; left: 50%; margin-left: -18px; width: 36px; height: 5px; border-radius: 3px; background: {{t.outline}}; opacity: 0.6"></div><div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 14px 0 24px"><h2 style="margin: 0; font-family: {{fRead}}; font-size: 22px; line-height: 28px; font-weight: 400; color: {{t.ink}}">Text and appearance</h2><button aria-label="Close" onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; padding: 22px 24px 0">TEXT SIZE</p>
+<div style="margin: 8px 16px 0; display: flex; align-items: center; gap: 2px">
+<span aria-hidden="true" style="width: 30px; text-align: center; font-family: {{fRead}}; font-size: 15px; color: {{t.muted}}">A</span>
+<div role="radiogroup" aria-label="Text size" style="position: relative; flex: 1; display: flex; justify-content: space-between">
+<div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; top: 22px; height: 1px; background: {{t.outline}}"></div>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="5"><button role="radio" aria-checked="{{st.aria}}" aria-label="{{st.name}}" onClick="{{st.pick}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><span style="width: {{st.dot}}px; height: {{st.dot}}px; border-radius: 50%; box-sizing: border-box; background: {{st.bg}}; border: {{st.border}}; transition: all 220ms ease-out"></span></button></sc-for>
+</div>
+<span aria-hidden="true" style="width: 30px; text-align: center; font-family: {{fRead}}; font-size: 27px; color: {{t.ink}}">A</span>
+</div>
+<p style="margin: 12px 24px 0; font-family: {{fRead}}; font-size: {{fs.body}}px; line-height: {{fs.bodyLh}}px; color: {{t.ink}}">Now after the death of Moses the servant of the LORD it came to pass…</p>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; padding: 24px 24px 0">LINE SPACING</p>
+<div role="radiogroup" aria-label="Line spacing" style="margin: 12px 16px 0; padding: 3px; border-radius: 12px; border: 1px solid {{t.hair}}; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px"><sc-for list="{{spacingOpts}}" as="o" hint-placeholder-count="2"><button role="radio" aria-checked="{{o.aria}}" onClick="{{o.pick}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; height: 40px; border-radius: 9px; box-sizing: border-box; border: 1px solid {{o.border}}; background: {{o.bg}}; font-family: {{fUi}}; font-size: 14px; font-weight: {{o.weight}}; color: {{o.color}}; text-align: center; transition: background 220ms ease-out">{{o.label}}</button></sc-for></div>
+<p style="margin: 0; font-family: {{fUi}}; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.16em; color: {{t.muted}}; padding: 24px 24px 0">APPEARANCE</p>
+<div role="radiogroup" aria-label="Appearance" style="margin: 12px 16px 0; padding: 3px; border-radius: 12px; border: 1px solid {{t.hair}}; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px"><sc-for list="{{appear}}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{o.aria}}" onClick="{{o.pick}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; height: 40px; border-radius: 9px; box-sizing: border-box; border: 1px solid {{o.border}}; background: {{o.bg}}; font-family: {{fUi}}; font-size: 14px; font-weight: {{o.weight}}; color: {{o.color}}; text-align: center; transition: background 220ms ease-out">{{o.label}}</button></sc-for></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{sMonth}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50"><button aria-label="Close" onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-label="Choose a date" style="position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 40px; background: {{t.sheet}}; box-shadow: 0 -10px 40px rgba(0,0,0,0.16); padding-bottom: 28px">
+<div aria-hidden="true" style="position: absolute; top: 7px; left: 50%; margin-left: -18px; width: 36px; height: 5px; border-radius: 3px; background: {{t.outline}}; opacity: 0.6"></div><div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 14px 0 24px"><h2 style="margin: 0; font-family: {{fRead}}; font-size: 22px; line-height: 28px; font-weight: 400; color: {{t.ink}}">December 2026</h2><button aria-label="Close" onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+<div style="margin: 18px 16px 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+<sc-for list="{{dow}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-family: {{fUi}}; font-size: 10px; font-weight: 500; letter-spacing: 0.12em; color: {{t.muted}}; padding-bottom: 8px">{{w}}</span></sc-for>
+<sc-for list="{{month}}" as="c" hint-placeholder-count="35"><div style="height: 48px; display: flex; align-items: center; justify-content: center"><sc-if value="{{c.show}}" hint-placeholder-val="{{ true }}"><button aria-label="{{c.aria}}" aria-current="{{c.cur}}" disabled="{{c.disabled}}" onClick="{{c.pick}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: {{fRead}}; font-size: 18px; font-weight: {{c.weight}}; color: {{c.color}}; border: 1px solid {{c.ring}}; opacity: {{c.opacity}}; cursor: {{c.cursor}}">{{c.label}}</button></sc-if></div></sc-for>
+</div>
+<p style="margin: 12px 24px 0; font-family: {{fUi}}; font-size: 12px; line-height: 18px; color: {{t.muted}}">Every date up to today has a devotional, saved for offline reading.</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{sShareP}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50"><button aria-label="Close" onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-label="Share preview" style="position: absolute; left: 0; right: 0; top: 62px; bottom: 0; border-radius: 40px 40px 0 0; background: {{t.sheet}}; box-shadow: 0 -10px 40px rgba(0,0,0,0.16); display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; top: 7px; left: 50%; margin-left: -18px; width: 36px; height: 5px; border-radius: 3px; background: {{t.outline}}; opacity: 0.6"></div><div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 14px 0 24px"><h2 style="margin: 0; font-family: {{fRead}}; font-size: 22px; line-height: 28px; font-weight: 400; color: {{t.ink}}">Share</h2><button aria-label="Close" onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 44px; height: 44px; border-radius: 22px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{t.glass}}; border: 0.5px solid {{t.glassBorder}}; box-shadow: {{t.glassShadow}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: {{t.ink}};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+<p style="margin: 6px 24px 0; font-family: {{fUi}}; font-size: 13px; line-height: 19px; color: {{t.muted}}">This is what people will receive.</p>
+<div style="flex: 1"></div>
+<div style="width: 318px; height: 318px; margin: 0 auto; background: #F3F1EC; border: 1px solid {{t.cardEdge}}; box-sizing: border-box; padding: 34px 32px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,0.14)">
+<p style="margin: 0; font-family: {{fUi}}; font-size: 9px; line-height: 12px; font-weight: 500; letter-spacing: 0.18em; color: #66625B">18 DECEMBER 2026</p>
+<div style="flex: 1"></div>
+<p style="margin: 0; font-family: {{fRead}}; font-style: italic; font-size: 17px; line-height: 26px; color: #24221F">“Moses my servant is dead; now therefore arise, go over this Jordan, thou, and all this people, unto the land which I do give to them, even to the children of Israel.”</p>
+<p style="margin: 16px 0 0; font-family: {{fUi}}; font-size: 9px; line-height: 12px; font-weight: 500; letter-spacing: 0.18em; color: #66625B">JOSHUA 1:2 · KJV</p>
+<div style="flex: 1"></div>
+<span style="display: inline-flex; align-items: flex-start; gap: 2px; padding-left: 6px"><span style="font-family: {{fRead}}; font-size: 15px; line-height: 18px; color: #24221F">Selah</span><span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 2px; margin-top: 4px; background: #FFD700"></span></span>
+</div>
+<p style="margin: 22px 32px 0; text-align: center; font-family: {{fUi}}; font-size: 12px; line-height: 18px; color: {{t.muted}}">Shared as a square image of the key verse.</p>
+<div style="flex: 1"></div>
+<div style="padding: 0 24px 44px">
+<button onClick="{{shareNow}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; height: 52px; border-radius: 12px; background: {{t.acc}}; color: {{t.onAcc}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: 16px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/></svg>Share</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{sShareS}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50"><button aria-label="Close" onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-label="Share sheet" style="position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 40px; background: {{t.sysBg}}; box-shadow: 0 -10px 40px rgba(0,0,0,0.2); padding: 18px 0 30px; font-family: {{fSys}}; color: {{t.sysInk}}">
+<div aria-hidden="true" style="position: absolute; top: 7px; left: 50%; margin-left: -18px; width: 36px; height: 5px; border-radius: 3px; background: {{t.sysInk2}}; opacity: 0.45"></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 14px 14px 20px">
+<div style="width: 52px; height: 52px; border-radius: 10px; background: #F3F1EC; border: 1px solid #D8D4CB; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: {{fRead}}; font-style: italic; font-size: 13px; color: #24221F">Selah</div>
+<div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 15px; font-weight: 600">Joshua 1:2, from Selah</p><p style="margin: 2px 0 0; font-size: 13px; color: {{t.sysInk2}}">PNG image</p></div>
+<button aria-label="Close" onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 36px; height: 36px; border-radius: 18px; background: {{t.sysFill}}; display: flex; align-items: center; justify-content: center; color: {{t.sysInk2}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="height: 1px; background: {{t.sysSep}}"></div>
+<div style="display: flex; justify-content: space-around; padding: 18px 12px 16px">
+<button onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><span style="width: 60px; height: 60px; border-radius: 16px; background: {{t.sysTile}}; display: flex; align-items: center; justify-content: center; color: {{t.sysInk}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5c0-4 3.6-7 8-7s8 3 8 7-3.6 7-8 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.4C4.8 14.8 4 13.2 4 11.5z"/></svg></span><span style="font-size: 11px; color: {{t.sysInk}}">Messages</span></button><button onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><span style="width: 60px; height: 60px; border-radius: 16px; background: {{t.sysTile}}; display: flex; align-items: center; justify-content: center; color: {{t.sysInk}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7"/></svg></span><span style="font-size: 11px; color: {{t.sysInk}}">Mail</span></button><button onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><span style="width: 60px; height: 60px; border-radius: 16px; background: {{t.sysTile}}; display: flex; align-items: center; justify-content: center; color: {{t.sysInk}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4"/></svg></span><span style="font-size: 11px; color: {{t.sysInk}}">Notes</span></button><button onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px"><span style="width: 60px; height: 60px; border-radius: 16px; background: {{t.sysTile}}; display: flex; align-items: center; justify-content: center; color: {{t.sysInk}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg></span><span style="font-size: 11px; color: {{t.sysInk}}">More</span></button>
+</div>
+<div style="margin: 0 16px; border-radius: 14px; background: {{t.sysCard}}; overflow: hidden">
+<button onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-size: 16px; color: {{t.sysInk}}"><span>Copy</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v12H8zM16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+<div style="margin-left: 16px; height: 1px; background: {{t.sysSep}}"></div>
+<button onClick="{{closeSheet}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-size: 16px; color: {{t.sysInk}}"><span>Save Image</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{sPre}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50"><button aria-label="Close" onClick="{{notNow}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-label="Daily reminder" style="position: absolute; left: 0; right: 0; top: 62px; bottom: 0; border-radius: 40px 40px 0 0; background: {{t.sheet}}; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 32px 44px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; top: 7px; left: 50%; margin-left: -18px; width: 36px; height: 5px; border-radius: 3px; background: {{t.outline}}; opacity: 0.6"></div>
+<div style="flex: 1"></div>
+<span style="color: {{t.acc}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span>
+<h2 style="margin: 28px 0 0; font-family: {{fRead}}; font-size: 30px; line-height: 36px; font-weight: 300; color: {{t.ink}}">A quiet reminder each day</h2>
+<p style="margin: 16px 0 0; max-width: 310px; font-family: {{fRead}}; font-size: 18px; line-height: 28px; color: {{t.ink}}">Selah will remind you once a day, at {{timeLabel}}, to read the devotional. You can change the time or turn it off in Settings.</p>
+<p style="margin: 18px 0 0; max-width: 300px; font-family: {{fUi}}; font-size: 12px; line-height: 18px; color: {{t.muted}}">Next, your iPhone will ask to allow notifications.</p>
+<div style="flex: 1.3"></div>
+<button onClick="{{preContinue}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; width: 100%; height: 52px; border-radius: 12px; background: {{t.acc}}; color: {{t.onAcc}}; font-family: {{fUi}}; font-size: 16px; font-weight: 500; text-align: center">Continue</button>
+<button onClick="{{notNow}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; margin-top: 6px; width: 100%; height: 48px; font-family: {{fUi}}; font-size: 15px; font-weight: 500; color: {{t.acc}}; text-align: center">Not now</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{sAlert}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 60; background: rgba(0,0,0,0.28); display: flex; align-items: center; justify-content: center; font-family: {{fSys}}">
+<div role="alertdialog" aria-label="Allow notifications" style="width: 300px; border-radius: 34px; background: {{t.alertBg}}; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); box-shadow: 0 20px 50px rgba(0,0,0,0.25); padding: 22px 16px 16px; box-sizing: border-box; text-align: center; color: {{t.sysInk}}">
+<p style="margin: 0 8px; font-size: 17px; line-height: 22px; font-weight: 600">“Selah” Would Like to Send You Notifications</p>
+<p style="margin: 8px 8px 0; font-size: 14px; line-height: 19px">Notifications may include alerts, sounds and icon badges. These can be configured in Settings.</p>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{deny}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; height: 48px; border-radius: 24px; background: {{t.sysFill}}; font-size: 17px; font-weight: 500; color: {{t.sysInk}}; text-align: center">Don't Allow</button>
+<button onClick="{{allow}}" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; height: 48px; border-radius: 24px; background: {{t.sysFill}}; font-size: 17px; font-weight: 600; color: {{t.sysBlue}}; text-align: center">Allow</button>
+</div>
+</div>
+</div>
+</sc-if>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 54px; z-index: 80; pointer-events: none; color: {{statusInk}}">
+<span style="position: absolute; left: 50px; top: 17px; font-family: {{fSys}}; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">9:41</span>
+<div style="position: absolute; left: 138px; top: 11px; width: 126px; height: 37px; border-radius: 19px; background: #000000"></div>
+<div style="position: absolute; right: 32px; top: 21px; display: flex; gap: 6px; align-items: center">
+<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+<svg width="17" height="12" viewBox="0 0 17 12" aria-hidden="true"><path d="M8.5 11.5l2.4-2.6a3.4 3.4 0 0 0-4.8 0z" fill="currentColor"/><path d="M3.9 6.6a6.5 6.5 0 0 1 9.2 0M1.3 3.9a10.3 10.3 0 0 1 14.4 0" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+<svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" opacity="0.45"/></svg>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 8px; margin-left: -70px; width: 140px; height: 5px; border-radius: 3px; z-index: 90; background: {{homeBar}}"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Look"},"textStep":{"editor":"range","min":1,"max":5,"step":1,"default":3,"section":"Look"},"spacing":{"editor":"enum","options":["comfortable","airy"],"default":"comfortable","section":"Look"},"accent":{"editor":"enum","options":["sage","ink"],"default":"sage","section":"Look"},"screen":{"editor":"enum","options":["welcome","today","past","reader","settings"],"default":"today","section":"Start"},"state":{"editor":"enum","options":["normal","offline","empty","error"],"default":"normal","section":"Start"},"sheet":{"editor":null},"date":{"editor":null},"from":{"editor":null},"reminder":{"editor":null},"wheel":{"editor":null},"scroll":{"editor":null},"tabs":{"editor":null},"$preview":{"width":402,"height":874}}'>
+const TODAY = 18;
+const BODY = [
+  { p: [['The scripture above is the word of the Lord to Joshua. It was an emotional time for him. He just lost his master, Moses, and God said to him, "Boy, get over it. It is time to move on and go forward!"', 0]] },
+  { p: [['The time to go forward does not always look like it; quite often the things happening around you may not be favourable, but you have to take a step. There is a time to act, and a time to pray.', 0]] },
+  { p: [['Below are a few things that may stop you from going forward:', 0]] },
+  { n: 1, p: [['Overcarefulness.', 1], [' This is analysis-paralysis. I know of people who are just too careful and make little or no progress. Overcarefulness destroys the passion behind a vision. It is the root of fear.', 0]] },
+  { n: 2, p: [['Emotions.', 1], [' Many of us are very emotional, especially when we have gone through hard times. It may be a broken relationship or a loss of any kind. God has asked me to tell you to move on, GO FORWARD.', 0]] },
+  { n: 3, p: [['Past failures.', 1], [' Learn from them and move forward. Most of the lessons we learn are from past failures.', 0]] },
+  { n: 4, p: [['Obstacles.', 1], [' Oftentimes, obstacles are mirages created by Satan. Many of us assess an obstacle from afar without moving towards it.', 0]] },
+  { p: [['One of the obstacles the children of Israel faced was the Red Sea. God said to Moses IT IS NOT TIME TO GET SPIRITUAL AND PRAY.', 0]] },
+  { p: [['I want you to know that prayer will not do what faith ought to do!', 1]] },
+  { p: [['They needed faith to move forward and not prayer.', 0]] },
+];
+const REAL = {
+  title: 'It is time to go forward',
+  ref: 'Joshua 1:1–2',
+  verse: "Now after the death of Moses the servant of the LORD it came to pass, that the LORD spake unto Joshua the son of Nun, Moses' minister, saying, Moses my servant is dead; now therefore arise, go over this Jordan, thou, and all this people, unto the land which I do give to them, even to the children of Israel.",
+  blessing: 'I command the strength of God over you. I see you at the next level. God bless you.',
+  prayer: ['Thank God for His word to you today', 'Rebuke everything that has crippled your progress.', 'Ask God for strength and courage', 'Ask Him to restore the passion for your vision', 'Pray for this devotional that it will bless more souls.'],
+  readings: ['Genesis 13', 'Joshua 1', 'Mark 4'],
+};
+// Placeholder titles for Dec 1-17 (mockup only). Verses are KJV.
+const PH = {
+  17: ['Be strong and of a good courage', 'Joshua 1:9', 'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.'],
+  16: ['A way in the wilderness', 'Isaiah 43:19', 'Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.'],
+  15: ['Learning to be still', 'Psalm 46:10', 'Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.'],
+  14: ['Strength for this season', 'Philippians 4:13', 'I can do all things through Christ which strengtheneth me.'],
+  13: ['Trust that directs your path', 'Proverbs 3:5–6', 'Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.'],
+  12: ['New every morning', 'Lamentations 3:22–23', "It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."],
+  11: ['The substance of faith', 'Hebrews 11:1', 'Now faith is the substance of things hoped for, the evidence of things not seen.'],
+  10: ['A city set on a hill', 'Matthew 5:14', 'Ye are the light of the world. A city that is set on an hill cannot be hid.'],
+  9: ['Ambassadors for Christ', '2 Corinthians 5:20', "Now then we are ambassadors for Christ, as though God did beseech you by us: we pray you in Christ's stead, be ye reconciled to God."],
+  8: ['The Lord is my shepherd', 'Psalm 23:1', 'The LORD is my shepherd; I shall not want.'],
+  7: ['Wings as eagles', 'Isaiah 40:31', 'But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.'],
+  6: ['All things for good', 'Romans 8:28', 'And we know that all things work together for good to them that love God, to them who are the called according to his purpose.'],
+  5: ['Doers of the word', 'James 1:22', 'But be ye doers of the word, and not hearers only, deceiving your own selves.'],
+  4: ['Abide in the vine', 'John 15:5', 'I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing.'],
+  3: ['A lamp unto my feet', 'Psalm 119:105', 'Thy word is a lamp unto my feet, and a light unto my path.'],
+  2: ['Walk humbly with thy God', 'Micah 6:8', 'He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?'],
+  1: ['This is the day', 'Psalm 118:24', 'This is the day which the LORD hath made; we will rejoice and be glad in it.'],
+};
+const WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const wdOf = (d) => (d + 1) % 7; // Dec 1 2026 is a Tuesday
+const SIZES = [16, 17, 18, 20, 23];
+const TITLES = [28, 30, 32, 35, 38];
+const SIZE_NAMES = ['Extra small', 'Small', 'Medium', 'Large', 'Extra large'];
+const READ = "'Newsreader', Georgia, serif";
+const UI = "'Poppins', system-ui, sans-serif";
+const SYS = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif";
+
+function bool(v) { return v === true || v === 'true'; }
+
+function theme(dark, ink) {
+  const t = !dark ? {
+    bg: '#F3F1EC', fade: 'rgba(243,241,236,0)', surface: '#EAE7E0', sheet: '#EAE7E0', ink: '#24221F', muted: '#66625B', sage: '#4A5E50', outline: '#8E8A82', hair: '#D8D4CB',
+    glass: 'rgba(248,247,243,0.80)', glassBorder: 'rgba(36,34,31,0.10)', glassShadow: '0 2px 10px rgba(36,34,31,0.06)', tabShadow: '0 8px 26px rgba(36,34,31,0.12)',
+    bar: 'rgba(243,241,236,0.90)', scrim: 'rgba(36,34,31,0.28)', cardEdge: '#D8D4CB', swOff: 'rgba(120,116,108,0.28)', onAcc: '#F3F1EC',
+    sysBg: '#F2F2F7', sysCard: '#FFFFFF', sysInk: '#000000', sysInk2: '#6C6C70', sysSep: 'rgba(60,60,67,0.18)', sysFill: 'rgba(120,120,128,0.14)', sysTile: '#E5E5EA', sysBlue: '#007AFF', alertBg: 'rgba(246,246,248,0.94)',
+  } : {
+    bg: '#151514', fade: 'rgba(21,21,20,0)', surface: '#1F1F1D', sheet: '#1F1F1D', ink: '#E7E3DC', muted: '#A29E96', sage: '#A3B8A7', outline: '#6A675F', hair: '#2E2D2A',
+    glass: 'rgba(40,40,37,0.78)', glassBorder: 'rgba(231,227,220,0.12)', glassShadow: '0 2px 12px rgba(0,0,0,0.35)', tabShadow: '0 8px 26px rgba(0,0,0,0.45)',
+    bar: 'rgba(21,21,20,0.90)', scrim: 'rgba(0,0,0,0.5)', cardEdge: 'transparent', swOff: 'rgba(120,120,128,0.36)', onAcc: '#151514',
+    sysBg: '#1C1C1E', sysCard: '#2C2C2E', sysInk: '#FFFFFF', sysInk2: '#AEAEB2', sysSep: 'rgba(84,84,88,0.6)', sysFill: 'rgba(120,120,128,0.32)', sysTile: '#3A3A3C', sysBlue: '#0A84FF', alertBg: 'rgba(44,44,46,0.94)',
+  };
+  t.acc = ink ? t.ink : t.sage;
+  t.accSoft = ink ? (dark ? 'rgba(231,227,220,0.10)' : 'rgba(36,34,31,0.07)') : (dark ? 'rgba(163,184,167,0.16)' : 'rgba(74,94,80,0.11)');
+  return t;
+}
+
+function devo(day) {
+  const dateCaps = WDL[wdOf(day)].toUpperCase() + ', DECEMBER ' + day + ', 2026';
+  if (day === TODAY) {
+    return {
+      ...REAL, full: true, placeholder: false, dateCaps,
+      refCaps: REAL.ref.toUpperCase() + ' · KJV', readLine: REAL.readings.join('  ·  '),
+      blocks: BODY.map((b, i) => ({ isP: !b.n, isLi: !!b.n, n: b.n || 0, mt: i === 0 ? 0 : 20, parts: b.p.map(([t, bold]) => ({ t, b: !!bold, r: !bold })) })),
+      prayer: REAL.prayer.map((t, i) => ({ n: String(i + 1), t })),
+    };
+  }
+  const p = PH[day];
+  return { title: p[0], ref: p[1], refCaps: p[1].toUpperCase() + ' · KJV', verse: p[2], full: false, placeholder: true, dateCaps, blocks: [], prayer: [], readLine: '', blessing: '' };
+}
+
+class Component extends DCLogic {
+  v(k, d) { const s = this.state || {}; return s[k] !== undefined ? s[k] : d; }
+
+  componentDidUpdate(prev) {
+    const keys = ['screen', 'date', 'from', 'sheet', 'state', 'reminder', 'wheel', 'textStep', 'spacing', 'tabs', 'scroll'];
+    if (keys.some((k) => prev[k] !== this.props[k])) {
+      this.setState({ tab: undefined, welcome: undefined, ro: undefined, sheet: undefined, step: undefined, spacing: undefined, rem: undefined, wheel: undefined, st: undefined, visited: undefined, min: undefined });
+    }
+  }
+
+  applyScroll(el) {
+    const want = this.props.scroll;
+    if (!el || !want) return;
+    this._quietUntil = Date.now() + 2500;
+    const go = () => {
+      if (want === 'prayer' || want === 'readings') {
+        const a = el.querySelector('[data-anchor="' + want + '"]');
+        if (a) el.scrollTop = a.offsetTop - (want === 'prayer' ? 60 : 130);
+      } else {
+        el.scrollTop = Number(want) || 0;
+      }
+    };
+    go();
+    setTimeout(go, 400);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+  }
+
+  scrolled(key, e, extra) {
+    const y = e.currentTarget.scrollTop;
+    this._ly = this._ly || {};
+    const last = this._ly[key] || 0;
+    this._ly[key] = y;
+    const quiet = (this._quietUntil && Date.now() < this._quietUntil) || this.v('sheet', this.props.sheet || 'none') !== 'none';
+    const cur = this.v('min', this.props.tabs === 'min');
+    let min = cur;
+    if (!quiet) {
+      if (y > last + 6 && y > 140) min = true;
+      else if (y < last - 6 || y < 60) min = false;
+    }
+    const patch = { ...extra(y) };
+    if (min !== cur) patch.min = min;
+    const changed = Object.keys(patch).some((k) => patch[k] !== this.v(k, undefined));
+    if (changed) this.setState(patch);
+  }
+
+  renderVals() {
+    const P = this.props;
+    const screen0 = P.screen || 'today';
+    const from0 = P.from || 'past';
+    const date0 = Number(P.date || TODAY);
+    const welcome = this.v('welcome', screen0 === 'welcome');
+    const tab = this.v('tab', screen0 === 'reader' ? from0 : (screen0 === 'welcome' ? 'today' : screen0));
+    const ro = this.v('ro', screen0 === 'reader' ? { [from0]: date0 } : {});
+    const sheet = this.v('sheet', P.sheet || 'none');
+    const st = this.v('st', P.state || 'normal');
+    const rem = this.v('rem', P.reminder || 'off');
+    const wheel = this.v('wheel', bool(P.wheel));
+    const step = this.v('step', Math.min(5, Math.max(1, Number(P.textStep || 3))));
+    const spacing = this.v('spacing', P.spacing === 'airy' ? 'airy' : 'comfortable');
+    const appearance = this.v('appearance', 'system');
+    const dark = appearance === 'system' ? bool(P.dark) : appearance === 'dark';
+    const t = theme(dark, P.accent === 'ink');
+    const time = this.v('time', { h: 7, m: 0, pm: false });
+    const visited = this.v('visited', { [tab]: true });
+    const min = this.v('min', P.tabs === 'min');
+
+    const readerDay = tab !== 'settings' ? ro[tab] : undefined;
+    const inReader = !welcome && !!readerDay;
+    const view = welcome ? 'welcome' : (tab === 'settings' ? 'settings' : (inReader ? 'reader' : tab));
+
+    const f = spacing === 'airy' ? 1.8 : 1.6;
+    const body = SIZES[step - 1];
+    const verse = body + 2;
+    const fs = {
+      body, bodyLh: Math.round(body * f), verse, verseLh: Math.round(verse * (f - 0.1)), prayer: verse, prayerLh: Math.round(verse * (f - 0.1)),
+      title: TITLES[step - 1], titleLh: Math.round(TITLES[step - 1] * 1.18),
+    };
+
+    const set = (o) => this.setState(o);
+    const mark = (k) => ({ ...visited, [k]: true });
+    const openReader = (day, from) => set({ ro: { ...ro, [from]: day }, tab: from, sheet: 'none', visited: mark(from), readerY: false, min: false });
+
+    const week = [];
+    for (let d = 13; d <= 19; d++) {
+      const sel = d === TODAY;
+      const fut = d > TODAY;
+      week.push({
+        letter: WD[wdOf(d)].slice(0, 1), num: d, aria: (sel ? 'Today, ' : '') + WDL[wdOf(d)] + ' ' + d + ' December',
+        cur: sel ? 'date' : 'false', disabled: fut, opacity: fut ? 0.45 : 1, cursor: fut ? 'default' : 'pointer',
+        weight: sel ? 500 : 300, color: sel ? t.acc : t.ink, dot: sel ? t.acc : 'transparent',
+        pick: () => { if (!fut && !sel) openReader(d, 'today'); },
+      });
+    }
+
+    const past = [];
+    for (let d = TODAY; d >= 1; d--) {
+      const dv = d === TODAY ? REAL : { title: PH[d][0], ref: PH[d][1] };
+      past.push({
+        day: d, wd: d === TODAY ? 'TODAY' : WD[wdOf(d)], title: dv.title, ref: dv.ref + ' · KJV',
+        dateColor: d === TODAY ? t.acc : t.muted, open: () => openReader(d, 'past'),
+      });
+    }
+
+    const curDay = inReader ? readerDay : TODAY;
+    const month = [];
+    for (let i = 0; i < 35; i++) {
+      const d = i - 1;
+      if (d < 1 || d > 31) { month.push({ show: false }); continue; }
+      const has = d <= TODAY;
+      const sel = d === curDay;
+      month.push({
+        show: true, label: d, aria: (has ? '' : 'No devotional yet, ') + 'December ' + d, cur: sel ? 'date' : 'false', disabled: !has,
+        weight: sel ? 500 : 300, color: sel ? t.acc : t.ink, ring: sel ? t.acc : 'transparent',
+        opacity: has ? 1 : 0.4, cursor: has ? 'pointer' : 'default',
+        pick: () => {
+          if (!has) return;
+          const where = tab === 'settings' ? 'past' : tab;
+          if (d === TODAY && where === 'today') set({ sheet: 'none', ro: { ...ro, today: undefined } });
+          else openReader(d, where);
+        },
+      });
+    }
+
+    const steps = SIZES.map((_, i) => {
+      const on = i + 1 === step;
+      return { name: SIZE_NAMES[i], aria: on ? 'true' : 'false', dot: on ? 18 : 9, bg: on ? t.acc : t.sheet, border: on ? '0' : '1px solid ' + t.muted, pick: () => set({ step: i + 1 }) };
+    });
+    const opt = (on, label, pick) => ({ label, aria: on ? 'true' : 'false', weight: on ? 500 : 400, bg: on ? t.accSoft : 'transparent', border: on ? t.acc : 'transparent', color: on ? t.acc : t.muted, pick });
+    const appear = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([k, label]) => opt(k === appearance, label, () => set({ appearance: k })));
+    const spacingOpts = [['comfortable', 'Comfortable'], ['airy', 'Airy']].map(([k, label]) => opt(k === spacing, label, () => set({ spacing: k })));
+
+    const wrap = (n, lo, hi) => { const r = hi - lo + 1; return ((n - lo) % r + r) % r + lo; };
+    const rowStyle = (off) => ({ size: off === 0 ? 21 : 17, weight: off === 0 ? 500 : 400, color: off === 0 ? t.ink : t.muted });
+    const hourRows = [-2, -1, 0, 1, 2].map((o) => { const h = wrap(time.h + o, 1, 12); return { label: String(h), aria: h + " o'clock", ...rowStyle(o), pick: () => set({ time: { ...time, h } }) }; });
+    const minRows = [-2, -1, 0, 1, 2].map((o) => { const m = wrap(time.m / 5 + o, 0, 11) * 5; return { label: String(m).padStart(2, '0'), aria: m + ' minutes', ...rowStyle(o), pick: () => set({ time: { ...time, m } }) }; });
+    const apList = time.pm ? ['', 'AM', 'PM', '', ''] : ['', '', 'AM', 'PM', ''];
+    const apRows = apList.map((label, i) => ({ label, blank: !label, aria: label || 'empty', ...rowStyle(i - 2), pick: () => { if (label) set({ time: { ...time, pm: label === 'PM' } }); } }));
+    const timeLabel = time.h + ':' + String(time.m).padStart(2, '0') + ' ' + (time.pm ? 'PM' : 'AM');
+
+    const tabState = (k) => {
+      const on = tab === k;
+      return { cur: on ? 'page' : 'false', bg: on ? t.accSoft : 'transparent', color: on ? t.acc : t.ink, weight: on ? 500 : 400 };
+    };
+    const goTab = (k) => () => {
+      if (tab === k && ro[k]) set({ ro: { ...ro, [k]: undefined }, min: false });
+      else set({ tab: k, visited: mark(k), min: false });
+    };
+
+    const remShowTime = rem === 'pending' || rem === 'on';
+    const reading = view === 'today' || view === 'reader';
+    const tabsMin = min && reading;
+    const tabState2 = view;
+    return {
+      t, fs, fRead: READ, fUi: UI, fSys: SYS,
+      statusInk: t.ink, homeBar: sheet === 'shareSheet' || sheet === 'alert' ? t.sysInk : t.ink,
+      isWelcome: welcome, showTabs: !welcome,
+      mToday: !welcome && (view === 'today' || !!visited.today), dToday: view === 'today' ? 'visible' : 'hidden',
+      mPast: !welcome && (view === 'past' || !!visited.past || (inReader && tab === 'past')), dPast: view === 'past' ? 'visible' : 'hidden',
+      mReader: view === 'reader', mSettings: view === 'settings' || !!visited.settings, dSettings: view === 'settings' ? 'visible' : 'hidden',
+      td: devo(TODAY), rd: devo(readerDay || TODAY), todayCaps: 'FRIDAY, DECEMBER 18',
+      todayNormal: st === 'normal' || st === 'offline', isOffline: st === 'offline', isEmpty: st === 'empty', isError: st === 'error',
+      week, past, month, dow: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], steps, appear, spacingOpts,
+      hourRows, minRows, apRows, timeLabel,
+      tab_today: tabState('today'), tab_past: tabState('past'), tab_settings: tabState('settings'),
+      go_today: goTab('today'), go_past: goTab('past'), go_settings: goTab('settings'),
+      tabsFull: !tabsMin, tabsMin, minIsToday: tab === 'today', minIsPast: tab === 'past', fadeOp: tabsMin ? 0 : 1, view: tabState2,
+      expandTabs: () => set({ min: false }),
+      sizeName: SIZE_NAMES[step - 1], spacingName: spacing === 'airy' ? 'Airy' : 'Comfortable',
+      appearanceName: appearance === 'system' ? 'System' : (appearance === 'dark' ? 'Dark' : 'Light'),
+      remShowTime, remPending: rem === 'pending', remDenied: rem === 'denied', remNote: rem !== 'denied', remAria: remShowTime ? 'true' : 'false',
+      swTrack: remShowTime ? t.acc : t.swOff, swLeft: remShowTime ? 22 : 2,
+      wheelOpen: wheel && remShowTime, wheelAria: wheel ? 'true' : 'false', wheelTextColor: wheel ? t.acc : t.ink, wheelBorder: wheel ? t.acc : t.hair,
+      sAa: sheet === 'aa', sMonth: sheet === 'month', sShareP: sheet === 'sharePreview', sShareS: sheet === 'shareSheet', sPre: sheet === 'pre', sAlert: sheet === 'alert',
+      todayHair: this.v('todayY', false) ? t.hair : 'transparent',
+      pastHair: this.v('pastY', false) ? t.hair : 'transparent', pastTitleOp: this.v('pastY', false) ? 1 : 0,
+      readerHair: this.v('readerY', false) ? t.hair : 'transparent', readerTitleOp: this.v('readerY', false) ? 1 : 0,
+      setHair: this.v('setY', false) ? t.hair : 'transparent', setTitleOp: this.v('setY', false) ? 1 : 0,
+      begin: () => set({ welcome: false, tab: 'today', visited: mark('today') }),
+      goPast: () => set({ tab: 'past', visited: mark('past'), min: false }),
+      back: () => set({ ro: { ...ro, [tab]: undefined }, min: false }),
+      openAa: () => set({ sheet: 'aa' }), openMonth: () => set({ sheet: 'month' }), openShare: () => set({ sheet: 'sharePreview' }),
+      shareNow: () => set({ sheet: 'shareSheet' }), closeSheet: () => set({ sheet: 'none' }),
+      openYesterday: () => openReader(TODAY - 1, 'today'), retry: () => set({ st: 'normal' }),
+      toggleReminder: () => { if (remShowTime) set({ rem: 'off', wheel: false }); else set({ rem: 'pending', wheel: true }); },
+      toggleWheel: () => set({ wheel: !wheel }),
+      askPermission: () => set({ sheet: 'pre' }),
+      preContinue: () => set({ sheet: 'alert' }),
+      notNow: () => set({ sheet: 'none', rem: 'off', wheel: false }),
+      allow: () => set({ sheet: 'none', rem: 'on', wheel: false }),
+      deny: () => set({ sheet: 'none', rem: 'denied', wheel: false }),
+      setTodayEl: (el) => { if (el && el !== this._todayEl) { this._todayEl = el; this.applyScroll(el); } },
+      setReaderEl: (el) => {
+        if (!el) return;
+        const key = tab + ':' + readerDay;
+        if (el !== this._readerEl || key !== this._readerKey) {
+          const first = !this._readerEl;
+          this._readerEl = el; this._readerKey = key;
+          if (first) this.applyScroll(el); else el.scrollTop = 0;
+        }
+      },
+      setSetEl: (el) => { if (el && el !== this._setEl) { this._setEl = el; this.applyScroll(el); } },
+      onTodayScroll: (e) => this.scrolled('today', e, (y) => ({ todayY: y > 8 })),
+      onReaderScroll: (e) => this.scrolled('reader', e, (y) => ({ readerY: y > 90 })),
+      onPastScroll: (e) => { const y = e.currentTarget.scrollTop > 40; if (y !== this.v('pastY', false)) set({ pastY: y }); },
+      onSetScroll: (e) => { const y = e.currentTarget.scrollTop > 40; if (y !== this.v('setY', false)) set({ setY: y }); },
+    };
+  }
+}
+
+</script>
+</body>
+</html>
