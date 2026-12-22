@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Selah (repo: github.com/Invenator/Selah). Church devotional app (iOS and Android). Two people build it with Claude Code: Greatness (Rust core, iOS) and David (Android, API). Target: private beta 2026-12-28.
+Selah (repo: github.com/Invenator/Selah). Church devotional app (iOS and Android). Two people build it with Claude Code: Greatness (Rust core, iOS) and David (Android, API). Target: private beta 2027-01-08.
 
 Full design: `docs/ARCHITECTURE.md`. Decisions: `docs/decisions/`. App behaviour specs: `openspec/`.
 
