@@ -8,7 +8,7 @@ Design drafts for choosing a look. They are not app code: screens are built in `
 | Quiet Sanctuary | [quiet-sanctuary/](quiet-sanctuary/) | [Open](https://claude.ai/artifact/DAfr1cAhGZB6ZfNcjwS8Nc) | [Notes](../themes/quiet-sanctuary.md) |
 | Morning Light | [morning-light/](morning-light/) | [Open](https://claude.ai/artifact/SmrKfsnWaGp2DmLLqSm4ze) | [Notes](../themes/morning-light.md) |
 
-Each canvas has an iOS page and an Android page. Canvases open only for people invited to them. The source folders arrive in one pull request per theme.
+Each canvas has an iOS page and an Android page. Canvases open only for people invited to them. Each source folder has its own README.
 
 ## Portfolio
 
