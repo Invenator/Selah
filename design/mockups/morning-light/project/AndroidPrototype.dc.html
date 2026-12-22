@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Selah Morning Light prototype, Android</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400&amp;family=Poppins:wght@400;500;600;700&amp;family=Roboto:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+.b{border:0;background:transparent;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+.b:active{filter:brightness(.95)}
+.m{transition:border-radius 200ms}.m:active{border-radius:10px!important}
+.fr{font-variation-settings:'SOFT' 100}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+.rise{animation:rise 300ms cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rise{from{transform:translateY(48px)}}
+.fade{animation:fade 260ms ease-out}
+@keyframes fade{from{opacity:.4}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 412px; height: 915px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}; font-family: {{fUi}}; -webkit-font-smoothing: antialiased">
+<sc-if value="{{mToday}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; visibility: {{visToday}}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 48px; z-index: 10; background: {{t.barTint}}; opacity: {{todayBarOp}}; transition: opacity 200ms"></div>
+<div ref="{{setTodayEl}}" onScroll="{{onTodayScroll}}" style="position: absolute; inset: 0; overflow-y: auto">
+<div style="position: relative; background: {{hdrBg}}; overflow: hidden; padding-bottom: 80px">
+<div aria-hidden="true" style="position: absolute; top: {{sun.top}}; bottom: {{sun.bottom}}; right: {{sun.right}}px; width: {{sun.size}}px; height: {{sun.size}}px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #FFE866 0%, #FFD700 62%, #F7C600 100%); box-shadow: 0 0 0 16px rgba(255,215,0,0.16), 0 0 0 34px rgba(255,215,0,0.08), 0 0 80px 30px rgba(255,200,80,0.35)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(180deg, {{t.bgClear}} 0%, {{t.bg}} 100%)"></div>
+<div style="position: relative; padding: 48px 8px 0 20px">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 48px"><p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px"><span class="fr" style="font-family: 'Fraunces', Georgia, serif; font-size: {{z.f20}}px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: {{t.ink}}">Selah</span><span style="font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.4; font-weight: 600; color: {{t.hdrInk2}}">God's Embassy</span></p><button class="b" aria-label="Choose a date" onClick="{{openMonth}}" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: {{t.ink}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>
+<p class="fr" style="margin: 28px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f36}}px; line-height: 1.17; font-weight: 500; letter-spacing: -0.02em; color: {{t.ink}}">{{greeting}}</p>
+<p style="margin: 4px 0 0; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.4; font-weight: 600; color: {{t.hdrInk2}}">Friday, December 18</p>
+</div>
+</div>
+<div role="group" aria-label="This week" style="position: relative; z-index: 2; margin: -44px 20px 0; padding: 8px 4px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadow}}; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+<sc-for list="{{week}}" as="d" hint-placeholder-count="7"><button class="b" aria-label="{{d.aria}}" disabled="{{d.disabled}}" onClick="{{d.pick}}" style="min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; opacity: {{d.opacity}}; cursor: {{d.cursor}}"><span style="font-family: {{fUi}}; font-size: {{z.f12}}px; line-height: 1.3; font-weight: 600; color: {{t.ink2}}">{{d.letter}}</span><span style="width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1; font-weight: {{d.weight}}; background: {{d.bg}}; color: {{d.color}}; box-shadow: {{d.glow}}">{{d.num}}</span></button></sc-for>
+</div>
+<sc-if value="{{isOffline}}" hint-placeholder-val="{{ false }}"><div role="status" style="margin: 14px 20px 0; padding: 10px 16px; border-radius: 22px; background: {{t.verseBg}}; display: flex; gap: 10px; align-items: center; color: {{t.ink2}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M8.5 13.5a5 5 0 0 1 7 0M5 10a10 10 0 0 1 4-2.3M14.5 7.6A10 10 0 0 1 19 10"/><circle cx="12" cy="17.5" r="1" fill="currentColor"/></svg><span style="font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.35; font-weight: 600">You're offline. Saved devotionals still open.</span></div></sc-if>
+<sc-if value="{{todayNormal}}" hint-placeholder-val="{{ true }}"><div style="padding: 24px 20px 0">
+<h1 class="fr" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: {{fs.title}}px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; color: {{t.ink}}">It is time to go forward</h1>
+<p style="margin: 6px 0 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; color: {{t.ink2}}">God's Embassy | Daily Devotional</p>
+<section aria-label="Today's path" style="margin-top: 20px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadow}}; padding: 6px 0">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; padding: 12px 18px 6px"><h2 style="margin: 0; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; font-weight: 700; color: {{t.ink}}">Today's path</h2><span style="font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.4; color: {{t.ink2}}">About 7 minutes</span></div>
+<sc-for list="{{path}}" as="p" hint-placeholder-count="3"><div style="display: flex; align-items: center; padding-right: 8px"><button class="b" onClick="{{p.open}}" aria-label="{{p.aria}}" style="flex: 1; min-width: 0; min-height: 60px; padding-left: 16px; display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 38px; height: 38px; border-radius: 19px; background: {{t.accentTint}}; color: {{t.accent}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{p.isVerse}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h10a1 1 0 0 1 1 1v14l-6-3.5-6 3.5v-14a1 1 0 0 1 1-1z"/></svg></sc-if><sc-if value="{{p.isDevo}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8 4.5 4.5 4.5v13c3.5 0 6 .5 7.5 2 1.5-1.5 4-2 7.5-2v-13c-3.5 0-6 .5-7.5 2zM12 6.5v13"/></svg></sc-if><sc-if value="{{p.isPrayer}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c1.6 1.9 2.2 3.1 2.2 4.2a2.2 2.2 0 0 1-4.4 0c0-1.1.6-2.3 2.2-4.2zM9 12h6v8.5H9zM7 20.5h10"/></svg></sc-if></span><span style="flex: 1; min-width: 0; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: space-between; gap: 0 10px; border-top: {{p.divider}}"><span style="font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.35; font-weight: 700; color: {{t.ink}}">{{p.label}}</span><span style="font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; color: {{t.ink2}}">{{p.time}}</span></span></button><button class="b" role="checkbox" aria-checked="{{p.checked}}" aria-label="{{p.tickAria}}" onClick="{{p.toggle}}" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center"><span style="width: 28px; height: 28px; border-radius: 14px; box-sizing: border-box; border: {{p.ring}}; background: {{p.fill}}; color: {{t.onTick}}; display: flex; align-items: center; justify-content: center; transition: background-color 280ms ease"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: {{p.checkOp}}; transform: scale({{p.checkScale}}); transition: transform 300ms cubic-bezier(.34,1.56,.64,1), opacity 200ms"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div></sc-for>
+</section>
+<section aria-label="Key verse" style="margin-top: 16px; border-radius: 24px; background: {{t.verseBg}}; padding: 20px 20px 22px">
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.3; font-weight: 700; color: {{t.ink2}}"><span style="color: {{t.accent}}; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17.5c0-4.6 1.6-8 5.3-10l.9 1.4C8.9 10.4 8.2 12 8.1 13.5H10.5V19H5zM13.5 17.5c0-4.6 1.6-8 5.3-10l.9 1.4c-2.3 1.5-3 3.1-3.1 4.6H19V19h-5.5z"/></svg></span>Key verse</p>
+<p class="fr" style="margin: 12px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: {{fs.verse}}px; line-height: 1.5; font-weight: 400; color: {{t.ink}}">Now after the death of Moses the servant of the LORD it came to pass, that the LORD spake unto Joshua the son of Nun, Moses' minister, saying, Moses my servant is dead; now therefore arise, go over this Jordan, thou, and all this people, unto the land which I do give to them, even to the children of Israel.</p>
+<p style="margin: 14px 0 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; font-weight: 700; color: {{t.accent}}">Joshua 1:1–2 · KJV</p>
+</section>
+<sc-if value="{{notAllDone}}" hint-placeholder-val="{{ true }}"><button class="b m" onClick="{{startReading}}" style="margin-top: 20px; width: 100%; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: {{z.f17}}px; line-height: 1.3; font-weight: 700; text-align: center; box-shadow: {{t.btnShadow}}; ">{{startLabel}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></sc-if>
+<sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><div class="fade" style="margin-top: 20px; padding: 16px 18px; border-radius: 24px; background: {{t.tickBg}}; display: flex; gap: 12px; align-items: center"><span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 16px; background: {{t.tick}}; color: {{t.onTick}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="flex: 1; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.4; color: {{t.ink}}"><b style="font-weight: 700">You've finished today.</b> Tomorrow's devotional will be here in the morning.</span></div><button class="b" onClick="{{startReading}}" style="margin-top: 10px; width: 100%; min-height: 48px; border-radius: 16px; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.3; font-weight: 700; color: {{t.accent}}; text-align: center">Read it again</button></sc-if>
+</div></sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div style="margin: 24px 20px 0; padding: 32px 24px 26px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="width: 64px; height: 64px; position: relative; overflow: hidden"><div style="position: absolute; left: 12px; top: 24px; width: 40px; height: 40px; border-radius: 20px; background: #FFD700; box-shadow: 0 0 0 8px rgba(255,215,0,0.18)"></div><div style="position: absolute; left: 0; right: 0; top: 46px; height: 2px; background: {{t.outline}}"></div><div style="position: absolute; left: 0; right: 0; top: 48px; bottom: 0; background: {{t.card}}"></div></div>
+<p class="fr" style="margin: 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f23}}px; line-height: 1.26; font-weight: 600; color: {{t.ink}}">Today's devotional isn't here yet</p>
+<p style="margin: 8px 0 0; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.47; color: {{t.ink2}}">It usually arrives early in the morning. Yesterday's is ready to read while you wait.</p>
+<button class="b m" onClick="{{openYesterday}}" style="margin-top: 22px; width: 100%; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: {{z.f17}}px; line-height: 1.3; font-weight: 700; text-align: center; box-shadow: {{t.btnShadow}}; ">Read yesterday's devotional</button>
+</div></sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}"><div style="margin: 24px 20px 0; padding: 32px 24px 22px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 28px; background: {{t.accentTint}}; color: {{t.accent}}; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></span>
+<p class="fr" style="margin: 16px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f23}}px; line-height: 1.26; font-weight: 600; color: {{t.ink}}">We couldn't get new devotionals</p>
+<p style="margin: 8px 0 0; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.47; color: {{t.ink2}}">Check your connection and try again. Everything saved on this phone still opens.</p>
+<button class="b m" onClick="{{retry}}" style="margin-top: 22px; width: 100%; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: {{z.f17}}px; line-height: 1.3; font-weight: 700; text-align: center; box-shadow: {{t.btnShadow}}; ">Try again</button><button class="b" onClick="{{goPast}}" style="margin-top: 6px; width: 100%; min-height: 48px; border-radius: 16px; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.3; font-weight: 700; color: {{t.accent}}; text-align: center">Read past devotionals</button>
+</div></sc-if>
+<div style="height: {{navPad}}px"></div>
+</div>
+</div></sc-if>
+<sc-if value="{{mPast}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: {{t.bg}}; visibility: {{visPast}}">
+<div style="position: absolute; left: 0; right: 0; top: 0; z-index: 10; padding: 48px 8px 0; background: {{pastBarBg}}; transition: background-color 200ms">
+<div style="min-height: 64px; display: flex; align-items: center; justify-content: space-between"><span class="fr" aria-hidden="true" style="padding-left: 12px; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f22}}px; line-height: 1.27; font-weight: 600; color: {{t.ink}}; opacity: {{pastBarOp}}; transition: opacity 180ms">Past</span><button class="b" aria-label="Choose a date" onClick="{{openMonth}}" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: {{t.ink}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>
+</div>
+<div ref="{{setPastEl}}" data-scroll="past" onScroll="{{onPastScroll}}" style="position: absolute; inset: 0; overflow-y: auto; padding-top: 112px; box-sizing: border-box">
+<h1 class="fr" style="margin: 0; padding: 0 20px 4px; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f34}}px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: {{t.ink}}">Past</h1>
+<p style="margin: 0; padding: 0 20px; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.4; color: {{t.ink2}}">Every devotional, newest first.</p>
+<h2 style="margin: 0; padding: 20px 20px 10px; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; font-weight: 700; color: {{t.ink}}">December 2026</h2>
+<div role="list" style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{past}}" as="row" hint-placeholder-count="8"><div role="listitem"><button class="b" onClick="{{row.open}}" aria-label="{{row.aria}}" style="width: 100%; min-height: 76px; padding: 12px 14px 12px 12px; box-sizing: border-box; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadowSoft}}; display: flex; align-items: center; gap: 14px; text-align: left"><span style="flex: 0 0 auto; width: {{z.day}}px; height: {{z.day}}px; border-radius: 50%; background: {{row.circleBg}}; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: {{fUi}}; font-size: {{z.f11}}px; line-height: 1.18; font-weight: 700; color: {{row.circleInk2}}">{{row.wd}}</span><span class="fr" style="font-family: 'Fraunces', Georgia, serif; font-size: {{z.f20}}px; line-height: 1.1; font-weight: 600; color: {{row.circleInk}}">{{row.day}}</span></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.31; font-weight: 700; color: {{t.ink}}">{{row.title}}</span><span style="font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.4; color: {{t.ink2}}">{{row.ref}}</span><sc-if value="{{row.todayBelow}}" hint-placeholder-val="{{ false }}"><span style="margin-top: 4px; align-self: flex-start; padding: 2px 10px; border-radius: 14px; background: #FFD700; font-family: {{fUi}}; font-size: {{z.f12}}px; line-height: 1.4; font-weight: 700; color: #2B2420">Today</span></sc-if></span><sc-if value="{{row.todayEnd}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 auto; padding: 3px 11px; border-radius: 14px; background: #FFD700; font-family: {{fUi}}; font-size: {{z.f12}}px; line-height: 1.4; font-weight: 700; color: #2B2420">Today</span></sc-if><sc-if value="{{row.read}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 auto; width: 24px; height: 24px; border-radius: 12px; background: {{t.tickBg}}; color: {{t.tick}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if><sc-if value="{{row.chev}}" hint-placeholder-val="{{ true }}"><span style="flex: 0 0 auto; width: 24px; display: flex; align-items: center; justify-content: center; color: {{t.outline}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5"/></svg></span></sc-if></button></div></sc-for>
+</div>
+<p style="margin: 22px 20px 0; display: flex; gap: 8px; align-items: center; justify-content: center; font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.4; color: {{t.ink2}}"><span style="flex: 0 0 auto; color: {{t.tick}}; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>All 18 devotionals are saved on this phone.</p>
+<div style="height: {{navPad}}px"></div>
+</div>
+</div></sc-if>
+<sc-if value="{{mSettings}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: {{t.bg}}; visibility: {{visSettings}}">
+<div style="position: absolute; left: 0; right: 0; top: 0; z-index: 10; padding: 48px 8px 0; background: {{setBarBg}}; transition: background-color 200ms">
+<div style="min-height: 64px; display: flex; align-items: center; justify-content: space-between"><span class="fr" aria-hidden="true" style="padding-left: 12px; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f22}}px; line-height: 1.27; font-weight: 600; color: {{t.ink}}; opacity: {{setBarOp}}; transition: opacity 180ms">Settings</span></div>
+</div>
+<div ref="{{setSetEl}}" data-scroll="settings" onScroll="{{onSetScroll}}" style="position: absolute; inset: 0; overflow-y: auto; padding-top: 112px; box-sizing: border-box">
+<h1 class="fr" style="margin: 0; padding: 0 20px 2px; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f34}}px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: {{t.ink}}">Settings</h1>
+<h2 style="margin: 24px 0 8px; padding: 0 24px; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.3; font-weight: 700; color: {{t.ink2}}">Reading</h2>
+<div style="margin: 0 20px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadowSoft}}; overflow: hidden">
+<button class="b" onClick="{{openAa}}" style="width: 100%; min-height: 56px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 16px; background: {{t.accentTint}}; color: {{t.accent}}; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-weight: 600">Aa</span></span><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 8px 0"><span style="font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.35; font-weight: 600; color: {{t.ink}}">Text size</span><span style="font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; color: {{t.ink2}}">{{sizeName}}</span></span><span style="flex: 0 0 auto; color: {{t.outline}}; display: flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5"/></svg></span></button>
+<div style="margin-left: 62px; height: 1px; background: {{t.hair}}"></div>
+<button class="b" onClick="{{openAa}}" style="width: 100%; min-height: 56px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 16px; background: {{t.accentTint}}; color: {{t.accent}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 8px 0"><span style="font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.35; font-weight: 600; color: {{t.ink}}">Appearance</span><span style="font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; color: {{t.ink2}}">{{appearanceName}}</span></span><span style="flex: 0 0 auto; color: {{t.outline}}; display: flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5"/></svg></span></button>
+</div>
+<h2 style="margin: 24px 0 8px; padding: 0 24px; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.3; font-weight: 700; color: {{t.ink2}}">Daily reminder</h2>
+<div style="margin: 0 20px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadowSoft}}; overflow: hidden">
+<button class="b" role="switch" aria-checked="{{remAria}}" aria-label="Daily reminder" onClick="{{toggleReminder}}" style="width: 100%; min-height: 56px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 16px; background: {{t.accentTint}}; color: {{t.accent}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span style="flex: 1; padding: 8px 0; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.35; font-weight: 600; color: {{t.ink}}">Daily reminder</span><span aria-hidden="true" style="flex: 0 0 auto; position: relative; width: 52px; height: 32px; border-radius: 16px; box-sizing: border-box; background: {{sw.track}}; border: 2px solid {{sw.line}}; transition: background-color 250ms"><span style="position: absolute; top: 50%; left: {{sw.left}}px; width: {{sw.size}}px; height: {{sw.size}}px; margin-top: {{sw.mt}}px; border-radius: 12px; background: {{sw.knob}}; color: {{t.accent}}; display: flex; align-items: center; justify-content: center; transition: left 280ms cubic-bezier(.34,1.4,.64,1), width 200ms, height 200ms, margin 200ms"><sc-if value="{{remOn}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span></span></button>
+<sc-if value="{{remOn}}" hint-placeholder-val="{{ false }}"><div style="margin-left: 62px; height: 1px; background: {{t.hair}}"></div><button class="b" onClick="{{openTime}}" style="width: 100%; min-height: 56px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 16px; background: {{timeIconBg}}; color: {{timeIconInk}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{isAm}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></sc-if><sc-if value="{{isPm}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor"/></svg></sc-if></span><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 8px 0"><span style="font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.35; font-weight: 600; color: {{t.ink}}">Time</span><span style="padding: 5px 12px; border-radius: 17px; background: {{t.track}}; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.4; font-weight: 700; color: {{t.ink}}">{{timeLabel}}</span></span></button></sc-if>
+</div>
+<p style="margin: 8px 24px 0; font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.46; color: {{t.ink2}}">One gentle reminder a day to read the devotional. Nothing else.</p>
+<h2 style="margin: 24px 0 8px; padding: 0 24px; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.3; font-weight: 700; color: {{t.ink2}}">About</h2>
+<div style="margin: 0 20px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadowSoft}}; overflow: hidden">
+<div style="width: 100%; min-height: 56px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 16px; background: rgba(255,215,0,0.28); color: {{t.accent}}; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FFD700; box-shadow: 0 0 0 3px rgba(255,215,0,0.35)"></span></span><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 8px 0"><span style="font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.35; font-weight: 600; color: {{t.ink}}">Church</span><span style="font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; color: {{t.ink2}}">God's Embassy</span></span></div>
+<div style="margin-left: 62px; height: 1px; background: {{t.hair}}"></div>
+<div style="width: 100%; min-height: 56px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; gap: 14px"><span style="flex: 0 0 auto; width: 32px; height: 32px; border-radius: 16px; background: {{t.accentTint}}; color: {{t.accent}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 8px 0"><span style="font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.35; font-weight: 600; color: {{t.ink}}">Version</span><span style="font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; color: {{t.ink2}}">1.0 beta</span></span></div>
+</div>
+<p style="margin: 8px 24px 0; font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.46; color: {{t.ink2}}">Every devotional is saved on this phone, so you can read without a connection.</p>
+<div style="margin: 34px 20px 0; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span class="fr" style="font-family: 'Fraunces', Georgia, serif; font-size: {{z.f22}}px; line-height: 1.3; font-weight: 600; color: {{t.ink}}">Selah</span><span style="font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.4; color: {{t.ink2}}">A daily devotional from God's Embassy</span></div>
+<div style="height: {{navPad}}px"></div>
+</div>
+</div></sc-if>
+<sc-if value="{{peeking}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; z-index: 14; background: {{t.scrim}}; opacity: {{peek.dim}}"></div></sc-if>
+<sc-if value="{{mReader}}" hint-placeholder-val="{{ false }}"><div data-reader="1" style="position: absolute; inset: 0; z-index: 15; overflow: hidden; background: {{t.bg}}; transform: translateX({{peek.x}}px) scale({{peek.s}}); border-radius: {{peek.r}}px; box-shadow: {{peek.shadow}}; transition: {{peek.tr}}">
+<div style="position: absolute; left: 0; right: 0; top: 0; z-index: 10; padding: 48px 8px 0; background: {{readBarBg}}; transition: background-color 200ms">
+<div style="min-height: 64px; display: flex; align-items: center"><button class="b" aria-label="{{backAria}}" onClick="{{back}}" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: {{t.ink}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4.5M11 5.5L4.5 12l6.5 6.5"/></svg></button><span style="flex: 1; min-width: 0; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: {{fUi}}; font-size: {{z.f18}}px; line-height: 1.4; font-weight: 700; color: {{t.ink}}; opacity: {{readTitleOp}}; transition: opacity 160ms">{{rd.short}}</span><button class="b" aria-label="Text and appearance" onClick="{{openAa}}" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: {{t.ink}}"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 600">Aa</span></button><button class="b" aria-label="Share" onClick="{{openShare}}" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: {{t.ink}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="18.5" r="2.4"/><path d="M8.1 10.9l7.8-4.3M8.1 13.1l7.8 4.3"/></svg></button></div>
+</div>
+<div ref="{{setReadEl}}" data-scroll="read" onScroll="{{onReadScroll}}" style="position: absolute; inset: 0; overflow-y: auto; padding-top: 112px; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 300px; background: {{hdrBg}}; opacity: 0.55"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 150px; height: 150px; background: linear-gradient(180deg, {{t.bgClear}} 0%, {{t.bg}} 100%)"></div>
+<div style="position: relative; padding: 4px 20px 0">
+<p style="margin: 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; font-weight: 700; color: {{t.hdrInk2}}">{{rd.dateLabel}}</p>
+<h1 class="fr" style="margin: 6px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: {{fs.title}}px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; color: {{t.ink}}">{{rd.title}}</h1>
+<p style="margin: 6px 0 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; color: {{t.hdrInk2}}">God's Embassy | Daily Devotional</p>
+<section data-anchor="verse" aria-label="Key verse" style="margin-top: 20px; border-radius: 24px; background: {{t.verseBg}}; padding: 20px 20px 22px">
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.3; font-weight: 700; color: {{t.ink2}}"><span style="color: {{t.accent}}; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17.5c0-4.6 1.6-8 5.3-10l.9 1.4C8.9 10.4 8.2 12 8.1 13.5H10.5V19H5zM13.5 17.5c0-4.6 1.6-8 5.3-10l.9 1.4c-2.3 1.5-3 3.1-3.1 4.6H19V19h-5.5z"/></svg></span>Key verse</p>
+<p class="fr" style="margin: 12px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: {{fs.verse}}px; line-height: 1.5; font-weight: 400; color: {{t.ink}}">{{rd.verse}}</p>
+<p style="margin: 14px 0 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; font-weight: 700; color: {{t.accent}}">{{rd.ref}} · KJV</p>
+</section>
+<sc-if value="{{rd.full}}" hint-placeholder-val="{{ true }}"><div data-anchor="devo" style="padding-top: 6px">
+<sc-for list="{{rd.blocks}}" as="blk" hint-placeholder-count="6"><sc-if value="{{blk.isP}}" hint-placeholder-val="{{ true }}"><p style="margin: 18px 0 0; font-family: {{fUi}}; font-size: {{fs.body}}px; line-height: 1.55; color: {{t.ink}}"><sc-for list="{{blk.parts}}" as="pt" hint-placeholder-count="1"><sc-if value="{{pt.b}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 800">{{pt.t}}</b></sc-if><sc-if value="{{pt.r}}" hint-placeholder-val="{{ true }}">{{pt.t}}</sc-if></sc-for></p></sc-if><sc-if value="{{blk.isLi}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 14px; display: flex; gap: 12px"><span class="fr" style="flex: 0 0 auto; min-width: 18px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: {{fs.body}}px; line-height: 1.55; color: {{t.accent}}">{{blk.n}}.</span><p style="margin: 0; min-width: 0; overflow-wrap: break-word; font-family: {{fUi}}; font-size: {{fs.body}}px; line-height: 1.55; color: {{t.ink}}"><sc-for list="{{blk.parts}}" as="pt" hint-placeholder-count="1"><sc-if value="{{pt.b}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 800">{{pt.t}}</b></sc-if><sc-if value="{{pt.r}}" hint-placeholder-val="{{ true }}">{{pt.t}}</sc-if></sc-for></p></div></sc-if></sc-for>
+</div>
+<div data-anchor="readings" style="margin-top: 32px">
+<h2 style="margin: 0; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; font-weight: 700; color: {{t.ink}}">Readings</h2>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{rd.readings}}" as="rdg" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 16px 0 12px; border-radius: 26px; background: {{t.chipBg}}; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.4; font-weight: 700; color: {{t.ink}}"><span style="color: {{t.accent}}; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8 4.5 4.5 4.5v13c3.5 0 6 .5 7.5 2 1.5-1.5 4-2 7.5-2v-13c-3.5 0-6 .5-7.5 2zM12 6.5v13"/></svg></span>{{rdg}}</span></sc-for></div>
+<p style="margin: 10px 0 0; font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.4; color: {{t.ink2}}">Read these in your own Bible.</p>
+</div>
+<section data-anchor="prayer" aria-label="Prayer" style="margin-top: 28px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadow}}; padding: 20px 20px 22px">
+<h2 style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; font-weight: 700; color: {{t.ink}}"><span style="color: {{t.accent}}; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c1.6 1.9 2.2 3.1 2.2 4.2a2.2 2.2 0 0 1-4.4 0c0-1.1.6-2.3 2.2-4.2zM9 12h6v8.5H9zM7 20.5h10"/></svg></span>Prayer</h2>
+<ol style="margin: 4px 0 0; padding: 0; list-style: none"><sc-for list="{{rd.prayer}}" as="pp" hint-placeholder-count="5"><li style="margin-top: 14px; display: flex; gap: 12px; align-items: flex-start"><span style="flex: 0 0 auto; width: {{z.num}}px; height: {{z.num}}px; margin-top: {{fs.numTop}}px; border-radius: 50%; background: {{t.accentTint}}; display: flex; align-items: center; justify-content: center; font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1; font-weight: 800; color: {{t.accent}}">{{pp.n}}</span><span style="flex: 1; min-width: 0; font-family: {{fUi}}; font-size: {{fs.body}}px; line-height: 1.55; color: {{t.ink}}">{{pp.t}}</span></li></sc-for></ol>
+</section>
+<div style="margin-top: 40px; padding: 30px 22px 28px; border-radius: 24px; background: {{blessBg}}; display: flex; flex-direction: column; align-items: center; text-align: center">
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; background: #FFD700; box-shadow: 0 0 0 6px rgba(255,215,0,0.22), 0 0 24px 6px rgba(255,200,80,0.35)"></span>
+<p style="margin: 18px 0 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.3; font-weight: 700; color: {{t.hdrInk2}}">Blessing</p>
+<p class="fr" style="margin: 10px 0 0; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: {{fs.bless}}px; line-height: 1.45; color: {{t.ink}}">I command the strength of God over you. I see you at the next level. God bless you.</p>
+<p class="fr" style="margin: 22px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f18}}px; line-height: 1.33; font-weight: 600; color: {{t.ink}}">Pastor Bod</p>
+<p style="margin: 2px 0 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; color: {{t.hdrInk2}}">God's Embassy</p>
+</div>
+<sc-if value="{{showFinish}}" hint-placeholder-val="{{ true }}"><button class="b m" onClick="{{finish}}" style="margin-top: 24px; width: 100%; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: {{z.f17}}px; line-height: 1.3; font-weight: 700; text-align: center; box-shadow: {{t.btnShadow}}; "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Finish today's devotional</button></sc-if></sc-if>
+<sc-if value="{{rd.placeholder}}" hint-placeholder-val="{{ false }}"><p style="margin: 24px 0 0; padding: 16px 18px; border-radius: 20px; border: 1.5px dashed {{t.outline}}; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.5; color: {{t.ink2}}">Placeholder for the mockup. This date's devotional, readings and prayer points will come from the church's archive.</p></sc-if>
+<div style="height: {{navPad}}px"></div>
+</div>
+</div>
+</div></sc-if>
+<sc-if value="{{isComplete}}" hint-placeholder-val="{{ false }}"><div class="fade" data-scroll="complete" style="position: absolute; inset: 0; z-index: 30; background: {{t.bg}}; overflow-y: auto">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 440px; background: {{hdrBg}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 260px; height: 180px; background: linear-gradient(180deg, {{t.bgClear}} 0%, {{t.bg}} 100%)"></div>
+<div style="position: relative; min-height: 915px; box-sizing: border-box; padding: 120px 24px 48px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="flex: 0 0 auto; width: 76px; height: 76px; border-radius: 38px; background: radial-gradient(circle at 40% 38%, #FFE866 0%, #FFD700 62%, #F7C600 100%); box-shadow: 0 0 0 16px rgba(255,215,0,0.18), 0 0 0 36px rgba(255,215,0,0.08), 0 0 90px 30px rgba(255,200,80,0.4); display: flex; align-items: center; justify-content: center; color: #2B2420"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1 class="fr" style="margin: 56px 0 0; max-width: 340px; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f30}}px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; color: {{t.ink}}">You've finished today's devotional</h1>
+<p class="fr" style="margin: 16px 0 0; max-width: 330px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: {{z.f19}}px; line-height: 1.47; color: {{t.ink}}">“I command the strength of God over you. I see you at the next level. God bless you.”</p>
+<p style="margin: 10px 0 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; font-weight: 700; color: {{t.ink2}}">Pastor Bod</p>
+<button class="b m" onClick="{{done}}" style="margin-top: 32px; width: 100%; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: {{z.f17}}px; line-height: 1.3; font-weight: 700; text-align: center; box-shadow: {{t.btnShadow}}; ">Done</button>
+<sc-if value="{{offerAsk}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 22px; width: 100%; box-sizing: border-box; padding: 18px 18px 16px; border-radius: 24px; background: {{t.card}}; box-shadow: {{t.shadowSoft}}; text-align: left">
+<div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 20px; background: {{t.accentTint}}; color: {{t.accent}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><div style="flex: 1; min-width: 0"><p style="margin: 0; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.38; font-weight: 700; color: {{t.ink}}">Get a daily reminder?</p><p style="margin: 4px 0 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.43; color: {{t.ink2}}">A gentle note each morning, at a time you choose.</p></div></div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px"><button class="b m" onClick="{{offerNo}}" style="flex: 1 1 130px; min-height: 48px; box-sizing: border-box; border-radius: 16px; border: 1px solid {{t.outline}}; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.3; font-weight: 700; color: {{t.ink}}; text-align: center">Not now</button><button class="b m" onClick="{{offerYes}}" style="flex: 1 1 130px; min-height: 48px; box-sizing: border-box; border-radius: 16px; background: {{t.accentTint}}; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.3; font-weight: 700; color: {{t.accent}}; text-align: center">Remind me</button></div>
+</div></sc-if>
+<sc-if value="{{offerSet}}" hint-placeholder-val="{{ false }}"><p role="status" class="fade" style="margin: 22px 0 0; padding: 14px 18px; border-radius: 20px; background: {{t.tickBg}}; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.43; color: {{t.ink}}">Reminder set for {{timeLabel}}. You can change the time in Settings.</p></sc-if>
+</div>
+</div></sc-if>
+<sc-if value="{{isWelcome}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 40; background: {{t.bg}}; overflow-y: auto">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 600px; background: {{hdrBg}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 146px; top: {{z.wSun}}px; width: 120px; height: 120px; border-radius: 60px; background: radial-gradient(circle at 40% 38%, #FFE866 0%, #FFD700 62%, #F7C600 100%); box-shadow: 0 0 0 24px rgba(255,215,0,0.16), 0 0 0 52px rgba(255,215,0,0.07), 0 0 120px 40px rgba(255,200,80,0.4)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: {{z.wFade}}px; height: 240px; background: linear-gradient(180deg, {{t.bgClear}} 0%, {{t.bg}} 40%)"></div>
+<div style="position: relative; min-height: 915px; box-sizing: border-box; padding: {{z.wTop}}px 24px 44px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<p class="fr" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f56}}px; line-height: 1.07; font-weight: 600; letter-spacing: -0.03em; color: {{t.ink}}">Selah</p>
+<p style="margin: 6px 0 0; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.35; font-weight: 700; color: {{t.ink2}}">God's Embassy</p>
+<p class="fr" style="margin: 26px 0 24px; max-width: 320px; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f22}}px; line-height: 1.36; color: {{t.ink}}">A few quiet minutes with God, every morning.</p>
+<div style="flex: 1"></div>
+<p role="status" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.4; color: {{t.ink2}}"><span aria-hidden="true" style="display: flex; gap: 4px"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{t.accent}}"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: {{t.accent}}; opacity: 0.6"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: {{t.accent}}; opacity: 0.3"></span></span>Saving devotionals to this phone</p>
+<button class="b m" onClick="{{begin}}" style="margin-top: 14px; width: 100%; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: {{z.f17}}px; line-height: 1.3; font-weight: 700; text-align: center; box-shadow: {{t.btnShadow}}; ">Begin</button>
+</div>
+</div></sc-if>
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{ true }}"><nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; background: {{t.nav}}; padding-bottom: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<button class="b" aria-current="{{tab_today.cur}}" onClick="{{go_today}}" style="min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: {{tab_today.color}}"><span style="width: 56px; height: 32px; border-radius: 16px; background: {{tab_today.bg}}; display: flex; align-items: center; justify-content: center; transition: background-color 250ms"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 17.5a5.5 5.5 0 0 1 11 0z" fill="{{tab_today.fill}}"/><path d="M3 17.5h20M13 4.5v2.5M5.8 8.3l1.8 1.8M20.2 8.3l-1.8 1.8M8.5 21h9"/></svg></span><span style="font-family: {{fUi}}; font-size: {{z.f12}}px; line-height: 1.33; font-weight: {{tab_today.weight}}">Today</span></button>
+<button class="b" aria-current="{{tab_past.cur}}" onClick="{{go_past}}" style="min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: {{tab_past.color}}"><span style="width: 56px; height: 32px; border-radius: 16px; background: {{tab_past.bg}}; display: flex; align-items: center; justify-content: center; transition: background-color 250ms"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v15.5H7.5A2.5 2.5 0 0 1 5 18V5a1.5 1.5 0 0 1 1.5-1.5z" fill="{{tab_past.fill}}"/><path d="M5 18a2.5 2.5 0 0 1 2.5-2.5H19" stroke="{{tab_past.line}}"/></svg></span><span style="font-family: {{fUi}}; font-size: {{z.f12}}px; line-height: 1.33; font-weight: {{tab_past.weight}}">Past</span></button>
+<button class="b" aria-current="{{tab_settings.cur}}" onClick="{{go_settings}}" style="min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: {{tab_settings.color}}"><span style="width: 56px; height: 32px; border-radius: 16px; background: {{tab_settings.bg}}; display: flex; align-items: center; justify-content: center; transition: background-color 250ms"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.4" fill="{{tab_settings.knob}}"/><circle cx="15.5" cy="12" r="2.4" fill="{{tab_settings.knob}}"/><circle cx="8" cy="17" r="2.4" fill="{{tab_settings.knob}}"/></svg></span><span style="font-family: {{fUi}}; font-size: {{z.f12}}px; line-height: 1.33; font-weight: {{tab_settings.weight}}">Settings</span></button>
+</nav></sc-if>
+<sc-if value="{{snackOn}}" hint-placeholder-val="{{ false }}"><div role="status" class="rise" style="position: absolute; left: 16px; right: 16px; bottom: {{snackBottom}}px; z-index: 45; border-radius: 16px; background: {{t.snack}}; color: {{t.snackInk}}; box-shadow: 0 6px 20px rgba(0,0,0,0.25); padding: 14px 8px 4px 18px">
+<p style="margin: 0; padding-right: 10px; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.43">The reminder stays off. To turn it on, allow notifications for Selah in Android Settings.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px"><button class="b" onClick="{{snackClose}}" style="min-height: 48px; padding: 0 12px; font-family: {{fUi}}; font-size: {{z.f14}}px; font-weight: 700; color: {{t.snackInk}}">Dismiss</button><button class="b" onClick="{{snackClose}}" style="min-height: 48px; padding: 0 12px; font-family: {{fUi}}; font-size: {{z.f14}}px; font-weight: 700; color: {{t.snackAct}}">Open Settings</button></div>
+</div></sc-if>
+<sc-if value="{{sAa}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 50"><button class="b" aria-label="Close" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-modal="true" aria-label="Text and appearance" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 843px; border-radius: 28px 28px 0 0; background: {{t.sheet}}; display: flex; flex-direction: column; overflow: hidden; margin-bottom: {{sheetDrop}}px">
+<button class="b" aria-label="Close sheet" onClick="{{closeSheet}}" onPointerDown="{{dragDown}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragUp}}" onPointerCancel="{{dragUp}}" style="position: relative; z-index: 2; flex: 0 0 auto; height: 48px; margin-bottom: -12px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab"><span style="width: 32px; height: 4px; border-radius: 2px; background: {{t.outline}}"></span></button>
+<div data-scroll="sheet" style="position: relative; overflow-y: auto; padding-bottom: 40px"><h2 style="margin: 0; padding: 0 24px; font-family: {{fUi}}; font-size: {{z.f18}}px; line-height: 1.35; font-weight: 800; color: {{t.ink}}">Text and appearance</h2>
+<p style="margin: 16px 24px 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.3; font-weight: 700; color: {{t.ink2}}">Text size</p>
+<div role="radiogroup" aria-label="Text size" style="margin: 10px 20px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px"><sc-for list="{{steps}}" as="st" hint-placeholder-count="5"><button class="b" role="radio" aria-checked="{{st.aria}}" aria-label="{{st.name}}" onClick="{{st.pick}}" style="min-height: 48px; border-radius: {{st.radius}}; background: {{st.bg}}; color: {{st.color}}; transition: border-radius 250ms cubic-bezier(.34,1.4,.64,1), background-color 200ms; display: flex; align-items: center; justify-content: center"><span class="fr" aria-hidden="true" style="font-family: 'Fraunces', Georgia, serif; font-size: {{st.glyph}}px; line-height: 1; font-weight: 600">A</span></button></sc-for></div>
+<p style="margin: 14px 24px 0; font-family: {{fUi}}; font-size: {{fs.body}}px; line-height: 1.55; color: {{t.ink}}">The time to go forward does not always look like it…</p>
+<p style="margin: 20px 24px 0; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.3; font-weight: 700; color: {{t.ink2}}">Appearance</p>
+<div role="radiogroup" aria-label="Appearance" style="margin: 10px 20px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px"><sc-for list="{{appear}}" as="ap" hint-placeholder-count="3"><button class="b" role="radio" aria-checked="{{ap.aria}}" onClick="{{ap.pick}}" style="min-height: 48px; border-radius: {{ap.radius}}; background: {{ap.bg}}; color: {{ap.color}}; transition: border-radius 250ms cubic-bezier(.34,1.4,.64,1), background-color 200ms; display: flex; align-items: center; justify-content: center; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.3; font-weight: 700">{{ap.label}}</button></sc-for></div></div>
+</div>
+</div></sc-if>
+<sc-if value="{{sMonth}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 50"><button class="b" aria-label="Close" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-modal="true" aria-label="Choose a date" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 843px; border-radius: 28px 28px 0 0; background: {{t.sheet}}; display: flex; flex-direction: column; overflow: hidden; margin-bottom: {{sheetDrop}}px">
+<button class="b" aria-label="Close sheet" onClick="{{closeSheet}}" onPointerDown="{{dragDown}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragUp}}" onPointerCancel="{{dragUp}}" style="position: relative; z-index: 2; flex: 0 0 auto; height: 48px; margin-bottom: -12px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab"><span style="width: 32px; height: 4px; border-radius: 2px; background: {{t.outline}}"></span></button>
+<div data-scroll="sheet" style="position: relative; overflow-y: auto; padding-bottom: 40px"><h2 class="fr" style="margin: 0; padding: 0 24px; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f22}}px; line-height: 1.3; font-weight: 600; color: {{t.ink}}">December 2026</h2>
+<div style="margin: 14px 20px 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+<sc-for list="{{dow}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-family: {{fUi}}; font-size: {{z.f12}}px; line-height: 1.4; font-weight: 700; color: {{t.ink2}}; padding-bottom: 6px">{{w}}</span></sc-for>
+<sc-for list="{{month}}" as="c" hint-placeholder-count="35"><div style="height: 52px; display: flex; align-items: center; justify-content: center"><sc-if value="{{c.show}}" hint-placeholder-val="{{ true }}"><button class="b" aria-label="{{c.aria}}" disabled="{{c.disabled}}" onClick="{{c.pick}}" style="width: 48px; height: 48px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.2; font-weight: {{c.weight}}; background: {{c.bg}}; color: {{c.color}}; opacity: {{c.opacity}}; cursor: {{c.cursor}}; box-shadow: {{c.glow}}">{{c.label}}<span style="width: 5px; height: 5px; border-radius: 3px; background: {{c.dot}}"></span></button></sc-if></div></sc-for>
+</div>
+<p style="margin: 8px 24px 0; font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.4; color: {{t.ink2}}">A dot means a devotional is there. Every one reads offline.</p></div>
+</div>
+</div></sc-if>
+<sc-if value="{{sShareP}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 50"><button class="b" aria-label="Close" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-modal="true" aria-label="Share preview" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 843px; border-radius: 28px 28px 0 0; background: {{t.sheet}}; display: flex; flex-direction: column; overflow: hidden; margin-bottom: {{sheetDrop}}px">
+<button class="b" aria-label="Close sheet" onClick="{{closeSheet}}" onPointerDown="{{dragDown}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragUp}}" onPointerCancel="{{dragUp}}" style="position: relative; z-index: 2; flex: 0 0 auto; height: 48px; margin-bottom: -12px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab"><span style="width: 32px; height: 4px; border-radius: 2px; background: {{t.outline}}"></span></button>
+<div data-scroll="sheet" style="position: relative; overflow-y: auto; padding-bottom: 40px"><h2 style="margin: 0; padding: 0 24px; font-family: {{fUi}}; font-size: {{z.f18}}px; line-height: 1.35; font-weight: 800; color: {{t.ink}}">Share</h2>
+<p style="margin: 2px 24px 24px; font-family: {{fUi}}; font-size: {{z.f15}}px; line-height: 1.4; color: {{t.ink2}}">This is what people will receive.</p>
+<div style="width: 330px; height: 330px; margin: 0 auto; border-radius: 28px; overflow: hidden; position: relative; background: linear-gradient(160deg, #E6E2F5 0%, #FBD3D0 48%, #FFE3C7 100%); box-sizing: border-box; padding: 28px 28px 24px; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(120,72,40,0.22)">
+<div aria-hidden="true" style="position: absolute; right: -30px; top: -30px; width: 130px; height: 130px; border-radius: 65px; background: radial-gradient(circle, rgba(255,215,0,0.95) 0%, rgba(255,215,0,0.55) 38%, rgba(255,215,0,0) 70%)"></div>
+<div style="position: relative; display: flex; align-items: baseline; gap: 8px"><span class="fr" style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: #2B2420">Selah</span><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 12px; font-weight: 700; color: #5F544D">{{sc.date}}</span></div>
+<div style="flex: 1"></div>
+<p class="fr" style="position: relative; margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: {{sc.size}}px; line-height: {{sc.lh}}px; font-weight: 400; color: #2B2420">“{{sc.verse}}”</p>
+<p style="position: relative; margin: 14px 0 0; font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 13px; font-weight: 800; color: #963A1E">{{sc.ref}} · KJV</p>
+<div style="flex: 1"></div>
+<p style="position: relative; margin: 0; font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 12px; font-weight: 700; color: #5F544D">{{sc.title}} · God's Embassy</p>
+</div>
+
+<p style="margin: 18px 32px 0; text-align: center; font-family: {{fUi}}; font-size: {{z.f13}}px; line-height: 1.46; color: {{t.ink2}}">Shared as a square picture with the key verse.</p>
+<div style="padding: 0 20px"><button class="b m" onClick="{{shareNow}}" style="margin-top: 24px; width: 100%; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: {{z.f17}}px; line-height: 1.3; font-weight: 700; text-align: center; box-shadow: {{t.btnShadow}}; "><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="18.5" r="2.4"/><path d="M8.1 10.9l7.8-4.3M8.1 13.1l7.8 4.3"/></svg>Share</button></div></div>
+</div>
+</div></sc-if>
+<sc-if value="{{sShareS}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 50"><button class="b" aria-label="Close" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-modal="true" aria-label="Share with" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 843px; border-radius: 28px 28px 0 0; background: {{t.sysBg}}; display: flex; flex-direction: column; overflow: hidden; margin-bottom: {{sheetDrop}}px">
+<button class="b" aria-label="Close sheet" onClick="{{closeSheet}}" onPointerDown="{{dragDown}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragUp}}" onPointerCancel="{{dragUp}}" style="position: relative; z-index: 2; flex: 0 0 auto; height: 48px; margin-bottom: -12px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab"><span style="width: 32px; height: 4px; border-radius: 2px; background: {{t.sysInk2}}"></span></button>
+<div data-scroll="sheet" style="position: relative; overflow-y: auto; padding-bottom: 40px"><div style="font-family: Roboto, system-ui, sans-serif; color: {{t.sysInk}}"><p style="margin: 0; text-align: center; font-size: {{z.f16}}px; line-height: 1.4; font-weight: 500">Sharing image</p>
+<div style="margin: 14px auto 0; width: 132px; height: 132px; border-radius: 20px; background: linear-gradient(160deg, #E6E2F5 0%, #FBD3D0 48%, #FFE3C7 100%); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 600; color: #2B2420">Selah</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><button class="b" onClick="{{closeSheet}}" style="min-height: 48px; padding: 0 20px; border-radius: 24px; background: {{t.sysTile}}; display: flex; align-items: center; gap: 8px; font-size: {{z.f14}}px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</button><button class="b" onClick="{{closeSheet}}" style="min-height: 48px; padding: 0 20px; border-radius: 24px; background: {{t.sysTile}}; display: flex; align-items: center; gap: 8px; font-size: {{z.f14}}px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 16a5.7 5.7 0 0 1 0-8M16 8a5.7 5.7 0 0 1 0 8M5.2 18.8a9.6 9.6 0 0 1 0-13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></svg>Nearby</button></div>
+<div style="margin: 18px 20px 0; height: 1px; background: {{t.sysSep}}"></div>
+<div style="margin-top: 18px; padding: 0 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax({{z.app}}px, 1fr)); gap: 12px 0"><button class="b" onClick="{{closeSheet}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 56px; height: 56px; border-radius: 28px; background: {{t.sysTile}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4z"/></svg></span><span style="font-size: {{z.f12}}px; line-height: 1.3">Messages</span></button><button class="b" onClick="{{closeSheet}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 56px; height: 56px; border-radius: 28px; background: {{t.sysTile}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span style="font-size: {{z.f12}}px; line-height: 1.3">Email</span></button><button class="b" onClick="{{closeSheet}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 56px; height: 56px; border-radius: 28px; background: {{t.sysTile}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4"/></svg></span><span style="font-size: {{z.f12}}px; line-height: 1.3">Notes</span></button><button class="b" onClick="{{closeSheet}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 56px; height: 56px; border-radius: 28px; background: {{t.sysTile}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h6l2 2.5h9V19h-17z"/></svg></span><span style="font-size: {{z.f12}}px; line-height: 1.3">Files</span></button></div></div></div>
+</div>
+</div></sc-if>
+<sc-if value="{{sPre}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 50"><button class="b" aria-label="Close" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; height: 100%; background: {{t.scrim}}"></button>
+<div role="dialog" aria-modal="true" aria-label="Daily reminder" class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 843px; border-radius: 28px 28px 0 0; background: {{t.sheet}}; display: flex; flex-direction: column; overflow: hidden; margin-bottom: {{sheetDrop}}px">
+<button class="b" aria-label="Close sheet" onClick="{{closeSheet}}" onPointerDown="{{dragDown}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragUp}}" onPointerCancel="{{dragUp}}" style="position: relative; z-index: 2; flex: 0 0 auto; height: 48px; margin-bottom: -12px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab"><span style="width: 32px; height: 4px; border-radius: 2px; background: {{t.outline}}"></span></button>
+<div data-scroll="sheet" style="position: relative; overflow-y: auto; padding-bottom: 40px"><div style="padding: 36px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="flex: 0 0 auto; width: 84px; height: 84px; border-radius: 42px; background: radial-gradient(circle at 40% 38%, #FFE866 0%, #FFD700 62%, #F7C600 100%); box-shadow: 0 0 0 14px rgba(255,215,0,0.16), 0 0 26px 14px rgba(255,200,80,0.22); display: flex; align-items: center; justify-content: center; color: #2B2420"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></div>
+<h2 class="fr" style="margin: 34px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: {{z.f30}}px; line-height: 1.2; font-weight: 600; color: {{t.ink}}">A gentle morning reminder</h2>
+<p style="margin: 12px 0 0; max-width: 340px; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.5; color: {{t.ink2}}">Pick a time, and Selah will remind you once a day to read the devotional. You can change it or turn it off in Settings.</p>
+<p style="margin: 14px 0 0; max-width: 340px; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.43; color: {{t.ink2}}">Next, your phone will ask to allow notifications.</p>
+<button class="b m" onClick="{{preContinue}}" style="margin-top: 28px; width: 100%; min-height: 56px; padding: 10px 20px; box-sizing: border-box; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: {{fUi}}; font-size: {{z.f17}}px; line-height: 1.3; font-weight: 700; text-align: center; box-shadow: {{t.btnShadow}}; ">Continue</button><button class="b" onClick="{{closeSheet}}" style="margin-top: 8px; width: 100%; min-height: 48px; border-radius: 16px; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1.3; font-weight: 700; color: {{t.accent}}; text-align: center">Not now</button>
+</div></div>
+</div>
+</div></sc-if>
+<sc-if value="{{sTime}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 60; background: {{t.scrim}}; display: flex; align-items: center; justify-content: center">
+<div role="dialog" aria-modal="true" aria-label="Select time" class="fade" style="width: 336px; max-height: 800px; overflow-y: auto; border-radius: 28px; background: {{t.dialog}}; padding: 24px 24px 16px; box-sizing: border-box; box-shadow: 0 12px 40px rgba(0,0,0,0.25)">
+<h2 style="margin: 0 0 18px; font-family: {{fUi}}; font-size: {{z.f14}}px; line-height: 1.4; font-weight: 700; color: {{t.ink2}}">Select time</h2>
+<div style="display: flex; align-items: center; gap: 6px"><button class="b" aria-label="{{tp.hhAria}}" aria-pressed="{{tp.hhOn}}" onClick="{{tp.hhPick}}" style="flex: 1; height: 96px; border-radius: 16px; background: {{tp.hhBg}}; color: {{tp.hhInk}}; text-align: center; font-family: {{fUi}}; font-size: {{z.f52}}px; line-height: 1; font-weight: 500">{{tp.hh}}</button><span aria-hidden="true" style="font-family: {{fUi}}; font-size: 44px; line-height: 1; color: {{t.ink}}">:</span><button class="b" aria-label="{{tp.mmAria}}" aria-pressed="{{tp.mmOn}}" onClick="{{tp.mmPick}}" style="flex: 1; height: 96px; border-radius: 16px; background: {{tp.mmBg}}; color: {{tp.mmInk}}; text-align: center; font-family: {{fUi}}; font-size: {{z.f52}}px; line-height: 1; font-weight: 500">{{tp.mm}}</button>
+<div role="radiogroup" aria-label="AM or PM" style="margin-left: 6px; flex: 0 0 56px; height: 96px; box-sizing: border-box; border: 1px solid {{t.outline}}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column"><button class="b" role="radio" aria-checked="{{tp.amOn}}" onClick="{{tp.am}}" style="flex: 1; background: {{tp.amBg}}; color: {{tp.amInk}}; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1; font-weight: 700; text-align: center">AM</button><button class="b" role="radio" aria-checked="{{tp.pmOn}}" onClick="{{tp.pm}}" style="flex: 1; border-top: 1px solid {{t.outline}}; background: {{tp.pmBg}}; color: {{tp.pmInk}}; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1; font-weight: 700; text-align: center">PM</button></div></div>
+<div role="radiogroup" aria-label="{{tp.dialAria}}" style="position: relative; margin: 24px auto 0; width: 256px; height: 256px; border-radius: 128px; background: {{t.track}}">
+<div aria-hidden="true" style="position: absolute; left: 127px; top: 28px; width: 2px; height: 100px; background: {{t.accent}}; transform-origin: 1px 100px; transform: rotate({{tp.angle}}deg)"></div>
+<div aria-hidden="true" style="position: absolute; left: 124px; top: 124px; width: 8px; height: 8px; border-radius: 4px; background: {{t.accent}}"></div>
+<sc-for list="{{tp.dial}}" as="n" hint-placeholder-count="12"><button class="b" role="radio" aria-checked="{{n.on}}" aria-label="{{n.aria}}" onClick="{{n.pick}}" style="position: absolute; left: {{n.x}}px; top: {{n.y}}px; width: 48px; height: 48px; border-radius: 24px; background: {{n.bg}}; color: {{n.ink}}; display: flex; align-items: center; justify-content: center; font-family: {{fUi}}; font-size: {{z.f16}}px; line-height: 1; font-weight: 600">{{n.label}}</button></sc-for>
+</div>
+<div style="margin-top: 18px; display: flex; justify-content: flex-end; gap: 8px"><button class="b" onClick="{{closeSheet}}" style="min-height: 48px; padding: 0 16px; border-radius: 16px; font-family: {{fUi}}; font-size: {{z.f15}}px; font-weight: 700; color: {{t.accent}}">Cancel</button><button class="b" onClick="{{tp.ok}}" style="min-height: 48px; padding: 0 20px; border-radius: 16px; font-family: {{fUi}}; font-size: {{z.f15}}px; font-weight: 700; color: {{t.accent}}">OK</button></div>
+</div>
+</div></sc-if>
+<sc-if value="{{sAlert}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 60; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-family: Roboto, system-ui, sans-serif">
+<div role="alertdialog" aria-modal="true" aria-label="Allow notifications" class="fade" style="width: 332px; max-height: 780px; overflow-y: auto; border-radius: 28px; background: {{t.sysBg}}; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; color: {{t.sysInk}}">
+<span style="color: {{t.sysInk2}}; display: flex"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>
+<p style="margin: 16px 0 24px; font-size: {{z.f20}}px; line-height: 1.35; font-weight: 400">Allow <b style="font-weight: 600">Selah</b> to send you notifications?</p>
+<button class="b" onClick="{{allow}}" style="width: 100%; min-height: 56px; border-radius: 20px 20px 6px 6px; background: {{t.sysTile}}; font-size: {{z.f16}}px; font-weight: 500; text-align: center">Allow</button>
+<button class="b" onClick="{{deny}}" style="margin-top: 4px; width: 100%; min-height: 56px; border-radius: 6px 6px 20px 20px; background: {{t.sysTile}}; font-size: {{z.f16}}px; font-weight: 500; text-align: center">Don't allow</button>
+</div>
+</div></sc-if>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><div data-edge="left" aria-hidden="true" onPointerDown="{{edge_left}}" onPointerMove="{{edgeMove}}" onPointerUp="{{edgeUp}}" onPointerCancel="{{edgeCancel}}" style="position: absolute; left: 0; top: 112px; bottom: 96px; width: 18px; z-index: 70; touch-action: none"></div><div data-edge="right" aria-hidden="true" onPointerDown="{{edge_right}}" onPointerMove="{{edgeMove}}" onPointerUp="{{edgeUp}}" onPointerCancel="{{edgeCancel}}" style="position: absolute; right: 0; top: 112px; bottom: 96px; width: 18px; z-index: 70; touch-action: none"></div></sc-if>
+<sc-if value="{{arrowOn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; {{arrow.side}}: {{arrow.x}}px; top: {{arrow.y}}px; z-index: 71; pointer-events: none; width: 44px; height: 44px; border-radius: 22px; background: {{t.sysTile}}; color: {{t.sysInk}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></div></sc-if>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 48px; z-index: 80; pointer-events: none; color: {{t.ink}}">
+<span style="position: absolute; left: 26px; top: 15px; font-family: Roboto, system-ui, sans-serif; font-size: 15px; line-height: 18px; font-weight: 500">{{clock}}</span>
+<div style="position: absolute; left: 194px; top: 12px; width: 24px; height: 24px; border-radius: 12px; background: #000000"></div>
+<div style="position: absolute; right: 24px; top: 16px; display: flex; gap: 6px; align-items: center"><svg width="17" height="16" viewBox="0 0 17 16"><path d="M8.5 14L1 5.2a11 11 0 0 1 15 0z" fill="currentColor"/></svg><svg width="15" height="16" viewBox="0 0 15 16"><path d="M14 2v12H2z" fill="currentColor"/></svg><svg width="10" height="16" viewBox="0 0 10 16"><path d="M3.4 1h3.2v1.4H8A1.2 1.2 0 0 1 9.2 3.600v10.200A1.200 1.200 0 0 1 8 15H2a1.200 1.200 0 0 1-1.200-1.200V3.600A1.200 1.200 0 0 1 2 2.400h1.400z" fill="currentColor"/></svg></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 152px; bottom: 9px; width: 108px; height: 4px; border-radius: 2px; z-index: 90; pointer-events: none; background: {{handle}}"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Look"},"tod":{"editor":"enum","options":["morning","afternoon","evening"],"default":"morning","section":"Look"},"textStep":{"editor":"range","min":1,"max":5,"step":1,"default":3,"section":"Look"},"fontScale":{"editor":"enum","options":["100%","115%","130%","150%","180%","200%"],"default":"100%","section":"Look"},"font":{"editor":"enum","options":["Nunito Sans","Poppins"],"default":"Nunito Sans","section":"Look"},"screen":{"editor":"enum","options":["welcome","today","read","complete","past","reader","settings"],"default":"today","section":"Start"},"state":{"editor":"enum","options":["normal","offline","empty","error"],"default":"normal","section":"Start"},"sheet":{"editor":null},"date":{"editor":null},"anchor":{"editor":null},"scroll":{"editor":null},"reminder":{"editor":null},"done":{"editor":null},"offer":{"editor":null},"peek":{"editor":null},"snack":{"editor":null},"$preview":{"width":412,"height":915}}'>
+const TODAY = 18;
+const BODY = [
+  { p: [['The scripture above is the word of the Lord to Joshua. It was an emotional time for him. He just lost his master, Moses, and God said to him, "Boy, get over it. It is time to move on and go forward!"', 0]] },
+  { p: [['The time to go forward does not always look like it; quite often the things happening around you may not be favourable, but you have to take a step. There is a time to act, and a time to pray.', 0]] },
+  { p: [['Below are a few things that may stop you from going forward:', 0]] },
+  { n: 1, p: [['Overcarefulness.', 1], [' This is analysis-paralysis. I know of people who are just too careful and make little or no progress. Overcarefulness destroys the passion behind a vision. It is the root of fear.', 0]] },
+  { n: 2, p: [['Emotions.', 1], [' Many of us are very emotional, especially when we have gone through hard times. It may be a broken relationship or a loss of any kind. God has asked me to tell you to move on, GO FORWARD.', 0]] },
+  { n: 3, p: [['Past failures.', 1], [' Learn from them and move forward. Most of the lessons we learn are from past failures.', 0]] },
+  { n: 4, p: [['Obstacles.', 1], [' Oftentimes, obstacles are mirages created by Satan. Many of us assess an obstacle from afar without moving towards it.', 0]] },
+  { p: [['One of the obstacles the children of Israel faced was the Red Sea. God said to Moses IT IS NOT TIME TO GET SPIRITUAL AND PRAY.', 0]] },
+  { p: [['I want you to know that prayer will not do what faith ought to do!', 1]] },
+  { p: [['They needed faith to move forward and not prayer.', 0]] },
+];
+const REAL = {
+  title: 'It is time to go forward',
+  ref: 'Joshua 1:1–2',
+  verse: "Now after the death of Moses the servant of the LORD it came to pass, that the LORD spake unto Joshua the son of Nun, Moses' minister, saying, Moses my servant is dead; now therefore arise, go over this Jordan, thou, and all this people, unto the land which I do give to them, even to the children of Israel.",
+  prayer: ['Thank God for His word to you today', 'Rebuke everything that has crippled your progress.', 'Ask God for strength and courage', 'Ask Him to restore the passion for your vision', 'Pray for this devotional that it will bless more souls.'],
+  readings: ['Genesis 13', 'Joshua 1', 'Mark 4'],
+};
+// Placeholder titles for Dec 1-17 (mockup only, not real devotionals). Verses are KJV.
+const PH = {
+  17: ['Be strong and of a good courage', 'Joshua 1:9', 'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.'],
+  16: ['A way in the wilderness', 'Isaiah 43:19', 'Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.'],
+  15: ['Learning to be still', 'Psalm 46:10', 'Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.'],
+  14: ['Strength for this season', 'Philippians 4:13', 'I can do all things through Christ which strengtheneth me.'],
+  13: ['Trust that directs your path', 'Proverbs 3:5–6', 'Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.'],
+  12: ['New every morning', 'Lamentations 3:22–23', "It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."],
+  11: ['The substance of faith', 'Hebrews 11:1', 'Now faith is the substance of things hoped for, the evidence of things not seen.'],
+  10: ['A city set on a hill', 'Matthew 5:14', 'Ye are the light of the world. A city that is set on an hill cannot be hid.'],
+  9: ['Ambassadors for Christ', '2 Corinthians 5:20', "Now then we are ambassadors for Christ, as though God did beseech you by us: we pray you in Christ's stead, be ye reconciled to God."],
+  8: ['The Lord is my shepherd', 'Psalm 23:1', 'The LORD is my shepherd; I shall not want.'],
+  7: ['Wings as eagles', 'Isaiah 40:31', 'But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.'],
+  6: ['All things for good', 'Romans 8:28', 'And we know that all things work together for good to them that love God, to them who are the called according to his purpose.'],
+  5: ['Doers of the word', 'James 1:22', 'But be ye doers of the word, and not hearers only, deceiving your own selves.'],
+  4: ['Abide in the vine', 'John 15:5', 'I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing.'],
+  3: ['A lamp unto my feet', 'Psalm 119:105', 'Thy word is a lamp unto my feet, and a light unto my path.'],
+  2: ['Walk humbly with thy God', 'Micah 6:8', 'He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?'],
+  1: ['This is the day', 'Psalm 118:24', 'This is the day which the LORD hath made; we will rejoice and be glad in it.'],
+};
+const READ = { 17: 1, 16: 1, 15: 1, 13: 1, 12: 1, 11: 1, 9: 1, 8: 1, 6: 1, 5: 1, 3: 1, 2: 1, 1: 1 };
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const wdOf = (d) => (d + 1) % 7; // Dec 1 2026 is a Tuesday
+const SIZES = [14, 15, 16, 19, 22];
+const TITLES = [26, 27, 28, 31, 34];
+const SIZE_NAMES = ['Extra small', 'Small', 'Medium', 'Large', 'Extra large'];
+const NUN = "'Nunito Sans', system-ui, sans-serif";
+const POP = "'Poppins', system-ui, sans-serif";
+const HDR = {
+  light: {
+    morning: 'linear-gradient(165deg, #E6E2F5 0%, #FBD3D0 50%, #FFE3C7 100%)',
+    afternoon: 'linear-gradient(165deg, #FFF1DC 0%, #FFE3C7 55%, #FFEBDD 100%)',
+    evening: 'linear-gradient(165deg, #DCD6F0 0%, #E6E2F5 40%, #FBD3D0 100%)',
+  },
+  dark: {
+    morning: 'linear-gradient(165deg, #2A2540 0%, #3B2A3A 100%)',
+    afternoon: 'linear-gradient(165deg, #2E2A45 0%, #3B2E3E 100%)',
+    evening: 'linear-gradient(165deg, #201D33 0%, #2A2540 55%, #3B2A3A 100%)',
+  },
+};
+const SUN = {
+  morning: { top: '150px', bottom: 'auto', right: 40, size: 60 },
+  afternoon: { top: '76px', bottom: 'auto', right: 74, size: 52 },
+  evening: { top: 'auto', bottom: '18px', right: 118, size: 58 },
+};
+const GREET = { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' };
+const CLOCK = { morning: '6:42', afternoon: '1:15', evening: '7:48' };
+
+// Android's system font size: small text grows more than large text, so big titles don't overflow.
+const SP_IN = [8, 10, 12, 14, 18, 20, 24, 30, 100];
+const SP_OUT = {
+  '115%': [9.2, 11.5, 13.8, 16.4, 19.8, 21.8, 25.2, 30, 100],
+  '130%': [10.4, 13, 15.6, 18.8, 21.6, 23.6, 26.4, 30, 100],
+  '150%': [12, 15, 18, 22, 24, 26, 28, 30, 100],
+  '180%': [14.4, 18, 21.6, 24.4, 27.6, 30.8, 32.8, 34.8, 100],
+  '200%': [16, 20, 24, 26, 30, 34, 36, 38, 100],
+};
+function sp(n, scale) {
+  const out = SP_OUT[scale];
+  if (!out) return n;
+  let i = 1;
+  while (i < SP_IN.length - 1 && n > SP_IN[i]) i++;
+  const k = (n - SP_IN[i - 1]) / (SP_IN[i] - SP_IN[i - 1]);
+  return Math.round((out[i - 1] + k * (out[i] - out[i - 1])) * 10) / 10;
+}
+const SP_USED = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 30, 34, 36, 52, 56];
+
+function bool(v) { return v === true || v === 'true'; }
+
+function theme(dark) {
+  if (!dark) return {
+    bg: '#FFF8F1', bgClear: 'rgba(255,248,241,0)', card: '#FFFFFF', ink: '#2B2420', ink2: '#6E625A', hdrInk2: '#5F544D',
+    accent: '#B4492A', onAccent: '#FFFFFF', accentTint: 'rgba(180,73,42,0.10)', outline: '#9A8E85', hair: '#F1E7DD',
+    tick: '#3F7D5A', onTick: '#FFFFFF', tickBg: 'rgba(63,125,90,0.12)', verseBg: '#FFF1E6', chipBg: '#FBEFE9',
+    goldTint: 'rgba(255,215,0,0.24)',
+    shadow: '0 1px 2px rgba(120,72,40,0.06), 0 10px 30px rgba(120,72,40,0.09)',
+    shadowSoft: '0 1px 2px rgba(120,72,40,0.05), 0 6px 18px rgba(120,72,40,0.07)',
+    btnShadow: '0 8px 20px rgba(180,73,42,0.25)',
+    glass: 'rgba(255,255,255,0.74)', glassBorder: 'rgba(43,36,32,0.08)', glassShadow: '0 4px 14px rgba(120,72,40,0.10)', tabShadow: '0 10px 30px rgba(120,72,40,0.16)',
+    bar: 'rgba(255,248,241,0.86)', scrim: 'rgba(43,36,32,0.32)', sheet: '#FFF8F1', sheetClear: 'rgba(255,248,241,0)', track: '#F3E9DF',
+    nav: '#FCEFE4', navPill: '#F6D9CC', barTint: '#FCEFE4', dialog: '#FFFFFF', segOff: '#F3E1D5', swOff: '#F3E9DF', snack: '#3A302A', snackInk: '#FFF8F1', snackAct: '#F2A27E',
+    sysBg: '#F1F0F4', sysInk: '#1B1B1F', sysInk2: '#5E5E66', sysSep: 'rgba(27,27,31,0.14)', sysTile: '#DCDEE8',
+  };
+  return {
+    bg: '#1B1A24', bgClear: 'rgba(27,26,36,0)', card: '#262433', ink: '#F3EEE8', ink2: '#B3AAB8', hdrInk2: '#B3AAB8',
+    accent: '#F2A27E', onAccent: '#1B1A24', accentTint: 'rgba(242,162,126,0.14)', outline: '#7A7390', hair: '#34313F',
+    tick: '#8CCFA8', onTick: '#1B1A24', tickBg: 'rgba(140,207,168,0.14)', verseBg: '#2E2A3C', chipBg: '#2E2A3C',
+    goldTint: 'rgba(255,215,0,0.16)',
+    shadow: '0 1px 2px rgba(0,0,0,0.30), 0 10px 30px rgba(0,0,0,0.22)',
+    shadowSoft: '0 1px 2px rgba(0,0,0,0.25), 0 6px 18px rgba(0,0,0,0.18)',
+    btnShadow: '0 8px 20px rgba(242,162,126,0.18)',
+    glass: 'rgba(44,41,58,0.74)', glassBorder: 'rgba(243,238,232,0.10)', glassShadow: '0 4px 14px rgba(0,0,0,0.35)', tabShadow: '0 10px 30px rgba(0,0,0,0.45)',
+    bar: 'rgba(27,26,36,0.86)', scrim: 'rgba(0,0,0,0.5)', sheet: '#211F2C', sheetClear: 'rgba(33,31,44,0)', track: '#302D3D',
+    nav: '#24222F', navPill: '#56403E', barTint: '#24222F', dialog: '#262433', segOff: '#3A3547', swOff: '#302D3D', snack: '#F3EEE8', snackInk: '#2B2420', snackAct: '#A33F22',
+    sysBg: '#2B2B30', sysInk: '#E8E6EA', sysInk2: '#B4B2BA', sysSep: 'rgba(232,230,234,0.16)', sysTile: '#45464F',
+  };
+}
+
+function devo(day) {
+  const dl = WDL[wdOf(day)] + ', December ' + day;
+  const short = WD[wdOf(day)] + ', Dec ' + day;
+  if (day === TODAY) {
+    return {
+      ...REAL, full: true, placeholder: false, dateLabel: dl, short,
+      blocks: BODY.map((b) => ({ isP: !b.n, isLi: !!b.n, n: b.n || 0, parts: b.p.map(([t, bold]) => ({ t, b: !!bold, r: !bold })) })),
+      prayer: REAL.prayer.map((t, i) => ({ n: i + 1, t })),
+    };
+  }
+  const p = PH[day];
+  return { title: p[0], ref: p[1], verse: p[2], full: false, placeholder: true, dateLabel: dl, short, blocks: [], prayer: [], readings: [] };
+}
+
+// The share picture always shows the devotional that is open. Joshua 1:1-2 is long, so today's picture uses verse 2.
+function shareCard(day) {
+  const d = day === TODAY
+    ? { title: REAL.title, ref: 'Joshua 1:2', verse: 'Moses my servant is dead; now therefore arise, go over this Jordan, thou, and all this people, unto the land which I do give to them, even to the children of Israel.' }
+    : { title: PH[day][0], ref: PH[day][1], verse: PH[day][2] };
+  const long = d.verse.length > 150;
+  return { ...d, date: 'December ' + day + ', 2026', size: long ? 18 : 20, lh: long ? 25 : 29 };
+}
+
+class Component extends DCLogic {
+  v(k, d) { const s = this.state || {}; return s[k] !== undefined ? s[k] : d; }
+
+  componentDidUpdate(prev) {
+    const keys = ['screen', 'date', 'sheet', 'state', 'reminder', 'textStep', 'done', 'anchor', 'offer', 'peek', 'snack'];
+    if (keys.some((k) => prev[k] !== this.props[k])) {
+      const clear = {};
+      Object.keys(this.state || {}).forEach((k) => { clear[k] = undefined; });
+      this.setState(clear);
+    }
+  }
+
+  topIn(a, el) {
+    let y = 0; let n = a;
+    while (n && n !== el) { y += n.offsetTop; n = n.offsetParent; }
+    return y;
+  }
+
+  // Opens the page at one part. Stops correcting as soon as the reader scrolls by hand.
+  scrollTo(el, anchor) {
+    let set = null;
+    const go = () => {
+      if (set !== null && Math.abs(el.scrollTop - set) > 2) return;
+      if (anchor === 'end') el.scrollTop = el.scrollHeight;
+      else if (/^[0-9]+$/.test(String(anchor))) el.scrollTop = Number(anchor);
+      else {
+        const a = el.querySelector('[data-anchor="' + anchor + '"]');
+        if (a) el.scrollTop = Math.max(0, this.topIn(a, el) - 124);
+      }
+      set = el.scrollTop; this._lastTop = set;
+    };
+    go();
+    [120, 500, 1500].forEach((ms) => setTimeout(go, ms));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+  }
+
+  // A part ticks once it has been on screen, so jumping to Prayer doesn't tick the parts above it.
+  checkTicks(el) {
+    if (!el || !this._readIsToday) return;
+    const top = el.scrollTop;
+    const lo = Math.min(this._lastTop === undefined ? top : this._lastTop, top) + 112;
+    const hi = top + el.clientHeight - 88;
+    this._lastTop = top;
+    const ticks = this.v('ticks', this._ticks0 || {});
+    const q = (k) => el.querySelector('[data-anchor="' + k + '"]');
+    const seen = (y) => y > lo && y < hi;
+    const next = { ...ticks };
+    const v = q('verse'); if (v && seen(this.topIn(v, el) + v.offsetHeight / 2)) next.verse = true;
+    const r = q('readings'); if (r && seen(this.topIn(r, el))) next.devo = true;
+    const p = q('prayer'); if (p && seen(this.topIn(p, el) + p.offsetHeight)) next.prayer = true;
+    if (next.verse !== ticks.verse || next.devo !== ticks.devo || next.prayer !== ticks.prayer) this.setState({ ticks: next });
+  }
+
+  renderVals() {
+    const P = this.props;
+    const set = (o) => this.setState(o);
+    const screen0 = P.screen || 'today';
+    const date0 = Number(P.date || TODAY);
+    const tod = SUN[P.tod] ? P.tod : 'morning';
+    const scale = P.fontScale || '100%';
+    const welcome = this.v('welcome', screen0 === 'welcome');
+    const complete = this.v('complete', screen0 === 'complete');
+    const tab = this.v('tab', screen0 === 'reader' ? 'past' : (['past', 'settings'].includes(screen0) ? screen0 : 'today'));
+    const ro = this.v('ro', screen0 === 'reader' ? { past: date0 } : (screen0 === 'read' ? { today: TODAY } : {}));
+    const anchorReq = this.v('anchorReq', { key: 'p', anchor: P.anchor || P.scroll || '' });
+    const sheet = this.v('sheet', P.sheet || 'none');
+    const st = this.v('st', P.state || 'normal');
+    const rem = this.v('rem', P.reminder || 'off');
+    const snack = this.v('snack', bool(P.snack));
+    const step = this.v('step', Math.min(5, Math.max(1, Number(P.textStep || 3))));
+    const appearance = this.v('appearance', 'system');
+    const dark = appearance === 'system' ? bool(P.dark) : appearance === 'dark';
+    const t = theme(dark);
+    const time = this.v('time', { h: 6, m: 30, pm: false });
+    const visited = this.v('visited', { [tab]: true });
+    const done0 = P.done || 'none';
+    this._ticks0 = done0 === 'all' ? { verse: true, devo: true, prayer: true } : (done0 === 'some' ? { verse: true } : {});
+    const ticks = this.v('ticks', this._ticks0);
+    const offer = this.v('offer', P.offer || 'ask');
+
+    const readerDay = tab !== 'settings' ? ro[tab] : undefined;
+    const inReader = !welcome && !complete && !!readerDay;
+    const view = welcome ? 'welcome' : (complete ? 'complete' : (tab === 'settings' ? 'settings' : (inReader ? 'reader' : tab)));
+    this._readIsToday = inReader && readerDay === TODAY;
+
+    const z = {};
+    SP_USED.forEach((n) => { z['f' + n] = sp(n, scale); });
+    z.day = Math.max(52, Math.ceil(z.f11 * 1.18 + z.f20 * 1.1 + 18));
+    z.num = Math.max(28, Math.ceil(z.f13 * 1.7));
+    z.app = scale === '100%' ? 80 : 120;
+    const roomy = ['100%', '115%', '130%'].includes(scale);
+    const lift = roomy ? 0 : 150;
+    z.wSun = 300 - lift; z.wFade = 380 - lift; z.wTop = 484 - lift;
+    const body = sp(SIZES[step - 1], scale);
+    const fs = { body, verse: sp(SIZES[step - 1] + 1, scale), bless: sp(SIZES[step - 1] + 3, scale), title: sp(TITLES[step - 1], scale), numTop: Math.round((body * 1.55 - z.num) / 2) };
+    const navH = Math.round(Math.max(64, 32 + 2 + z.f12 * 1.33 + 12)) + 24;
+
+    const mark = (k) => ({ ...visited, [k]: true });
+    const openReader = (day, from, anchor) => set({ ro: { ...ro, [from]: day }, tab: from, sheet: 'none', snack: false, visited: mark(from), readY: false, anchorReq: { key: String(Date.now()), anchor: anchor || '' } });
+
+    const week = [];
+    for (let d = 13; d <= 19; d++) {
+      const sel = d === TODAY;
+      const fut = d > TODAY;
+      week.push({
+        letter: WD[wdOf(d)][0], num: d, aria: (sel ? 'Today, ' : '') + WDL[wdOf(d)] + ' ' + d + ' December',
+        disabled: fut, opacity: fut ? 0.45 : 1, cursor: fut ? 'default' : 'pointer', weight: sel ? 800 : 600,
+        bg: sel ? '#FFD700' : 'transparent', color: sel ? '#2B2420' : t.ink,
+        glow: sel ? '0 0 0 4px rgba(255,215,0,0.22), 0 4px 14px rgba(255,190,0,0.35)' : 'none',
+        pick: () => { if (!fut) openReader(d, 'today'); },
+      });
+    }
+
+    const path = [['verse', 'Key verse', '1 min'], ['devo', 'Devotional', '4 min'], ['prayer', 'Prayer', '2 min']].map(([k, label, tm], i) => {
+      const on = !!ticks[k];
+      return {
+        label, time: tm, isVerse: k === 'verse', isDevo: k === 'devo', isPrayer: k === 'prayer', aria: label + ', about ' + tm + (on ? ', done' : ''),
+        checked: on ? 'true' : 'false', tickAria: label + ' done',
+        divider: i === 0 ? '0' : '1px solid ' + t.hair,
+        ring: on ? '0' : '1.5px solid ' + t.outline, fill: on ? t.tick : 'transparent',
+        checkOp: on ? 1 : 0, checkScale: on ? 1 : 0.4,
+        toggle: () => set({ ticks: { ...ticks, [k]: !on } }),
+        open: () => { set({ ticks: { ...ticks, [k]: true } }); openReader(TODAY, 'today', k); },
+      };
+    });
+    const nDone = ['verse', 'devo', 'prayer'].filter((k) => ticks[k]).length;
+    const allDone = nDone === 3;
+    const nextKey = !ticks.verse ? 'verse' : (!ticks.devo ? 'devo' : 'prayer');
+
+    const past = [];
+    for (let d = TODAY; d >= 1; d--) {
+      const isT = d === TODAY;
+      const dv = isT ? REAL : { title: PH[d][0], ref: PH[d][1] };
+      const read = isT ? allDone : !!READ[d];
+      past.push({
+        day: d, wd: WD[wdOf(d)], title: dv.title, ref: dv.ref + ' · KJV', todayEnd: isT && roomy, todayBelow: isT && !roomy, read: read && !(isT && roomy), chev: !read && !(isT && roomy),
+        aria: WDL[wdOf(d)] + ' ' + d + ' December: ' + dv.title + (isT ? ', today' : '') + (read ? ', read' : ''),
+        circleBg: isT ? '#FFD700' : t.goldTint, circleInk: isT ? '#2B2420' : t.ink, circleInk2: isT ? '#2B2420' : t.ink2,
+        open: () => openReader(d, 'past'),
+      });
+    }
+
+    const curDay = inReader ? readerDay : TODAY;
+    const month = [];
+    for (let i = 0; i < 35; i++) {
+      const d = i - 1;
+      if (d < 1 || d > 31) { month.push({ show: false }); continue; }
+      const has = d <= TODAY;
+      const sel = d === curDay;
+      month.push({
+        show: true, label: d, aria: (has ? '' : 'No devotional yet, ') + 'December ' + d, disabled: !has,
+        weight: sel ? 800 : 600, bg: sel ? '#FFD700' : 'transparent', color: sel ? '#2B2420' : t.ink,
+        glow: sel ? '0 0 0 3px rgba(255,215,0,0.22)' : 'none', opacity: has ? 1 : 0.4, cursor: has ? 'pointer' : 'default',
+        dot: has && !sel ? t.accent : 'transparent',
+        pick: () => {
+          if (!has) return;
+          const where = tab === 'settings' ? 'past' : tab;
+          if (d === TODAY && where === 'today') set({ sheet: 'none', ro: { ...ro, today: undefined } });
+          else openReader(d, where);
+        },
+      });
+    }
+
+    // Connected button group: the chosen segment is a full pill, the rest keep small inner corners.
+    const seg = (on, i, n) => ({
+      aria: on ? 'true' : 'false', bg: on ? t.accent : t.segOff, color: on ? t.onAccent : t.ink,
+      radius: on ? '24px' : [i === 0 ? '24px' : '8px', i === n - 1 ? '24px' : '8px', i === n - 1 ? '24px' : '8px', i === 0 ? '24px' : '8px'].join(' '),
+    });
+    const steps = SIZES.map((_, i) => ({ name: SIZE_NAMES[i], glyph: [14, 16, 19, 23, 28][i], ...seg(i + 1 === step, i, 5), pick: () => set({ step: i + 1 }) }));
+    const appear = [['system', 'System'], ['light', 'Dawn'], ['dark', 'Dusk']].map(([k, label], i) => ({ label, ...seg(k === appearance, i, 3), pick: () => set({ appearance: k }) }));
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const timeLabel = time.h + ':' + pad(time.m) + ' ' + (time.pm ? 'PM' : 'AM');
+    const d = this.v('draft', { ...time, mode: 'h' });
+    const dset = (o) => set({ draft: { ...d, ...o } });
+    const hourMode = d.mode === 'h';
+    const at = hourMode ? d.h % 12 : d.m / 5;
+    const tp = {
+      hh: String(d.h), mm: pad(d.m), hhAria: 'Hour, ' + d.h, mmAria: 'Minute, ' + d.m, hhOn: hourMode ? 'true' : 'false', mmOn: hourMode ? 'false' : 'true',
+      hhPick: () => dset({ mode: 'h' }), mmPick: () => dset({ mode: 'm' }),
+      hhBg: hourMode ? t.navPill : t.track, mmBg: hourMode ? t.track : t.navPill, hhInk: t.ink, mmInk: t.ink,
+      amOn: d.pm ? 'false' : 'true', pmOn: d.pm ? 'true' : 'false', am: () => dset({ pm: false }), pm: () => dset({ pm: true }),
+      amBg: d.pm ? 'transparent' : t.navPill, pmBg: d.pm ? t.navPill : 'transparent', amInk: t.ink, pmInk: t.ink,
+      angle: at * 30, dialAria: hourMode ? 'Hour' : 'Minute',
+      dial: Array.from({ length: 12 }, (_, i) => {
+        const a = i * Math.PI / 6;
+        const on = i === at;
+        const n = hourMode ? (i || 12) : i * 5;
+        return {
+          label: hourMode ? String(n) : pad(n), aria: n + (hourMode ? " o'clock" : ' minutes'), on: on ? 'true' : 'false',
+          x: Math.round(104 + 100 * Math.sin(a)), y: Math.round(104 - 100 * Math.cos(a)),
+          bg: on ? t.accent : 'transparent', ink: on ? t.onAccent : t.ink,
+          pick: () => dset(hourMode ? { h: n, mode: 'm' } : { m: n }),
+        };
+      }),
+      ok: () => set({ time: { h: d.h, m: d.m, pm: d.pm }, sheet: 'none', draft: undefined }),
+    };
+
+    const tabState = (k) => {
+      const on = tab === k;
+      return { cur: on ? 'page' : 'false', bg: on ? t.navPill : 'transparent', color: on ? t.accent : t.ink2, weight: on ? 800 : 600, fill: on ? 'currentColor' : 'none', line: on ? t.navPill : 'currentColor', knob: on ? 'currentColor' : t.nav };
+    };
+    const goTab = (k) => () => {
+      if (tab === k && ro[k]) set({ ro: { ...ro, [k]: undefined } });
+      else set({ tab: k, visited: mark(k), snack: false });
+    };
+
+    const closeSheet = () => set({ sheet: 'none', draft: undefined, sheetDrop: 0 });
+    const finishDone = () => set({ complete: false, tab: 'today', ro: { ...ro, today: undefined }, visited: mark('today'), snack: false });
+    const back = () => set({ ro: { ...ro, [tab]: undefined }, visited: mark(tab) });
+    const goBack = () => {
+      if (sheet !== 'none') closeSheet();
+      else if (view === 'complete') finishDone();
+      else if (view === 'reader') back();
+      else if (tab !== 'today') set({ tab: 'today', visited: mark('today'), snack: false });
+    };
+
+    // System back gesture. The Reader shrinks under the finger and the page behind it peeks out.
+    const g = this.v('g', P.peek ? { p: Number(P.peek), side: 'left', y: 430, still: true } : null);
+    const unit = (e) => e.currentTarget.parentElement.getBoundingClientRect();
+    const edgeStart = (side) => (e) => {
+      const box = unit(e); const k = box.width / 412;
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* a lost pointer just cancels */ }
+      this._edge = { x: e.clientX, k, side };
+      set({ g: { p: 0, side, y: (e.clientY - box.top) / k } });
+    };
+    const edgeEnd = (commit) => () => {
+      if (!this._edge) return;
+      this._edge = null;
+      const p = this._p || 0; this._p = 0;
+      set({ g: null });
+      if (commit && p > 0.35) goBack();
+    };
+    const peeking = !!g && view === 'reader' && sheet === 'none';
+    const pp = peeking ? g.p : 0;
+    const dir = g && g.side === 'right' ? -1 : 1;
+    const peek = { x: Math.round(21 * pp * dir), s: 1 - 0.14 * pp, r: pp ? 32 : 0, dim: 0.75, shadow: pp ? '0 10px 40px rgba(0,0,0,0.28)' : 'none', tr: g ? 'none' : 'transform 260ms cubic-bezier(.2,.9,.3,1.1), border-radius 260ms' };
+
+    const remOn = rem === 'on';
+    const deny = () => {
+      if (this.v('alertFrom', 'settings') === 'offer') set({ sheet: 'none', rem: 'denied', offer: 'no', snack: true });
+      else set({ sheet: 'none', rem: 'denied', snack: true });
+    };
+    const behind = (k) => !welcome && tab === k && (view === k || peeking);
+    const visible = (k) => (behind(k) ? 'visible' : 'hidden');
+    const showTabs = !welcome && view !== 'complete';
+    return {
+      t, z, fs, fUi: P.font === 'Poppins' ? POP : NUN,
+      hdrBg: HDR[dark ? 'dark' : 'light'][tod], sun: SUN[tod], greeting: GREET[tod], clock: CLOCK[tod],
+      handle: sheet === 'shareSheet' ? t.sysInk : t.ink,
+      isWelcome: welcome, isComplete: view === 'complete', showTabs, navPad: navH + 24,
+      mToday: !welcome && (tab === 'today' || !!visited.today), visToday: visible('today'),
+      mPast: !welcome && (tab === 'past' || !!visited.past), visPast: visible('past'),
+      mSettings: !welcome && (tab === 'settings' || !!visited.settings), visSettings: visible('settings'),
+      mReader: view === 'reader', peeking, peek,
+      canBack: !welcome && (view !== 'today' || sheet !== 'none'),
+      edge_left: edgeStart('left'), edge_right: edgeStart('right'),
+      edgeMove: (e) => {
+        if (!this._edge) return;
+        const { x, k, side } = this._edge;
+        const dx = (e.clientX - x) / k * (side === 'left' ? 1 : -1);
+        this._p = Math.min(1, Math.max(0, dx / 140));
+        const box = unit(e);
+        set({ g: { p: this._p, side, y: (e.clientY - box.top) / k } });
+      },
+      edgeUp: edgeEnd(true), edgeCancel: edgeEnd(false),
+      arrowOn: !!g && g.p > 0.05, arrow: { side: g ? g.side : 'left', x: g ? Math.round(-30 + 38 * Math.min(1, g.p * 1.6)) : 0, y: g ? Math.round(Math.min(780, Math.max(120, g.y - 22))) : 0 },
+      rd: devo(readerDay || TODAY), sc: shareCard(readerDay || TODAY), showFinish: this._readIsToday,
+      backAria: tab === 'past' ? 'Back to Past' : 'Back to Today',
+      blessBg: dark ? 'linear-gradient(165deg, #2A2540 0%, #3B2A3A 100%)' : 'linear-gradient(165deg, #FFF1E6 0%, #FDE3DC 60%, #F1ECF8 100%)',
+      todayNormal: st === 'normal' || st === 'offline', isOffline: st === 'offline', isEmpty: st === 'empty', isError: st === 'error',
+      week, path, allDone, notAllDone: !allDone, startLabel: nDone === 0 ? "Read today's devotional" : 'Continue reading',
+      past, month, dow: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], steps, appear, tp,
+      timeLabel, isAm: !time.pm, isPm: time.pm,
+      timeIconBg: time.pm ? 'rgba(120,110,180,0.16)' : 'rgba(255,215,0,0.28)', timeIconInk: time.pm ? (dark ? '#C9C2F0' : '#4E4690') : (dark ? '#FFD700' : '#8A6A00'),
+      tab_today: tabState('today'), tab_past: tabState('past'), tab_settings: tabState('settings'),
+      go_today: goTab('today'), go_past: goTab('past'), go_settings: goTab('settings'),
+      sizeName: SIZE_NAMES[step - 1], appearanceName: appearance === 'system' ? 'System' : (appearance === 'dark' ? 'Dusk' : 'Dawn'),
+      remOn, remAria: remOn ? 'true' : 'false',
+      sw: remOn ? { track: t.accent, line: t.accent, left: 22, size: 24, mt: -12, knob: t.onAccent === '#FFFFFF' ? '#FFFFFF' : '#1B1A24' } : { track: t.swOff, line: t.outline, left: 6, size: 16, mt: -8, knob: t.ink2 },
+      offerAsk: offer === 'ask', offerSet: offer === 'set',
+      snackOn: snack && (view === 'settings' || view === 'complete'), snackBottom: showTabs ? navH + 12 : 36, snackClose: () => set({ snack: false }),
+      sAa: sheet === 'aa', sMonth: sheet === 'month', sShareP: sheet === 'sharePreview', sShareS: sheet === 'shareSheet', sPre: sheet === 'pre', sAlert: sheet === 'alert', sTime: sheet === 'time',
+      todayBarOp: this.v('todayY', false) ? 1 : 0,
+      pastBarOp: this.v('pastY', false) ? 1 : 0, pastBarBg: this.v('pastY', false) ? t.barTint : t.bgClear,
+      setBarOp: this.v('setY', false) ? 1 : 0, setBarBg: this.v('setY', false) ? t.barTint : t.bgClear,
+      readTitleOp: this.v('readY', false) ? 1 : 0, readBarBg: this.v('readY', false) ? t.barTint : t.bgClear,
+      begin: () => set({ welcome: false, tab: 'today', visited: mark('today') }),
+      goPast: () => set({ tab: 'past', visited: mark('past') }), back,
+      startReading: () => openReader(TODAY, 'today', allDone ? 'top' : nextKey),
+      finish: () => set({ complete: true, ticks: { verse: true, devo: true, prayer: true }, ro: { ...ro, [tab]: undefined } }),
+      done: finishDone,
+      offerNo: () => set({ offer: 'no' }), offerYes: () => set({ sheet: 'alert', alertFrom: 'offer' }),
+      openAa: () => set({ sheet: 'aa' }), openMonth: () => set({ sheet: 'month' }), openShare: () => set({ sheet: 'sharePreview' }), openTime: () => set({ sheet: 'time', draft: { ...time, mode: 'h' } }),
+      shareNow: () => set({ sheet: 'shareSheet' }), closeSheet,
+      sheetDrop: this.v('sheetDrop', 0),
+      dragDown: (e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* a lost pointer just cancels */ } this._drag = { y: e.clientY, k: e.currentTarget.getBoundingClientRect().width / 412 }; },
+      dragMove: (e) => { if (this._drag) set({ sheetDrop: -Math.max(0, Math.round((e.clientY - this._drag.y) / this._drag.k)) }); },
+      dragUp: () => { if (!this._drag) return; this._drag = null; if (this.v('sheetDrop', 0) < -80) closeSheet(); else set({ sheetDrop: 0 }); },
+      openYesterday: () => openReader(TODAY - 1, 'today'), retry: () => set({ st: 'normal' }),
+      toggleReminder: () => { if (remOn) set({ rem: 'off' }); else set({ sheet: 'pre', snack: false }); },
+      preContinue: () => set({ sheet: 'alert', alertFrom: 'settings' }),
+      allow: () => { if (this.v('alertFrom', 'settings') === 'offer') set({ sheet: 'none', rem: 'on', offer: 'set' }); else set({ sheet: 'time', rem: 'on', draft: { ...time, mode: 'h' } }); },
+      deny,
+      setTodayEl: (el) => { if (el && el !== this._todayEl) { this._todayEl = el; if (P.scroll && screen0 === 'today') this.scrollTo(el, P.scroll); } },
+      setPastEl: (el) => { if (el && el !== this._pastEl) { this._pastEl = el; if (P.scroll && screen0 === 'past') this.scrollTo(el, P.scroll); } },
+      setSetEl: (el) => { if (el && el !== this._setEl) { this._setEl = el; if (P.scroll && screen0 === 'settings') this.scrollTo(el, P.scroll); } },
+      setReadEl: (el) => {
+        if (!el) return;
+        const key = tab + ':' + readerDay + ':' + anchorReq.key;
+        if (el !== this._readEl || key !== this._readKey) {
+          this._readEl = el; this._readKey = key;
+          el.scrollTop = 0; this._lastTop = 0;
+          if (anchorReq.anchor && anchorReq.anchor !== 'top') this.scrollTo(el, anchorReq.anchor);
+          setTimeout(() => { if (this._readEl === el && this._readKey === key) this.checkTicks(el); }, 650);
+        }
+      },
+      onTodayScroll: (e) => { const y = e.currentTarget.scrollTop > 10; if (y !== this.v('todayY', false)) set({ todayY: y }); },
+      onPastScroll: (e) => { const y = e.currentTarget.scrollTop > 44; if (y !== this.v('pastY', false)) set({ pastY: y }); },
+      onSetScroll: (e) => { const y = e.currentTarget.scrollTop > 44; if (y !== this.v('setY', false)) set({ setY: y }); },
+      onReadScroll: (e) => { const el = e.currentTarget; const y = el.scrollTop > 60; if (y !== this.v('readY', false)) set({ readY: y }); this.checkTicks(el); },
+    };
+  }
+}
+
+</script>
+</body>
+</html>

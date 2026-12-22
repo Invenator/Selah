@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.fr{font-variation-settings:'SOFT' 100}
+</style>
+</helmet>
+<div style="width: 1492px; height: 1340px; box-sizing: border-box; padding: 64px; background: #F8F0E8; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="fr" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 42px; line-height: 50px; font-weight: 600; letter-spacing: -0.02em; color: #2B2420"><span style="color: #B4492A">1</span> · Today</h2>
+<p style="margin: 0; max-width: 940px; font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 19px; line-height: 28px; color: #5F544D">What everyone sees first. The same soft sunrise, gold date and short path as on iPhone. The sunrise runs right up behind the clock, and a bar along the bottom holds the three tabs.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="today" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Dawn, in the morning.</b> The header glows like sunrise. Today&#x27;s date is the gold sun in the week. The chosen tab sits on a soft terracotta pill.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="today" dark="true" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Dusk.</b> The same page for evening reading: deep indigo rather than black, with soft peach for buttons and links.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="today" tod="evening" done="some" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Later in the day.</b> The sky turns lilac and the sun sets behind the week. A green tick shows the key verse has been read.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1492,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

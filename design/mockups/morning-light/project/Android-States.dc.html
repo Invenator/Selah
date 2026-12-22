@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First open and other states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.fr{font-variation-settings:'SOFT' 100}
+</style>
+</helmet>
+<div style="width: 2444px; height: 1340px; box-sizing: border-box; padding: 64px; background: #F8F0E8; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="fr" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 42px; line-height: 50px; font-weight: 600; letter-spacing: -0.02em; color: #2B2420"><span style="color: #B4492A">10</span> · First open and other states</h2>
+<p style="margin: 0; max-width: 940px; font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 19px; line-height: 28px; color: #5F544D">The welcome shown once, and what Today looks like offline, before today&#x27;s devotional arrives, and when syncing fails.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="welcome" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Welcome.</b> Shown once. Devotionals save to the phone in the background.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="welcome" dark="true" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Welcome at dusk.</b> The same welcome for phones in dark mode.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="today" state="offline" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Offline.</b> A small note under the week. Everything saved still opens.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="today" state="empty" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Not here yet.</b> A gentle note and a way to read yesterday&#x27;s devotional.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="today" state="error" dark="true" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Sync error.</b> Try again, or read what&#x27;s already saved.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2444,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
