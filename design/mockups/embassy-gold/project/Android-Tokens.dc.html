@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token changes for Android</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+.tk{border-collapse:separate;border-spacing:0;overflow:clip;border-radius:16px;background:#FAF7F0}
+.tk th,.tk td{border-bottom:1px solid #E4DDCE;padding:12px 16px;text-align:left;vertical-align:top}
+.tk tbody tr:last-child td,.tk tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1180px; box-sizing: border-box; padding: 64px; background: #ECE8E0; display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Epilogue', system-ui, sans-serif; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.015em; color: #1A1712">Token changes for Android</h2>
+<p style="margin: 0; max-width: 1100px; font-family: 'Poppins', system-ui, sans-serif; font-size: 18px; line-height: 27px; color: #4A443A">Everything else is unchanged from iPhone: every colour, all three fonts, the 8 grid, the 16 card corners and the content.</p>
+</header>
+<table class="tk" style="width: 100%; font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #1A1712">
+<thead><tr><th scope="col" style="width: 22%; font-size: 12px; letter-spacing: 0.08em; color: #5C5446">TOKEN</th><th scope="col" style="width: 20%; font-size: 12px; letter-spacing: 0.08em; color: #5C5446">IPHONE</th><th scope="col" style="width: 28%; font-size: 12px; letter-spacing: 0.08em; color: #5C5446">ANDROID</th><th scope="col" style="width: 30%; font-size: 12px; letter-spacing: 0.08em; color: #5C5446">WHY</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Reading body</th><td>17 pt, line 1.55</td><td style="font-weight: 600">16 sp, line 1.5</td><td style="color: #4A443A">Android's reading default.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Text size steps</th><td>15, 16, 17, 20, 23</td><td style="font-weight: 600">14, 15, 16, 19, 22</td><td style="color: #4A443A">Same five steps, one smaller.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Key verse, blessing</th><td>19 pt</td><td style="font-weight: 600">18 sp</td><td style="color: #4A443A">Still body size plus 2.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Large title</th><td>32 pt</td><td style="font-weight: 600">28 sp</td><td style="color: #4A443A">Material large app bar title.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Side margins</th><td>20 pt</td><td style="font-weight: 600">16 dp</td><td style="color: #4A443A">Material margin on phones.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Touch targets</th><td>44 by 44 pt</td><td style="font-weight: 600">48 by 48 dp</td><td style="color: #4A443A">Material minimum.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Gold container, dark (new)</th><td>none</td><td style="font-weight: 600">#5C4A00, gold icon on it 6.2:1</td><td style="color: #4A443A">Active tab pill in dark; bright gold glared.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Outline (new)</th><td>hairlines only</td><td style="font-weight: 600">#736B5C light 5.1:1, #958D7E dark 5.2:1</td><td style="color: #4A443A">Segmented buttons, switch off state and time picker need a visible edge.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Navigation bar</th><td>floating glass</td><td style="font-weight: 600">solid Surface #F3EEE3 / #1D1B18</td><td style="color: #4A443A">Material nav bar is a solid surface.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">App bar on scroll</th><td>blurred paper</td><td style="font-weight: 600">tints to Surface</td><td style="color: #4A443A">Material scroll behaviour.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Sheets</th><td>system default</td><td style="font-weight: 600">28 dp top corners, drag handle</td><td style="color: #4A443A">Material bottom sheet.</td></tr>
+<tr><th scope="row" style="font-weight: 600; color: #1A1712">Snackbar (new)</th><td>none</td><td style="font-weight: 600">#2E2B26 with gold action 10:1; inverted in dark</td><td style="color: #4A443A">Used once, when notifications are refused.</td></tr>
+</tbody>
+</table>
+<div style="display: flex; gap: 56px; font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 23px; color: #3D372D">
+<section style="flex: 1"><h3 style="margin: 0 0 10px; font-family: 'Epilogue', system-ui, sans-serif; font-size: 22px; font-weight: 600; color: #1A1712">Kept on purpose</h3><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li>No wallpaper colours. The church palette stays fixed.</li><li>Light-mode gold pill keeps the thin deep-gold ring, as on iPhone.</li><li>Phone canvas: Pixel-class, 412 by 915 dp, edge to edge.</li></ul></section>
+<section style="flex: 1"><h3 style="margin: 0 0 10px; font-family: 'Epilogue', system-ui, sans-serif; font-size: 22px; font-weight: 600; color: #1A1712">Not built yet</h3><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li>Lock-screen notification and app icon.</li><li>Tablets, foldables and landscape.</li><li>The permission box and share sheet are drawn stand-ins; real ones follow the phone.</li></ul></section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
