@@ -1,5 +1,7 @@
 # Church brand notes
 
+App name: Selah.
+
 Church: God's Embassy (GE). Source: https://www.godsembassy.org/ (public site, built on Squarespace).
 
 First pass, read from the site's page code on 2026-12-18. Confirm against screenshots before design lock.
