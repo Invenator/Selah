@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div style="width: 1462px; height: 1260px; box-sizing: border-box; padding: 64px; background: #E6E3DC; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 300; letter-spacing: -0.01em; color: #24221F">1 · Today</h2>
+<p style="margin: 0; max-width: 920px; font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; line-height: 26px; color: #4F4B44">What everyone sees on opening the app. The title and key verse come first, then the Pastor's message. No cards or boxes: space and thin lines do the work.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="Prototype" screen="today" hint-size="402px,874px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Light.</b> Selah with the church's gold dot, the date and this week. Today is marked by a small green dot.</figcaption>
+</figure>
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="Prototype" screen="today" dark="true" hint-size="402px,874px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Dark.</b> The same page for evening reading. Soft text on charcoal, never pure black.</figcaption>
+</figure>
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="Prototype" screen="today" scroll="1400" hint-size="402px,874px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Further down.</b> The Pastor's message in an easy serif, then the day's readings as one quiet line.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1462,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

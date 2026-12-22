@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android: Past devotionals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div style="width: 1968px; height: 1290px; box-sizing: border-box; padding: 64px; background: #E6E3DC; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 300; letter-spacing: -0.01em; color: #24221F">3 · Past devotionals</h2>
+<p style="margin: 0; max-width: 940px; font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; line-height: 26px; color: #4F4B44">Like the contents page of a book: newest first, grouped by month. Tap any day to read it. Titles before 18 December are placeholders.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="past" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Light.</b> Date on the left, title in the reading font, and the key verse reference beneath.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="past" dark="true" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Dark.</b> Thin lines between days instead of cards.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="past" scroll="239" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Scrolled.</b> The large title folds into a small bar at the top, so more days fit on the screen.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="past" sheet="month" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Choose a date.</b> The calendar slides up from the bottom. Every date up to today can be read offline.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1968,"height":1290}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

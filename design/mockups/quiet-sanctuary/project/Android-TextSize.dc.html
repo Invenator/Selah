@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android: Text and appearance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div style="width: 2444px; height: 1290px; box-sizing: border-box; padding: 64px; background: #E6E3DC; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 300; letter-spacing: -0.01em; color: #24221F">5 · Text and appearance</h2>
+<p style="margin: 0; max-width: 940px; font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; line-height: 26px; color: #4F4B44">Tap Aa to change the text size, line spacing and light or dark. Selah also follows the phone's own font size, up to twice the normal size.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="18" from="past" sheet="aa" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Light.</b> Five sizes in one row, with a tick on the one in use and a preview line below.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="18" from="past" sheet="aa" dark="true" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Dark.</b> The same choices at night. System follows the phone's own setting.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="18" from="past" sheet="aa" textStep="4" spacing="airy" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Larger and airier.</b> Large text with Airy spacing, for anyone who wants more room between lines.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="18" from="past" fontScale="2" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Phone's font at 200%.</b> If someone has set their whole phone to its largest text, Selah grows with it.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="18" from="past" fontScale="2" sheet="aa" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">The same, in Aa.</b> The choices stack into a list, so every word still fits.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2444,"height":1290}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

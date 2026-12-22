@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android: Reader</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div style="width: 1968px; height: 1290px; box-sizing: border-box; padding: 64px; background: #E6E3DC; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 300; letter-spacing: -0.01em; color: #24221F">4 · Reading</h2>
+<p style="margin: 0; max-width: 940px; font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; line-height: 26px; color: #4F4B44">Any past day opens in the same layout as Today. Go back with the arrow, or with Android's own swipe from the edge of the screen.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="18" from="past" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Default size.</b> The arrow at the top left goes back. Aa and Share sit at the top right.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="18" from="past" dark="true" scroll="900" bars="min" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">While reading, dark.</b> Both bars are hidden, so the words fill the screen.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="17" from="past" peek="1" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Swiping back.</b> Partway through the swipe, the page shrinks and the Past list shows behind it. Let go to return, or slide back to stay.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 28px">
+<div style="width: 412px; height: 915px; border-radius: 40px; overflow: hidden; box-shadow: 0 0 0 10px #1C1B19, 0 28px 60px rgba(28,27,25,0.24)">
+<dc-import name="AndroidPrototype" screen="reader" date="18" from="past" textStep="5" dark="true" hint-size="412px,915px"></dc-import>
+</div>
+<figcaption style="font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 22px; color: #3E3B35"><b style="font-weight: 600; color: #24221F">Largest size, dark.</b> The biggest of the five sizes. Nothing is cut off; the page simply gets longer.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1968,"height":1290}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

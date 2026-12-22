@@ -1,0 +1,274 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T06:14:01Z"
+ },
+ "title": "Selah – Quiet Sanctuary",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "ios",
+   "name": "iOS"
+  },
+  {
+   "id": "android",
+   "name": "Android"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 874,
+   "title": "Cover",
+   "page": "ios"
+  },
+  "Prototype.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 402,
+   "h": 874,
+   "title": "Live prototype (press Play)",
+   "is_interactive": true,
+   "radius": 56,
+   "page": "ios"
+  },
+  "FlowMap.dc.html": {
+   "x": 0,
+   "y": 994,
+   "w": 1840,
+   "h": 1820,
+   "title": "Flow map",
+   "page": "ios"
+  },
+  "Today.dc.html": {
+   "x": 0,
+   "y": 2934,
+   "w": 1462,
+   "h": 1260,
+   "title": "Today",
+   "page": "ios"
+  },
+  "Prayer.dc.html": {
+   "x": 0,
+   "y": 4314,
+   "w": 1462,
+   "h": 1260,
+   "title": "Prayer and blessing",
+   "page": "ios"
+  },
+  "Past.dc.html": {
+   "x": 0,
+   "y": 5694,
+   "w": 1462,
+   "h": 1260,
+   "title": "Past devotionals",
+   "page": "ios"
+  },
+  "Reader.dc.html": {
+   "x": 0,
+   "y": 7074,
+   "w": 1928,
+   "h": 1260,
+   "title": "Reader and text size",
+   "page": "ios"
+  },
+  "TextSize.dc.html": {
+   "x": 0,
+   "y": 8454,
+   "w": 1462,
+   "h": 1260,
+   "title": "Text and appearance",
+   "page": "ios"
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 9834,
+   "w": 1462,
+   "h": 1260,
+   "title": "Settings",
+   "page": "ios"
+  },
+  "Share.dc.html": {
+   "x": 0,
+   "y": 11214,
+   "w": 1462,
+   "h": 1260,
+   "title": "Share",
+   "page": "ios"
+  },
+  "Reminder.dc.html": {
+   "x": 0,
+   "y": 12594,
+   "w": 1462,
+   "h": 1260,
+   "title": "Reminder permission",
+   "page": "ios"
+  },
+  "States.dc.html": {
+   "x": 0,
+   "y": 13974,
+   "w": 2394,
+   "h": 1260,
+   "title": "First open and other states",
+   "page": "ios"
+  },
+  "Tokens.dc.html": {
+   "x": 0,
+   "y": 15354,
+   "w": 1440,
+   "h": 1550,
+   "title": "Colours, type and notes",
+   "page": "ios"
+  },
+  "Android-Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 915,
+   "title": "Selah - Theme 2 of 3: Quiet Sanctuary - Android",
+   "page": "android"
+  },
+  "AndroidPrototype.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 412,
+   "h": 915,
+   "title": "Live prototype, Android (press Play)",
+   "is_interactive": true,
+   "radius": 40,
+   "page": "android"
+  },
+  "Android-FlowMap.dc.html": {
+   "x": 0,
+   "y": 1035,
+   "w": 1598,
+   "h": 1836,
+   "title": "Android: Flow map",
+   "page": "android"
+  },
+  "Android-Today.dc.html": {
+   "x": 0,
+   "y": 2991,
+   "w": 1492,
+   "h": 1290,
+   "title": "Android: Today",
+   "page": "android"
+  },
+  "Android-Prayer.dc.html": {
+   "x": 0,
+   "y": 4401,
+   "w": 1492,
+   "h": 1290,
+   "title": "Android: Prayer and blessing",
+   "page": "android"
+  },
+  "Android-Past.dc.html": {
+   "x": 0,
+   "y": 5811,
+   "w": 1968,
+   "h": 1290,
+   "title": "Android: Past devotionals",
+   "page": "android"
+  },
+  "Android-Reader.dc.html": {
+   "x": 0,
+   "y": 7221,
+   "w": 1968,
+   "h": 1290,
+   "title": "Android: Reader",
+   "page": "android"
+  },
+  "Android-TextSize.dc.html": {
+   "x": 0,
+   "y": 8631,
+   "w": 2444,
+   "h": 1290,
+   "title": "Android: Text and appearance",
+   "page": "android"
+  },
+  "Android-Settings.dc.html": {
+   "x": 0,
+   "y": 10041,
+   "w": 1968,
+   "h": 1290,
+   "title": "Android: Settings",
+   "page": "android"
+  },
+  "Android-Share.dc.html": {
+   "x": 0,
+   "y": 11451,
+   "w": 1492,
+   "h": 1290,
+   "title": "Android: Share",
+   "page": "android"
+  },
+  "Android-Reminder.dc.html": {
+   "x": 0,
+   "y": 12861,
+   "w": 1492,
+   "h": 1290,
+   "title": "Android: Reminder permission",
+   "page": "android"
+  },
+  "Android-States.dc.html": {
+   "x": 0,
+   "y": 14271,
+   "w": 2444,
+   "h": 1290,
+   "title": "Android: First open and other states",
+   "page": "android"
+  },
+  "Android-Compare.dc.html": {
+   "x": 0,
+   "y": 15681,
+   "w": 2882,
+   "h": 1430,
+   "title": "iPhone and Android compared",
+   "page": "android"
+  },
+  "Android-Tokens.dc.html": {
+   "x": 0,
+   "y": 17231,
+   "w": 1440,
+   "h": 1175,
+   "title": "What changed for Android",
+   "page": "android"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Prototype.dc.html",
+  "FlowMap.dc.html",
+  "Today.dc.html",
+  "Prayer.dc.html",
+  "Past.dc.html",
+  "Reader.dc.html",
+  "TextSize.dc.html",
+  "Settings.dc.html",
+  "Share.dc.html",
+  "Reminder.dc.html",
+  "States.dc.html",
+  "Tokens.dc.html",
+  "Android-Main.dc.html",
+  "AndroidPrototype.dc.html",
+  "Android-FlowMap.dc.html",
+  "Android-Today.dc.html",
+  "Android-Prayer.dc.html",
+  "Android-Past.dc.html",
+  "Android-Reader.dc.html",
+  "Android-TextSize.dc.html",
+  "Android-Settings.dc.html",
+  "Android-Share.dc.html",
+  "Android-Reminder.dc.html",
+  "Android-States.dc.html",
+  "Android-Compare.dc.html",
+  "Android-Tokens.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
