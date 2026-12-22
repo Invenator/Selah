@@ -2,13 +2,13 @@
 
 Repo: https://github.com/Invenator/Selah
 
-Status: updated 2026-12-18. Only `crates/core` exists so far, with the iOS and Android starter apps. `crates/domain`, `crates/api` and `crates/import` are planned, not yet created, and there is no `.github/` folder (so no CI) yet. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
+Status: updated 2026-12-22. Only `crates/core` exists so far, with the iOS and Android starter apps. `crates/domain`, `crates/api` and `crates/import` are planned, not yet created, and there is no `.github/` folder (so no CI) yet. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
 
 ## Summary
 
 Native iPhone and Android screens sit on one shared Rust core. A small Rust API on AWS Lambda serves devotionals from Postgres on Neon. The phone stores devotionals in SQLite, so reading works offline after the first sync.
 
-Target: private beta on 2026-12-28. Not a public store launch.
+Target: private beta on 2027-01-08. Not a public store launch.
 
 ## Analogy
 
@@ -121,7 +121,7 @@ Planned, not yet set up: there is no `.github/` folder, so nothing runs on pull 
 | Android build | Linux | Android or core changes |
 | iOS build | macOS | iOS or core changes only |
 
-Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode Cloud (25 compute hours a month with the Apple Developer Program) is the backup for iOS builds. Beta builds are uploaded by hand until after 2026-12-28.
+Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode Cloud (25 compute hours a month with the Apple Developer Program) is the backup for iOS builds. Beta builds are uploaded by hand until after the private beta.
 
 ## Distribution
 
@@ -144,13 +144,15 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 
 | Dates | Work |
 | --- | --- |
-| Dec 10-13 | Bridge work. Gate on Dec 13 |
-| Dec 14-19 | Features |
-| Dec 20-23 | Polish. Apple submission by Dec 21 |
-| Dec 22-27 | Fixes |
-| Dec 28 | Private beta |
+| Dec 10-18 | Bridge work and mockups. Gate passed |
+| Dec 22-23 | Design lock, first TestFlight upload |
+| Dec 24-31 | Database, import tool, API, today's devotional |
+| Jan 2-7 | Other beta features, polish, CI |
+| Jan 8 | Private beta |
 
-**Dec 13 gate: passed** (confirmed 2026-12-18). The test: a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after Dec 28. Feature scope stays the same.
+Stage-by-stage status is in [ROADMAP.md](ROADMAP.md).
+
+**Dec 13 gate: passed** (confirmed 2026-12-18). The test: a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after the beta date. Feature scope stays the same.
 
 ## Ownership (proposed, David to confirm)
 

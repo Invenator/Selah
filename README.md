@@ -2,7 +2,7 @@
 
 Selah is a daily devotional app (sample branding: "God's Embassy | Daily Devotional"). A mobile app for iOS and Android that puts the pastor's daily devotionals in one place. Native screens (SwiftUI, Jetpack Compose) over one shared Rust core.
 
-Status: pre-beta (2026-12-18). The shared Rust core (`crates/core`) and starter iOS and Android apps exist. The API, database, import tool and CI are planned, not built. Target: private beta on 2026-12-28.
+Status: pre-beta (2026-12-22). The shared Rust core (`crates/core`) and starter iOS and Android apps exist. The API, database, import tool and CI are planned, not built. Target: private beta on 2027-01-08.
 
 Architecture and rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Decisions: [docs/decisions/](docs/decisions/).
 
