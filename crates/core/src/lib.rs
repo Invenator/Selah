@@ -7,7 +7,7 @@ uniffi::setup_scaffolding!();
 // `export` makes this function visible to Swift and Kotlin.
 #[uniffi::export]
 pub fn greeting() -> String {
-    "Selah: pause, and dwell in the Word.".to_string()
+    "Be still, and know that I am God.".to_string()
 }
 
 #[cfg(test)]
