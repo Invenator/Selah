@@ -1,6 +1,6 @@
 # Roadmap to a working prototype
 
-Status as of 2026-12-22. Fixed dates: Apple submit-by 2026-12-21, private beta 2026-12-28. Dates after today are estimates.
+Status as of 2026-12-22. Private beta: 2027-01-08 ([decision 0006](decisions/0006-beta-date-server-first.md)). Dates after today are estimates.
 
 ## Done (on main)
 
@@ -20,21 +20,23 @@ Status as of 2026-12-22. Fixed dates: Apple submit-by 2026-12-21, private beta 2
 | Stage | Dates | What | Status |
 | --- | --- | --- | --- |
 | 1. Foundation | Dec 13-18 | Workspace, first Rust function, apps show it, CI, protect `main` | Mostly done; CI and protection open |
-| 2. Mockups, round 1 | Dec 18 | Style board, wireframes and mockups of 5 screens (today, past list, reader with text size, settings, share), plus a flow map | Done: three themes mocked on iOS and Android |
-| 3. Design lock | Dec 19 | One direction chosen; a short design sheet (colours, type, spacing) both apps build from | Waiting on the Pastor's theme pick |
-| 4. API and data | Dec 18-20 | Neon dev database, API route, import tool on 3 sample devotionals | Not started |
-| 5. Today's devotional | Dec 20-24 | Today's devotional on iOS and Android, readable offline | Not started |
-| 6. Apple submit-by | Dec 21 | Thin iOS build submitted (today's devotional only) | Not started |
-| 7. Mockups, round 2 | Dec 22-24 | Share, reminder, empty and error states; compare real screens with the mockups | In progress: share, reminder, offline, empty and sync error are mocked; the comparison waits for real screens |
-| 8. Polish and beta | Dec 24-28 | Polish, TestFlight and Play test build, private beta on Dec 28 | Not started |
+| 2. Mockups | Dec 18-22 | Screens and flow map in three themes; comparison with real screens later | Done, except the comparison |
+| 3. Design lock | Dec 23 | One direction chosen; a short design sheet (colours, type, spacing) both apps build from | Waiting on the Pastor's theme pick |
+| 4. First iOS upload | Dec 23 | TestFlight upload, to prove signing works | Not started |
+| 5. Database and import | Dec 24-27 | Neon dev database, data model, import tool on 3 sample devotionals | Not started |
+| 6. API and today's devotional | Dec 28-31 | API live on AWS Lambda; today's devotional on both phones, synced and readable offline | Not started |
+| 7. Other beta features | Jan 2-5 | Past devotionals, text size, dark mode, share, daily reminder | Not started |
+| 8. Polish and beta | Jan 6-8 | Polish, CI checks, final builds; private beta on Jan 8 through TestFlight and Play internal testing | Not started |
+
+After the beta: a public App Store submission, about Jan 18. This is an estimate and not part of the beta.
 
 ## Risks
 
 | Risk | What to do |
 | --- | --- |
-| Dec 21 Apple date comes before the iOS screen is ready | Submit a thin build with only today's devotional |
-| Design not locked by Dec 19, so both apps are built twice | Limit round 1 to 3 revisions |
-| Store, AWS and Neon accounts still pending | Open them this weekend |
-| Play closed test needs 12 testers for 14 days | Share an APK directly for the beta |
+| Server work is not started and falls in the holidays | If the API is not live by Dec 31, revisit the beta date |
+| Apple, AWS or Neon accounts not confirmed | Check them before Dec 24 |
+| Testers outside the App Store Connect team need Apple's beta review | Keep the beta to team members, or send that build early |
+| No devotionals stored after Dec 18 | Ask for Jan 8 onwards |
 
 The full list is in [RISKS.md](RISKS.md).
