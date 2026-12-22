@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reader and text size</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.fr{font-variation-settings:'SOFT' 100}
+</style>
+</helmet>
+<div style="width: 1928px; height: 1290px; box-sizing: border-box; padding: 64px; background: #F8F0E8; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="fr" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 42px; line-height: 50px; font-weight: 600; letter-spacing: -0.02em; color: #2B2420"><span style="color: #B4492A">5</span> · Reader and text size</h2>
+<p style="margin: 0; max-width: 940px; font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 19px; line-height: 28px; color: #5F544D">Any past devotional opens in the same layout as Today, with a back button. Aa changes the text size and switches between Dawn and Dusk.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="Prototype" screen="reader" date="18" hint-size="402px,874px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Opened from Past.</b> Same layout as Today. Back returns to the same place in the list.</figcaption>
+</figure>
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="Prototype" screen="reader" date="18" textStep="5" anchor="devo" hint-size="402px,874px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Largest text.</b> The biggest of the five sizes. Everything grows and nothing is cut off.</figcaption>
+</figure>
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="Prototype" screen="reader" date="18" sheet="aa" hint-size="402px,874px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Aa sheet.</b> Five text sizes between a small and a large A, then Appearance: System, Dawn or Dusk.</figcaption>
+</figure>
+<figure style="margin: 0; width: 402px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 402px; height: 874px; border-radius: 56px; overflow: hidden; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="Prototype" screen="reader" date="18" sheet="aa" dark="true" textStep="4" hint-size="402px,874px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Aa sheet at dusk.</b> One size up, shown in dark mode.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1928,"height":1290}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.fr{font-variation-settings:'SOFT' 100}
+</style>
+</helmet>
+<div style="width: 1968px; height: 1340px; box-sizing: border-box; padding: 64px; background: #F8F0E8; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="fr" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 42px; line-height: 50px; font-weight: 600; letter-spacing: -0.02em; color: #2B2420"><span style="color: #B4492A">7</span> · Settings</h2>
+<p style="margin: 0; max-width: 940px; font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 19px; line-height: 28px; color: #5F544D">Three rounded groups, with the current choice on the right. No account, no sign-in.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="settings" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Settings.</b> Reading, the daily reminder, and a short About.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="settings" dark="true" reminder="on" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Reminder on, at dusk.</b> The Android switch shows a small tick when it&#x27;s on. A sun or moon shows whether the time is morning or evening.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="settings" reminder="on" sheet="time" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Choosing the time.</b> Android&#x27;s clock face. Tap the hour, then the minutes, then OK. 6:30 AM is the suggested start.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="settings" reminder="on" sheet="time" dark="true" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Choosing the time, at dusk.</b> The same clock in dark mode.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1968,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Text size and appearance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.fr{font-variation-settings:'SOFT' 100}
+</style>
+</helmet>
+<div style="width: 2444px; height: 1340px; box-sizing: border-box; padding: 64px; background: #F8F0E8; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="fr" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 42px; line-height: 50px; font-weight: 600; letter-spacing: -0.02em; color: #2B2420"><span style="color: #B4492A">6</span> · Text size and appearance</h2>
+<p style="margin: 0; max-width: 940px; font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 19px; line-height: 28px; color: #5F544D">Aa changes the text size and switches between Dawn and Dusk. The app also follows the phone&#x27;s own font size setting, up to twice the normal size.</p>
+</header>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="reader" date="18" sheet="aa" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Aa sheet.</b> Five text sizes and three looks. The chosen one becomes a full pill. The page changes behind the sheet.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="reader" date="18" sheet="aa" dark="true" textStep="4" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Aa sheet at dusk.</b> One size up, shown in dark mode.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="reader" date="18" textStep="5" anchor="devo" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Largest text in the app.</b> The biggest of the five sizes. Everything grows and nothing is cut off.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="today" fontScale="200%" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">The phone&#x27;s largest font.</b> With the Android font size at 200%, labels wrap onto a new line rather than being cut off.</figcaption>
+</figure>
+<figure style="margin: 0; width: 412px; display: flex; flex-direction: column; gap: 30px">
+<div style="width: 412px; height: 915px; border-radius: 44px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 0 0 10px #2B2420, 0 30px 60px rgba(120,72,40,0.28)"><dc-import name="AndroidPrototype" screen="reader" date="18" fontScale="200%" anchor="readings" dark="true" hint-size="412px,915px"></dc-import></div>
+<figcaption style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 16px; line-height: 24px; color: #4A403A"><b style="font-weight: 800; color: #2B2420">Reading at 200%.</b> The same phone setting while reading, in dark mode.</figcaption>
+</figure>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2444,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
