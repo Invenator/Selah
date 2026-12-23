@@ -1,6 +1,6 @@
 ## 1. Review the spec
 
-- [ ] 1.1 Greatness and David read `specs/ui-flows/spec.md` and note anything wrong or missing.
+- [x] 1.1 Greatness and David read `specs/ui-flows/spec.md` and note anything wrong or missing. (2026-12-23: approved. All three mockup themes cover the six flows and every screen and state in the spec. Nothing is wrong or missing. The theme-only extras are tracked in `design/themes/README.md`.)
 - [x] 1.2 Check the six flows and the screen list against the mockups once round 1 exists. (2026-12-22: all three themes cover them. Morning Light also adds a guided reading path and a "day complete" screen, which the spec does not list; update the spec if that theme is picked.)
 
 ## 2. Use the spec
