@@ -23,4 +23,6 @@ Every task list ends with "run /repo-verify-change". A change is also checked wi
 
 **Branch protection on `main`:** set by the repo owner by hand in GitHub, after the workflow has run once: require a pull request and the `checks` job, block force pushes and deletion, empty bypass list. Required approvals stay at 0 for now; `CLAUDE.md` asks for the other person's review only on core contract changes. Steps: `openspec/changes/add-verify-skill-and-ci/design.md`, decision 6.
 
+**Where this is written down:** this note (why, rejected options), `CLAUDE.md` and the README Commands table (what to run), the specs `change-verification` and `pull-request-checks` (what each check must do, in `openspec/specs/` once the change is archived), and `docs/RISKS.md` (what is still open). If they disagree, fix them to match this note.
+
 **Known limits:** the secrets scan is a pattern list, a safety net and not a guarantee. The commit-subject check is a script, not the linter chosen in decision 0002.
