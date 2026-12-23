@@ -6,6 +6,7 @@
       "Bash(cargo clippy *)",
       "Bash(cargo test *)",
       "Bash(cargo build *)",
+      "Bash(.claude/skills/repo-verify-change/check-repo.sh*)",
       "Bash(openspec *)",
       "Bash(git status *)",
       "Bash(git diff *)",

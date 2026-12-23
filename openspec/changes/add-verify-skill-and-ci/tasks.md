@@ -1,11 +1,11 @@
 ## 1. Skill and rename (pull request 1, branch `greatness/feat/verify-skill`)
 
-- [ ] 1.1 Confirm no skill named `repo-verify-change` exists in `~/.claude/skills/` or `.claude/skills/`; if one does, stop for a decision
-- [ ] 1.2 Add `.claude/skills/repo-verify-change/SKILL.md` with the checks in design.md; verify by running it on a clean branch (all pass or skip) and on a branch with a deliberate bad commit subject (that check fails)
-- [ ] 1.3 Add the read-only commands the skill needs to `.claude/settings.json`; verify the file parses as JSON and no command can write or push
-- [ ] 1.4 Replace each `/verify` with `/repo-verify-change` in `CLAUDE.md` and `README.md`; verify `grep -rn "/verify" CLAUDE.md README.md` finds nothing
-- [ ] 1.5 Add `docs/decisions/0007-verify-skill-and-ci.md` with the decisions, the rejected options (keep `/verify`; one merged skill) and the reasons; update `docs/RISKS.md` N10 (closed once merged) and the R9, R10 and N3 notes; verify every decision in design.md appears in the note
-- [ ] 1.6 Add the "which skill when" table and the steps to turn on OpenSpec's verify (`openspec config profile`, then `openspec update`) to `README.md`; verify that after following them `ls ~/.claude/skills` shows `openspec-verify-change`
+- [x] 1.1 Confirm no skill named `repo-verify-change` exists in `~/.claude/skills/` or `.claude/skills/`; if one does, stop for a decision
+- [x] 1.2 Add `.claude/skills/repo-verify-change/SKILL.md` with the checks in design.md; verify by running it on a clean branch (all pass or skip) and on a branch with a deliberate bad commit subject (that check fails)
+- [x] 1.3 Add the read-only commands the skill needs to `.claude/settings.json`; verify the file parses as JSON and no command can write or push
+- [x] 1.4 Replace each `/verify` with `/repo-verify-change` in `CLAUDE.md` and `README.md`; verify `grep -rn "/verify" CLAUDE.md README.md` finds nothing
+- [x] 1.5 Add `docs/decisions/0007-verify-skill-and-ci.md` with the decisions, the rejected options (keep `/verify`; one merged skill) and the reasons; update `docs/RISKS.md` N10 (closed once merged) and the R9, R10 and N3 notes; verify every decision in design.md appears in the note
+- [x] 1.6 Add the "which skill when" table and the steps to turn on OpenSpec's verify (`openspec config profile`, then `openspec update`) to `README.md`; verify that after following them `ls ~/.claude/skills` shows `openspec-verify-change`
 - [ ] 1.7 Both developers turn on OpenSpec's verify; verify each runs `/openspec-verify-change` once on an active change
 - [ ] 1.8 Run `/repo-verify-change` on the branch; verify the report shows no failures
 
