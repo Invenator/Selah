@@ -74,6 +74,19 @@ Never put either value in a file inside the repo.
 
 Note: Gradle calls cargo at `~/.cargo/bin/cargo`, so Rust must be installed with rustup.
 
+### Repo owner setup on GitHub (once)
+
+GitHub settings are not in the repo, so the repo owner sets them by hand. Everything below is on github.com, on the repo page. Do step 4 only after the `checks` workflow has run on at least one pull request, because GitHub offers a check for selection only after it has run.
+
+1. **Settings > Actions > General:** allow actions, and set **Workflow permissions** to **Read repository contents**.
+2. **Settings > Code security:** turn on **Secret scanning** and **Push protection** (free on public repos).
+3. Open or update any pull request and wait for the `checks` job to finish.
+4. **Settings > Rules > Rulesets > New branch ruleset.** Name it `protect-main`, set Enforcement to **Active**, target the **Default branch**, and tick: **Restrict deletions**, **Block force pushes**, **Require a pull request before merging** (required approvals: 0), and **Require status checks to pass** with `checks` added.
+5. Leave the **Bypass list** empty so the rule applies to admins too.
+6. Check: a direct push to `main` is rejected, and a pull request with a failed `checks` job cannot be merged.
+
+What the `checks` job runs: no tracked `.env*`, `CLAUDE.local.md` or signing keys; `cargo fmt`, `clippy` and `test`; and OpenSpec validation of all specs plus any change the pull request touches. It needs no secrets. Phone app builds, branch names and commit subjects are checked only by `/repo-verify-change`. Reasons: `docs/decisions/0007-verify-skill-and-ci.md`.
+
 ## Commands
 
 | Task | Command |
@@ -85,7 +98,7 @@ Note: Gradle calls cargo at `~/.cargo/bin/cargo`, so Rust must be installed with
 | Check a change against its plan | `/openspec-verify-change` (OpenSpec's own skill) |
 | Release checklist | `/ship-beta` (Claude Code skill) |
 
-`/ship-beta` does not exist yet. There is no CI yet, so run `/repo-verify-change` yourself before opening a pull request.
+`/ship-beta` does not exist yet. CI (the `checks` workflow) runs the core checks on every pull request, but still run `/repo-verify-change` yourself first: it also checks branch and commit rules and the phone apps.
 
 ### Which check when
 

@@ -11,10 +11,10 @@
 
 ## 2. CI workflow (pull request 2, branch `greatness/ci/checks`)
 
-- [ ] 2.1 Add `.github/workflows/checks.yml` as in design.md; verify with `actionlint` or a YAML parse, and that it uses `pull_request`, `contents: read` and no secrets
+- [x] 2.1 Add `.github/workflows/checks.yml` as in design.md; verify with `actionlint` or a YAML parse, and that it uses `pull_request`, `contents: read` and no secrets
 - [ ] 2.2 Open the pull request and wait for the `checks` job; verify it passes
 - [ ] 2.3 Push a throwaway branch with a badly formatted Rust file, open a draft pull request, and verify `checks` fails on the format step; close the draft without deleting the branch
-- [ ] 2.4 Add the GitHub setup steps to `README.md` under a short "Repo owner setup" heading; verify they match design.md decision 6
+- [x] 2.4 Add the GitHub setup steps to `README.md` under a short "Repo owner setup" heading; verify they match design.md decision 6
 
 ## 3. GitHub settings (repo owner, manual, after 2.2)
 
