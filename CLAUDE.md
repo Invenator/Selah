@@ -55,12 +55,12 @@ Tables: `authors`, `devotionals` (one per date, unique), `prayer_points`, `readi
 - Format: `cargo fmt --all`
 - Lint: `cargo clippy --all-targets -- -D warnings`
 - Test: `cargo test --workspace`
-- Full check: `/verify`. Release: `/ship-beta`.
+- Full check before a pull request: `/repo-verify-change`. Before archiving a change: `/openspec-verify-change`. Release: `/ship-beta`.
 
 ## Workflow
 
 - Use OpenSpec for any change bigger than a two-line fix: `/opsx:propose`, then `/opsx:apply`, then `/opsx:archive`.
-- Every task list ends with "run /verify".
+- Every task list ends with "run /repo-verify-change".
 - Name new branches `<name>/<type>/<short-topic>`: name is `greatness` or `david`, type is a commit type. Example: `david/feat/android-greeting`. Old branches keep their names.
 - Keep pull requests small. Explain each change in plain words in the PR description; the team is new to Rust.
 - Changes to this file, `.claude/rules/` or skills go in their own pull request.

@@ -81,10 +81,26 @@ Note: Gradle calls cargo at `~/.cargo/bin/cargo`, so Rust must be installed with
 | Format | `cargo fmt --all` |
 | Lint | `cargo clippy --all-targets -- -D warnings` |
 | Test | `cargo test --workspace` |
-| Everything, both apps | `/verify` (Claude Code skill) |
+| Check a branch before a pull request | `/repo-verify-change` (Claude Code skill in this repo) |
+| Check a change against its plan | `/openspec-verify-change` (OpenSpec's own skill) |
 | Release checklist | `/ship-beta` (Claude Code skill) |
 
-The `/verify` and `/ship-beta` skills do not exist yet; use the cargo commands. There is no CI yet, so run these checks yourself before opening a pull request.
+`/ship-beta` does not exist yet. There is no CI yet, so run `/repo-verify-change` yourself before opening a pull request.
+
+### Which check when
+
+| Skill | Question it answers | Run it |
+| --- | --- | --- |
+| `/repo-verify-change` | Is this branch safe to open as a pull request? Format, lint and tests, secrets, branch and commit rules, OpenSpec validation, changed public core code, phone app builds | At the end of every task list, and before every pull request |
+| `/openspec-verify-change` | Does the code match this change's specs, tasks and design? | Before archiving a change |
+
+`/repo-verify-change` only reports. It never fixes, edits or commits. A SKIP means a check could not run (for example, no Android SDK), not that it passed. Why there are two skills: `docs/decisions/0007-verify-skill-and-ci.md`.
+
+**Turn on OpenSpec's verify skill** (once per person, from the repo root). It is off in OpenSpec's default profile:
+
+1. `openspec config profile`, then pick the expanded workflows.
+2. `openspec update`
+3. Check: `ls ~/.claude/skills | grep openspec-verify-change` shows the skill, and `git status` shows no new files in the repo.
 
 ## Shared core
 
