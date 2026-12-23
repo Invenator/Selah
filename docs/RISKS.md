@@ -6,7 +6,7 @@ One list of open risks for Selah. Impact and likelihood are High, Medium or Low,
 
 - A pull request that creates, changes or closes a risk updates this file.
 - A risk that needs work gets a GitHub issue, linked in the last column.
-- Review the list together once a week. Last updated: 2026-12-22. Next review: 2026-12-29.
+- Review the list together once a week. Last updated: 2026-12-23. Next review: 2026-12-29.
 - Never delete a row. Set its status to Closed.
 - The repo is public: no secrets or private details here.
 
@@ -14,7 +14,7 @@ One list of open risks for Selah. Impact and likelihood are High, Medium or Low,
 
 | ID | Risk | Impact | Likelihood | Owner | What we do | Status | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | Rust-to-phone build setup eats days | Medium | Low | Greatness | Greeting from the Rust core now shows on iOS and Android (PRs 6 to 8). Next: confirm on a real phone, then build features | Mitigated | |
+| R1 | Rust-to-phone build setup eats days | Medium | Low | Greatness | Greeting from the Rust core shows on iOS and Android (PRs 6 to 8). Changing the text only in the core changed both apps, offline (PR 20). Next: confirm on a real phone, then build features | Mitigated | |
 | R2 | WhatsApp formatting breaks the import tool | Medium | Medium | David | Test on at least three devotionals | Open | |
 | R3 | Rust is new to us | Medium | High | Both | Small pull requests; Claude explains each one before merge | Open | |
 | R4 | Apple review slows over the holidays | Medium | Medium | Greatness | The 2026-12-21 submit-by date passed. Beta uses internal testing, which needs no review. First upload 2026-12-23; send any outside testers' build early | Open | |
@@ -23,7 +23,7 @@ One list of open risks for Selah. Impact and likelihood are High, Medium or Low,
 | R7 | The read-only Neon MCP can still read production data | High | Medium | David | Keep real data out of the connected project, or restrict which branch Claude can reach | Open | |
 | R8 | `npx` runs the newest MCP packages, so a bad release reaches our machines | Medium | Low | Both | Pin package versions | Open | |
 | R9 | The push-blocking hook only guards against mistakes, and `main` has no GitHub protection | Medium | Medium | Greatness | Protect `main` on GitHub: require a pull request, block force pushes and deletion | Open | |
-| R10 | No CI yet, with the beta due 2027-01-08 | High | High | Both | The Rust workspace and first function exist. Still to do: CI checks (format, lint, test, commit messages) | Open | |
+| R10 | No CI yet, with the beta due 2027-01-08 | High | High | Both | The Rust workspace and first function exist. Format, lint and test pass on a laptop (2026-12-23). Still to do: run them in CI, plus a commit message check | Open | |
 | N1 | The 2026-12-13 gate (Rust text on both phones) was missed by about 4 days | Medium | Low | Greatness | Gate met on 2026-12-17 (PRs 6 to 8). Keep the Dec 14 to 19 feature work tight | Closed | |
 | N2 | README said `cargo test` passes before any workspace existed | Low | Low | Greatness | Workspace now exists. Re-check the README setup steps on a clean clone | Open | |
 | N3 | No CI, and the commit-message linter is undecided (decision 0002) | High | High | Both | Pick the linter, add a GitHub Actions workflow, and test it with a bad message | Open | |
