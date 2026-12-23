@@ -24,8 +24,8 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Change the text in the core, rebuild both apps with no network at launch; verify both show the new text
-- [ ] 4.2 Run `/verify` (until that skill exists: `cargo fmt --all --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --workspace`)
+- [x] 4.1 Change the text in the core, rebuild both apps with no network at launch; verify both show the new text
+- [x] 4.2 Run `/verify` (until that skill exists: `cargo fmt --all --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --workspace`)
 
 ## Workflow follow-up
 
