@@ -74,6 +74,19 @@ Never put either value in a file inside the repo.
 
 Note: Gradle calls cargo at `~/.cargo/bin/cargo`, so Rust must be installed with rustup.
 
+### Repo owner setup on GitHub (once)
+
+GitHub settings are not in the repo, so the repo owner sets them by hand. Everything below is on github.com, on the repo page. Do step 4 only after the `checks` workflow has run on at least one pull request, because GitHub offers a check for selection only after it has run.
+
+1. **Settings > Actions > General:** allow actions, and set **Workflow permissions** to **Read repository contents**.
+2. **Settings > Code security:** turn on **Secret scanning** and **Push protection** (free on public repos).
+3. Open or update any pull request and wait for the `checks` job to finish.
+4. **Settings > Rules > Rulesets > New branch ruleset.** Name it `protect-main`, set Enforcement to **Active**, target the **Default branch**, and tick: **Restrict deletions**, **Block force pushes**, **Require a pull request before merging** (required approvals: 0), and **Require status checks to pass** with `checks` added.
+5. Leave the **Bypass list** empty so the rule applies to admins too.
+6. Check: a direct push to `main` is rejected, and a pull request with a failed `checks` job cannot be merged.
+
+What the `checks` job runs: no tracked `.env*`, `CLAUDE.local.md` or signing keys; `cargo fmt`, `clippy` and `test`; and OpenSpec validation of all specs plus any change the pull request touches. It needs no secrets. Phone app builds, branch names and commit subjects are checked only by `/repo-verify-change`. Reasons: `docs/decisions/0007-verify-skill-and-ci.md`.
+
 ## Commands
 
 | Task | Command |
@@ -81,10 +94,26 @@ Note: Gradle calls cargo at `~/.cargo/bin/cargo`, so Rust must be installed with
 | Format | `cargo fmt --all` |
 | Lint | `cargo clippy --all-targets -- -D warnings` |
 | Test | `cargo test --workspace` |
-| Everything, both apps | `/verify` (Claude Code skill) |
+| Check a branch before a pull request | `/repo-verify-change` (Claude Code skill in this repo) |
+| Check a change against its plan | `/openspec-verify-change` (OpenSpec's own skill) |
 | Release checklist | `/ship-beta` (Claude Code skill) |
 
-The `/verify` and `/ship-beta` skills do not exist yet; use the cargo commands. There is no CI yet, so run these checks yourself before opening a pull request.
+`/ship-beta` does not exist yet. CI (the `checks` workflow) runs the core checks on every pull request, but still run `/repo-verify-change` yourself first: it also checks branch and commit rules and the phone apps.
+
+### Which check when
+
+| Skill | Question it answers | Run it |
+| --- | --- | --- |
+| `/repo-verify-change` | Is this branch safe to open as a pull request? Format, lint and tests, secrets, branch and commit rules, OpenSpec validation, changed public core code, phone app builds | At the end of every task list, and before every pull request |
+| `/openspec-verify-change` | Does the code match this change's specs, tasks and design? | Before archiving a change |
+
+`/repo-verify-change` only reports. It never fixes, edits or commits. A SKIP means a check could not run (for example, no Android SDK), not that it passed. Why there are two skills: `docs/decisions/0007-verify-skill-and-ci.md`.
+
+**Turn on OpenSpec's verify skill** (once per person, from the repo root). It is off in OpenSpec's default profile:
+
+1. `openspec config profile`, then pick the expanded workflows.
+2. `openspec update`
+3. Check: `ls ~/.claude/skills | grep openspec-verify-change` shows the skill, and `git status` shows no new files in the repo.
 
 ## Shared core
 

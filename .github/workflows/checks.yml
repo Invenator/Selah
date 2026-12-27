@@ -1,0 +1,65 @@
+# Core checks on every pull request to main. Needs no secrets.
+# Design and reasons: docs/decisions/0007-verify-skill-and-ci.md
+name: checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # actions/checkout v7.0.1, pinned to a full commit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Files that must never be tracked
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env|(^|/)CLAUDE\.local\.md$|\.jks$|\.keystore$' || true)
+          if [ -n "$bad" ]; then
+            echo "These files are tracked but must not be:"
+            echo "$bad"
+            exit 1
+          fi
+
+      - name: Install Rust (stable, with rustfmt and clippy)
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustup default stable
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Install OpenSpec
+        run: npm install --global @fission-ai/openspec@2.4.1
+
+      - name: Validate OpenSpec specs and the changes this pull request touches
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          failed=0
+          openspec validate --specs --strict || failed=1
+          changed=$(git diff --name-only "origin/${BASE_REF}...HEAD" -- openspec/changes \
+            | awk -F/ '$3 != "archive" && $3 != "" { print $3 }' | sort -u)
+          for c in $changed; do
+            [ -d "openspec/changes/$c" ] || continue
+            openspec validate "$c" --type change --strict || failed=1
+          done
+          exit "$failed"
