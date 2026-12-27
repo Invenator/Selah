@@ -4,7 +4,7 @@
 
 Defines the beta's user flows, the screens each flow needs, and how the iOS and Android views may differ, so the mockups and both apps follow one list.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Six beta flows
 The beta SHALL support these flows: first open, read today, browse the past, reading comfort, share, and daily reminder. It MUST NOT include accounts, payments, community features, push, audio or a full Bible reader.
