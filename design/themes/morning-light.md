@@ -73,6 +73,7 @@ New colours for Android parts:
 
 ## Notes
 
-- "Today's path" and "Day complete" are not in the ui-flows spec. Add them there before building.
+- "Today's path" and "Day complete" come after the beta. Add them to the ui-flows spec before building.
 - Read times (1, 4 and 2 minutes) are estimates. Read ticks stay on the phone, with no streaks or counts.
-- Daily reminder defaults to 6:30 AM.
+- The mockups show one reminder. The app has two switches: the daily alert (5:30 AM, on by default) and the personal reminder (off until set; the picker opens at 6:30 AM).
+- Counts and calendar dots cover only devotionals that have opened, never upcoming ones.

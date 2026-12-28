@@ -56,12 +56,11 @@ impl Library {
         self.devotional(today.clone(), today)
     }
 
-    /// The devotional for `date`, or nothing if it isn't saved or isn't out yet.
+    /// The devotional for `date`, or nothing if it isn't saved or hasn't opened yet.
     pub fn devotional(&self, date: String, today: String) -> Result<Option<Devotional>> {
         check_date(&date)?;
-        check_date(&today)?;
         // Dates written as YYYY-MM-DD sort correctly as plain text.
-        if date > today {
+        if date > self.opened_until(&today)? {
             return Ok(None);
         }
         let json: Option<String> = self
@@ -78,13 +77,13 @@ impl Library {
         })
     }
 
-    /// Today's and earlier devotionals, newest first. Never mentions later ones.
+    /// Every devotional that has opened, newest first. Never mentions later ones.
     pub fn past(&self, today: String) -> Result<Vec<Summary>> {
-        check_date(&today)?;
+        let opened = self.opened_until(&today)?;
         let db = self.db();
         let mut query =
             db.prepare("SELECT json FROM devotionals WHERE date <= ?1 ORDER BY date DESC")?;
-        let rows = query.query_map([&today], |row| row.get::<_, String>(0))?;
+        let rows = query.query_map([&opened], |row| row.get::<_, String>(0))?;
         let mut out = Vec::new();
         for json in rows {
             let d: WireDevotional = serde_json::from_str(&json?)?;
@@ -213,6 +212,24 @@ impl Library {
     fn db(&self) -> MutexGuard<'_, Connection> {
         // If another thread crashed mid-read, the database itself is still fine to use.
         self.db.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// The newest date that has opened on this phone. Usually today. After flying
+    /// west it can be tomorrow's date, because what has opened stays open.
+    fn opened_until(&self, today: &str) -> Result<String> {
+        check_date(today)?;
+        // Time zones are at most about a day apart. A bigger jump means the phone's
+        // clock was wrong, and that must not open later devotionals for good.
+        let furthest: String =
+            self.db()
+                .query_row("SELECT date(?1, '+1 day')", [today], |row| row.get(0))?;
+        match self.get("opened_until")? {
+            Some(saved) if saved.as_str() >= today && saved <= furthest => Ok(saved),
+            _ => {
+                self.set("opened_until", today)?;
+                Ok(today.to_string())
+            }
+        }
     }
 
     fn store_reply(&self, base: &str, reply: &str) -> Result<u32> {
@@ -358,6 +375,35 @@ mod tests {
         let past = lib.past("2027-02-01".into()).unwrap();
         assert_eq!(past[0].date, "2027-02-01");
         assert!(past.iter().all(|p| p.date.as_str() <= "2027-02-01"));
+    }
+
+    #[test]
+    fn an_opened_devotional_stays_open_after_flying_west() {
+        let dir = tempfile::tempdir().unwrap();
+        let lib = open(&dir);
+        lib.store_reply(
+            "x",
+            &reply(&["2027-01-31", "2027-02-01", "2027-02-02"], "A"),
+        )
+        .unwrap();
+        let newest = |today: &str| lib.past(today.into()).unwrap()[0].date.clone();
+        assert_eq!(newest("2027-01-31"), "2027-01-31");
+        assert_eq!(newest("2027-02-01"), "2027-02-01");
+        // Landed where it is still January 31.
+        assert_eq!(newest("2027-01-31"), "2027-02-01");
+        // Today still follows the phone's date.
+        let today = lib.today("2027-01-31".into()).unwrap().unwrap();
+        assert_eq!(today.date, "2027-01-31");
+    }
+
+    #[test]
+    fn a_wrong_clock_does_not_open_later_days_for_good() {
+        let dir = tempfile::tempdir().unwrap();
+        let lib = open(&dir);
+        lib.store_reply("x", &reply(&["2027-02-01", "2027-03-01"], "A"))
+            .unwrap();
+        lib.past("2027-04-01".into()).unwrap();
+        assert_eq!(lib.past("2027-02-01".into()).unwrap()[0].date, "2027-02-01");
     }
 
     #[test]

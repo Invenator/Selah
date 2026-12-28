@@ -16,3 +16,14 @@ build/
 
 # macOS
 .DS_Store
+
+# Signing keys and Firebase files (public repo: never commit these)
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*firebase-adminsdk*.json
