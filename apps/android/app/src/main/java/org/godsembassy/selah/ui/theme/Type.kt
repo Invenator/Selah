@@ -115,6 +115,19 @@ val BarTitleStyle = TextStyle(  // Devotional title in the Reader's top bar
     fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 25.sp,
 )
 
+// The share picture. Its verse takes the first of these sizes that fits.
+val PictureVerseSizes = generateSequence(20f) { it - 0.5f }.takeWhile { it >= 6f }.toList()
+
+fun pictureVerseStyle(size: Float) = KeyVerseStyle.copy(fontSize = size.sp, lineHeight = 1.42.em)
+
+val PictureSmallStyle = TextStyle(     // date, title and church
+    fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 16.sp,
+)
+
+val PictureReferenceStyle = TextStyle(
+    fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 18.sp,
+)
+
 // The styles that grow with the text-size setting.
 data class ReadingStyles(
     val body: TextStyle,

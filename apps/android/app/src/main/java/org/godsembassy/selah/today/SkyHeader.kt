@@ -140,8 +140,8 @@ fun Greeting(partOfDay: PartOfDay, modifier: Modifier = Modifier) {
 }
 
 // Same angle rule as the mockup's CSS: 180 degrees runs straight down, 165 leans right.
-private fun angledGradient(colors: List<Color>, size: Size): Brush {
-    val angle = Math.toRadians(SKY_ANGLE)
+fun angledGradient(colors: List<Color>, size: Size, degrees: Double = SKY_ANGLE): Brush {
+    val angle = Math.toRadians(degrees)
     val x = sin(angle).toFloat()
     val y = -cos(angle).toFloat()
     val half = (size.width * x + size.height * y) / 2

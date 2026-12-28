@@ -20,7 +20,7 @@
 
 ## 3. Share (third pull request)
 
-- [ ] 3.1 Draw the share picture. Verify every key verse in the backup set fits, and dark mode and 200% font give the same picture.
-- [ ] 3.2 Build the preview sheet, opened from Today and the Reader. Verify against the mockup in light and dark.
-- [ ] 3.3 Open Android's share sheet with the picture and the core's text. Verify on a phone that a messaging app and an email app receive it.
-- [ ] 3.4 Run /repo-verify-change.
+- [x] 3.1 Draw the share picture. Verify every key verse in the backup set fits, and dark mode and 200% font give the same picture.
+- [x] 3.2 Build the preview sheet, opened from Today and the Reader. Verify against the mockup in light and dark.
+- [x] 3.3 Open Android's share sheet with the picture and the core's text. Verify on a phone that a messaging app and an email app receive it.
+- [x] 3.4 Run /repo-verify-change.
