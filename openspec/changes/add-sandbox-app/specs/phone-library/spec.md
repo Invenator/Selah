@@ -2,23 +2,9 @@
 
 ## Purpose
 
-Defines what the shared core keeps on the phone and what it promises both apps, so iPhone and Android behave the same.
+Defines how the shared core stores and syncs devotionals, so iPhone and Android behave the same. When each devotional opens is in `saving-ahead`.
 
 ## ADDED Requirements
-
-### Requirement: Today follows the user's date
-The core SHALL return the devotional for the local date the app passes in. The new devotional MUST be available from 12:00 AM in the user's own time zone.
-
-#### Scenario: Midnight passes
-- **WHEN** the phone's date changes from February 1 to February 2
-- **THEN** Today shows the February 2 devotional
-
-### Requirement: Later devotionals stay hidden
-The core MUST NOT return, list or count a devotional dated after the user's local date.
-
-#### Scenario: Asking for tomorrow
-- **WHEN** tomorrow's devotional is saved and an app asks for it
-- **THEN** the core returns nothing
 
 ### Requirement: Reading works offline
 Saved devotionals and settings SHALL be read from the phone, with no network connection.

@@ -18,7 +18,7 @@ The Pastor and the IT team need an app they can hold and test by December 29, be
 
 ### Modified Capabilities
 
-None. Screens follow `ui-flows`. Alert rules are specified in their own change.
+None. Screens follow `ui-flows`. The rules for alerts and for when a devotional opens are in the change `add-daily-alert-and-saving-ahead`.
 
 ## Impact
 
