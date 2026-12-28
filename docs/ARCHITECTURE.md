@@ -2,13 +2,13 @@
 
 Repo: https://github.com/Invenator/Selah
 
-Status: updated 2026-12-22. Only `crates/core` exists so far, with the iOS and Android starter apps. `crates/domain`, `crates/api` and `crates/import` are planned, not yet created, and there is no `.github/` folder (so no CI) yet. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
+Status: updated 2026-12-27, after the Pastor's review. `crates/core`, the iOS and Android starter apps and CI exist. `crates/domain`, `crates/import` and `crates/api` are being built now. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
 
 ## Summary
 
-Native iPhone and Android screens sit on one shared Rust core. A small Rust API on AWS Lambda serves devotionals from Postgres on Neon. The phone stores devotionals in SQLite, so reading works offline after the first sync.
+Native iPhone and Android screens sit on one shared Rust core. A small Rust API on AWS Lambda serves devotionals from Postgres on Neon. The phone stores past and upcoming devotionals in SQLite, so each day's devotional opens with no internet.
 
-Target: private beta on 2027-01-08. Not a public store launch.
+Target: a sandbox app for the Pastor and the church's IT team on 2026-12-28, then the private beta on 2027-01-08. Not a public store launch.
 
 ## Analogy
 
@@ -24,6 +24,7 @@ A restaurant. The screens are the dining room, the Rust core is the kitchen, the
 | Phone storage | SQLite | Reading works with no internet |
 | API | Rust (Axum) on AWS Lambda | Serves devotionals to phones |
 | Database | Postgres on Neon | Stores all devotionals |
+| Daily alert | Firebase Cloud Messaging on Android; set by the phone on iPhone for now | Tells people the day's devotional is ready |
 | Code and CI | Public GitHub repo, GitHub Actions | Reviews and free automatic checks |
 | AI development | Claude Code with OpenSpec | Plan before building |
 
@@ -37,25 +38,27 @@ SwiftUI app ----\
 Compose app ----/                   |
                                     +--> HTTPS --> crates/api (Lambda) --> Postgres (Neon)
 
-crates/import: pastor's WhatsApp text --> Markdown --> Postgres   (planned)
-crates/domain: shared types used by core and api                  (planned)
+Timed job (Lambda, every 15 minutes) --> Firebase --> Android phones, 5:30 AM local time
+
+The Pastor's Google Docs --> content/devotionals/*.md --> crates/import --> Postgres
+crates/domain: shared types used by core, api and import
 ```
 
-David's Android setup is finished. Today the apps call `crates/core` only. The API, Neon database, SQLite storage and sync are planned, not built.
+Android has the Morning Light theme. Both apps still show only the greeting from `crates/core`. The API, database, phone storage and sync are being built.
 
 ## Repo layout
 
 ```
-crates/domain    shared data types (core and API)          planned
+crates/domain    shared data types (core, API, import)     in progress
 crates/core      phone logic, exposed to Swift and Kotlin  exists
-crates/api       Axum server for AWS Lambda                planned
-crates/import    converts the pastor's WhatsApp text and loads Postgres   planned
+crates/api       Axum server for AWS Lambda, and the alert job   in progress
+crates/import    checks the .md devotionals and loads Postgres    in progress
 apps/ios         SwiftUI app                               exists (starter)
 apps/android     Compose app                               exists (starter)
 openspec/        specs and change proposals                exists
 docs/            this file, RISKS.md, decisions/           exists
-.claude/         shared settings and hooks (rules and skills not yet) exists
-.github/         CI workflows                              planned
+.claude/         shared settings, hooks and skills         exists
+.github/         CI workflows                              exists
 ```
 
 ## Modularity rules
@@ -76,11 +79,39 @@ Four tables hold a devotional. Source: the pastor's sample "Check with God".
 | `prayer_points` | devotional, order, text | 3 numbered points |
 | `readings` | devotional, order, book, chapter | Isaiah 32, Genesis 36, Romans 8 |
 
-No Bible text is stored. Readings are references only. The key verse is the standard KJV text, which is public domain.
+`devotionals` also holds `updated_at`, so phones download only what changed.
+
+No Bible text is stored beyond the key verse. Readings are references only. The key verse stays in the translation the Pastor quotes, with its label. Some translations are copyrighted, so permission is tracked as risk N11.
 
 ### Import
 
-The pastor sends devotionals as WhatsApp text, where `*bold*` and `_italic_` mark formatting. `crates/import` converts that to Markdown and loads Postgres. Test it on at least three different devotionals before relying on it.
+The Pastor's devotionals come as Google Docs, one per day.
+
+1. Claude turns each doc into `content/devotionals/YYYY-MM-DD.md` and keeps the original text in `content/devotionals/raw/`.
+2. A script checks that no words were lost or changed. Greatness reads each one before it is merged.
+3. `crates/import` checks the files and loads them into a Neon development branch, one per date. Running it again updates a day instead of adding a copy.
+
+There is no writing screen for the Pastor.
+
+### Upcoming devotionals
+
+- The API sends past and upcoming devotionals. The phone saves them all.
+- Each one opens at midnight in the person's own time zone. Until then no screen, count, message or alert shows or hints at it.
+- Upcoming devotionals may sit in this public repo for now. Deleting them later does not remove them from its history.
+
+## Alerts
+
+| Alert | When | Android | iPhone |
+| --- | --- | --- | --- |
+| Daily alert | 5:30 AM in the person's own time zone. On by default, can be turned off | Firebase | Set by the phone, until the church's Apple account exists |
+| Personal reminder | Any time the person picks. Off until they set it. Snooze comes later | Set by the phone | Set by the phone |
+
+- Free Apple accounts cannot use push notifications, so the iPhone moves to Firebase later. Each platform uses one method, so nobody gets two alerts.
+- On Android, each phone joins a Firebase topic for its time zone. The timed job sends to the time zones where it has just turned 5:30, only when that day has a devotional.
+- The message carries no text. The app checks the switch, then shows the alert. An alert that cannot be delivered expires at the end of its day.
+- The app asks for notification permission once after Welcome, and again when someone turns on an alert in Settings.
+
+Reasons: [decision 0008](decisions/0008-daily-alert.md).
 
 ## Performance budgets (proposed)
 
@@ -88,7 +119,7 @@ Measure on a mid-range Android phone.
 
 - Today's devotional on screen within 1 second of a cold start.
 - Download size under 20 MB.
-- Reading works fully offline after the first sync.
+- Reading works fully offline after the first sync, including days that had not opened yet.
 
 Rust does not make a text-reading app faster by itself. Speed comes from native screens, offline storage and few dependencies.
 
@@ -105,14 +136,14 @@ Rust does not make a text-reading app faster by itself. Speed comes from native 
 
 The repo is public.
 
-- Secrets live only in GitHub Actions secrets and local environment variables, never in commits. This covers the Neon connection string and the Apple and Google signing keys.
+- Secrets live only in GitHub Actions secrets and local environment variables, never in commits. This covers the Neon connection string, the Firebase service account key, AWS credentials and the Apple and Google signing keys. Firebase's app settings files (`google-services.json`, `GoogleService-Info.plist`) stay out of the repo too.
 - `.mcp.json` holds `${VAR}` references only, never values.
 - Every pull request is reviewed for keys.
 - The Neon MCP never touches the production branch.
 
 ## CI
 
-Planned, not yet set up: there is no `.github/` folder, so nothing runs on pull requests today. Run the checks by hand with the commands in the README.
+The `checks` workflow runs Rust format, lint, tests and OpenSpec validation on every pull request (decision 0007). The other rows are planned.
 
 | Check | Runs on | When |
 | --- | --- | --- |
@@ -125,29 +156,30 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 
 ## Distribution
 
-- iPhone: TestFlight. Up to 100 team members need no review. Church members outside the team need a short Apple review.
-- Android: Play internal testing for the beta.
+- Sandbox (2026-12-28): Android testers install the app file directly. iPhone installs come from Xcode with a free Apple account, on up to 3 iPhones, and stop opening after 7 days. It uses the test ID `org.godsembassy.selah.dev`.
+- iPhone, once the church's Apple account exists: TestFlight. Up to 100 team members need no review. Church members outside the team need a short Apple review.
+- Android beta: the app file, then Play internal testing once a Play account exists.
 - Public Android launch: a new personal account needs a closed test with at least 12 testers for 14 straight days, then about 7 days of review. Start that early.
-- Store accounts are held by Greatness. Apple's program is paid yearly, Google Play once. Fees: about, unverified.
+- Store accounts will belong to the church. Neon, AWS and Firebase start on personal accounts and are handed over ([decision 0010](decisions/0010-accounts.md)).
 
 ## Beta scope
 
 | In the beta | Later |
 | --- | --- |
 | Today's devotional | User accounts |
-| Past devotionals | Push notifications from a server |
+| Past devotionals | Bible version choice |
 | Offline reading | Publishing dashboard for the pastor |
-| Daily reminder set on the phone | Audio, events, giving |
-| Share, text size, dark mode | Full Bible reader |
+| Daily alert and personal reminder | Audio, events, giving, reminder snooze |
+| Share, text size, dark mode | Full Bible reader, "Today's path" and "Day complete" screens |
 
 ## Timeline
 
 | Dates | Work |
 | --- | --- |
 | Dec 10-18 | Bridge work and mockups. Gate passed |
-| Dec 22-23 | Design lock, first TestFlight upload |
-| Dec 24-31 | Database, import tool, API, today's devotional |
-| Jan 2-7 | Other beta features, polish, CI |
+| Dec 27-28 | Database, import tool, API, alerts and the Today screen for the sandbox app |
+| Dec 29 | Shown to the Pastor |
+| Dec 30 - Jan 7 | Remaining beta features, polish |
 | Jan 8 | Private beta |
 
 Stage-by-stage status is in [ROADMAP.md](ROADMAP.md).
@@ -166,4 +198,4 @@ Open risks are tracked in [RISKS.md](RISKS.md).
 
 - Code license: MIT or Apache-2.0 (see `docs/decisions/0003-code-license.md`).
 - Devotional text: who holds the copyright, and how is it licensed? Ask the pastor, after the beta.
-- Pastor: how simple must his publishing dashboard be? How many days ahead does he write?
+- Pastor: how simple must his publishing dashboard be?
