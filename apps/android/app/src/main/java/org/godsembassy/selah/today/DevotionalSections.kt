@@ -268,19 +268,22 @@ fun BlessingPanel(
     ) {
         SunDot()
         Spacer(Modifier.height(Dimens.itemGap))
-        Text(
-            text = stringResource(R.string.blessing),
-            style = MaterialTheme.typography.labelMedium,
-            color = SelahTheme.colors.headerMuted,
-        )
-        Spacer(Modifier.height(Dimens.grid))
-        Text(
-            text = blessing,
-            style = styles.blessing,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(Dimens.cardPadding))
+        // Some devotionals have no blessing. Those show only the author.
+        if (blessing.isNotBlank()) {
+            Text(
+                text = stringResource(R.string.blessing),
+                style = MaterialTheme.typography.labelMedium,
+                color = SelahTheme.colors.headerMuted,
+            )
+            Spacer(Modifier.height(Dimens.grid))
+            Text(
+                text = blessing,
+                style = styles.blessing,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(Dimens.cardPadding))
+        }
         Text(author, style = AuthorStyle, color = MaterialTheme.colorScheme.onSurface)
         Text(
             text = stringResource(R.string.church_name),
