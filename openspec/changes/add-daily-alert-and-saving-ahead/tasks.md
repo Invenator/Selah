@@ -1,0 +1,21 @@
+## 1. Saving ahead (core)
+
+- [ ] 1.1 Store devotionals in SQLite, sync from the API, and return only opened ones.
+- [ ] 1.2 Test midnight, travel, corrections and hidden upcoming days.
+
+## 2. Server job
+
+- [ ] 2.1 Add the timed job that finds the time zones at 5:30 AM and sends through Firebase.
+- [ ] 2.2 Add a command that sends one alert now, for demos and tests.
+- [ ] 2.3 Test time zones, clock changes, topic names and days with no devotional.
+
+## 3. Apps
+
+- [ ] 3.1 Android: Firebase, topic for the time zone, alert switch, personal reminder.
+- [ ] 3.2 iPhone: daily alert from saved days, alert switch, personal reminder.
+- [ ] 3.3 Both: ask for permission after Welcome and from Settings.
+- [ ] 3.4 Test one alert overnight on a sleeping Android phone and one offline on an iPhone.
+
+## 4. Verify
+
+- [ ] 4.1 Run /repo-verify-change.

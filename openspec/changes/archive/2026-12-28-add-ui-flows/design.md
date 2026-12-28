@@ -2,7 +2,7 @@
 
 ## Context
 
-Beta scope (`docs/ARCHITECTURE.md`): today's devotional, past devotionals, offline reading, daily reminder, share, text size, dark mode. Out: accounts, payments, community, push, audio, full Bible reader. Today's devotional must show within 1 second of a cold start and read fully offline after the first sync. Screens never call the network or the database; they ask the core. A devotional has the fields in `devotional-content`.
+Beta scope (`docs/ARCHITECTURE.md`): today's devotional, past devotionals, offline reading, alerts, share, text size, dark mode. Out: accounts, payments, community, audio, Bible version choice, full Bible reader. Today's devotional must show within 1 second of a cold start and read fully offline after the first sync. Screens never call the network or the database; they ask the core. A devotional has the fields in `devotional-content`.
 
 ## Goals / Non-Goals
 
@@ -16,11 +16,12 @@ Beta scope (`docs/ARCHITECTURE.md`): today's devotional, past devotionals, offli
 
 ## Decisions
 
-- **Six flows:** first open, read today, browse the past, reading comfort, share, daily reminder.
+- **Six flows:** first open, read today, browse the past, reading comfort, share, alerts.
 - **Same content and order on both platforms.** Only the chrome (navigation, bars, system controls, permission prompts, share sheet) follows each platform.
 - **The Reader is the Today screen for any date.** One layout, so one design.
 - **Round 1 mockups:** today, past list, reader with text size, settings, share, plus a flow map. Welcome and the states (empty, offline, error, reminder permission) come in round 2.
-- **Key verse is shown in KJV for now.** The translation question is tracked elsewhere.
+- **Key verse is shown in the translation the Pastor quotes,** with its label.
+- **Design sheet:** Morning Light, in `design/themes/morning-light.md`. Its "Today's path" and "Day complete" screens come after the beta.
 
 ## Risks / Trade-offs
 
