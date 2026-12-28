@@ -368,13 +368,14 @@ mod tests {
             .unwrap();
         let on = |today: &str| lib.today(today.into()).unwrap().unwrap().date;
         assert_eq!(on("2027-02-01"), "2027-02-01");
-        assert_eq!(on("2027-02-02"), "2027-02-02");
         // On the 1st, nothing hints that the 2nd is saved.
         let early = lib.devotional("2027-02-02".into(), "2027-02-01".into());
         assert!(early.unwrap().is_none());
         let past = lib.past("2027-02-01".into()).unwrap();
         assert_eq!(past[0].date, "2027-02-01");
         assert!(past.iter().all(|p| p.date.as_str() <= "2027-02-01"));
+        // Midnight passes.
+        assert_eq!(on("2027-02-02"), "2027-02-02");
     }
 
     #[test]
