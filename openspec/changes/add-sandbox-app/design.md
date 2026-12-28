@@ -4,7 +4,7 @@ Screens may not touch the network or the database (modularity rule 1), so both l
 
 ## Decisions
 
-- **One object, `Library`.** Each app opens it once. It holds the SQLite file, and every call goes through it.
+- **One object, `DevotionalLibrary`.** Each app opens it once. It holds the SQLite file, and every call goes through it.
 - **Devotionals are stored as the API's JSON, one row per date.** A new API field needs no change to the phone's database. The date is its own column, for sorting.
 - **SQLite is built into the app** instead of using the phone's copy, so every phone behaves the same.
 - **The core splits Markdown into blocks.** Swift and Kotlin only draw them, so bold text and lists match on both phones.

@@ -1,8 +1,8 @@
 //! Phone logic shared by the iPhone and Android apps.
 //!
-//! The apps open one [`Library`] and ask it for everything: today's devotional,
-//! past ones, settings, alert times and syncing. They never touch the database
-//! or the internet themselves.
+//! The apps open one [`DevotionalLibrary`] and ask it for everything:
+//! today's devotional, past ones, settings, alert times and syncing. They never
+//! touch the database or the internet themselves.
 
 mod alerts;
 mod library;
@@ -11,7 +11,7 @@ mod model;
 mod wire;
 
 pub use alerts::{AlertTime, alert_topic};
-pub use library::Library;
+pub use library::DevotionalLibrary;
 pub use model::{
     Appearance, Block, BlockKind, CoreError, Devotional, KeyVerse, Reading, Settings, Span, Summary,
 };
