@@ -6,7 +6,7 @@ One list of open risks for Selah. Impact and likelihood are High, Medium or Low,
 
 - A pull request that creates, changes or closes a risk updates this file.
 - A risk that needs work gets a GitHub issue, linked in the last column.
-- Review the list together once a week. Last updated: 2026-12-27. Next review: 2026-12-29.
+- Review the list together once a week. Last updated: 2026-12-28. Next review: 2026-12-29.
 - Never delete a row. Set its status to Closed.
 - The repo is public: no secrets or private details here.
 
@@ -39,3 +39,4 @@ One list of open risks for Selah. Impact and likelihood are High, Medium or Low,
 | N13 | The 5:30 AM alert is late or missing. iPhone alerts only cover saved days, and Android phones can delay messages | Medium | Medium | Both | High-priority Firebase messages; test overnight on a sleeping Android phone; iPhone alerts reset at every open or sync (decision 0008) | Open | |
 | N14 | Upcoming devotionals leak early through a screen, a count, the API or this public repo | Low | Medium | Both | Screens only read opened devotionals. The API and repo are accepted for now; move the files if the Pastor objects | Accepted | |
 | N15 | Handing accounts to the church breaks the app. Apple only transfers apps already on the App Store | Medium | Medium | Greatness | Keep every address and key in settings, never in code. Use the test app ID until the church's accounts exist (decision 0010) | Open | |
+| N16 | Days with no devotional from the Pastor. Nothing was sent for 2026-12-25 to 2026-12-28 (holidays), and the app would show an empty day | Medium | High | Both | Decide what a missing day shows. Idea for later: a screen inviting the user to reflect or give thanks, with the latest devotional one tap away. The daily-alert spec already has a "no devotional" scenario. Also agree with the Pastor how far ahead he sends | Open | |
