@@ -77,6 +77,17 @@ impl Library {
         })
     }
 
+    /// The text people receive when someone shares this devotional.
+    pub fn share_text(&self, date: String, today: String) -> Result<Option<String>> {
+        Ok(self.devotional(date, today)?.map(|d| {
+            let verse = &d.key_verse;
+            format!(
+                "\u{201c}{}\u{201d}\n{} ({})\n\n{}\n{}\n\nShared from Selah, the daily devotional app from God's Embassy",
+                verse.text, verse.reference, verse.translation, d.title, d.author
+            )
+        }))
+    }
+
     /// Every devotional that has opened, newest first. Never mentions later ones.
     pub fn past(&self, today: String) -> Result<Vec<Summary>> {
         let opened = self.opened_until(&today)?;
@@ -405,6 +416,17 @@ mod tests {
             .unwrap();
         lib.past("2027-04-01".into()).unwrap();
         assert_eq!(lib.past("2027-02-01".into()).unwrap()[0].date, "2027-02-01");
+    }
+
+    #[test]
+    fn share_text_holds_the_verse_and_hides_later_days() {
+        let dir = tempfile::tempdir().unwrap();
+        let lib = open(&dir);
+        let share = |today: &str| lib.share_text("2026-12-18".into(), today.into()).unwrap();
+        assert!(share("2026-12-17").is_none());
+        let text = share("2026-12-18").unwrap();
+        assert!(text.contains("Joshua 1:1-2 (NKJV)"));
+        assert!(text.contains("IT IS TIME TO GO FORWARD"));
     }
 
     #[test]
