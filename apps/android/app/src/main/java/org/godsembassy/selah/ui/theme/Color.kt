@@ -43,6 +43,9 @@ val DuskSnackbarAction = Color(0xFFA33F22)
 
 // Same in both modes: today and the sun only
 val SunGold = Color(0xFFFFD700)
+val SunLight = Color(0xFFFFE866)   // bright spot on the header sun
+val SunEdge = Color(0xFFF7C600)    // its rim
+val SunHaze = Color(0xFFFFC850)    // warm glow around it
 
 // Header sky gradients (165 degrees, decoration only), top to bottom stops
 val DawnSkyMorning = listOf(Color(0xFFE6E2F5), Color(0xFFFBD3D0), Color(0xFFFFE3C7))
