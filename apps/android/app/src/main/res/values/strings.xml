@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">Selah</string>
+
+    <!-- Today. Wording comes from the Morning Light Android mockup. -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="key_verse">Key verse</string>
+    <string name="readings">Readings</string>
+    <string name="readings_note">Read these in your own Bible.</string>
+    <string name="prayer">Prayer</string>
+    <string name="blessing">Blessing</string>
+    <string name="church_name">God\'s Embassy</string>
+    <string name="saved_on_phone">Every devotional is saved on this phone, so you can read without a connection.</string>
+    <string name="app_tagline">A daily devotional from God\'s Embassy</string>
+
+    <!-- Today, when there is no devotional to show -->
+    <string name="empty_title">Today\'s devotional isn\'t here yet</string>
+    <string name="empty_arrives">It usually arrives early in the morning.</string>
+    <string name="empty_yesterday_ready">Yesterday\'s is ready to read while you wait.</string>
+    <string name="read_yesterday">Read yesterday\'s devotional</string>
+    <string name="error_title">We couldn\'t get new devotionals</string>
+    <string name="error_body">Check your connection and try again. Everything saved on this phone still opens.</string>
+    <string name="try_again">Try again</string>
+    <string name="read_past">Read past devotionals</string>
 </resources>

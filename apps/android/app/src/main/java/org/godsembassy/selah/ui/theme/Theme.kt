@@ -61,6 +61,9 @@ private val DuskColorScheme = darkColorScheme(
 data class SelahColors(
     val doneTick: Color,
     val sunGold: Color,
+    val sunLight: Color,
+    val sunEdge: Color,
+    val sunHaze: Color,
     val headerMuted: Color,
     val segmentOff: Color,
     val skyMorning: List<Color>,
@@ -69,12 +72,12 @@ data class SelahColors(
 )
 
 private val DawnSelahColors = SelahColors(
-    DawnDoneTick, SunGold, DawnHeaderMuted, DawnSegmentOff,
+    DawnDoneTick, SunGold, SunLight, SunEdge, SunHaze, DawnHeaderMuted, DawnSegmentOff,
     DawnSkyMorning, DawnSkyAfternoon, DawnSkyEvening,
 )
 
 private val DuskSelahColors = SelahColors(
-    DuskDoneTick, SunGold, DuskHeaderMuted, DuskSegmentOff,
+    DuskDoneTick, SunGold, SunLight, SunEdge, SunHaze, DuskHeaderMuted, DuskSegmentOff,
     DuskSkyMorning, DuskSkyAfternoon, DuskSkyEvening,
 )
 

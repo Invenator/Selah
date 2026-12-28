@@ -11,7 +11,7 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = "org.godsembassy.selah"
+        applicationId = "org.godsembassy.selah.dev"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -21,7 +21,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Temporary: the backup set has nothing for today's real date yet, so debug builds
+            // show Dec 18. Remove once Greatness's Dec 18-to-present data PR is merged.
+            buildConfigField("String", "TODAY_OVERRIDE", "\"2026-12-18\"")
+        }
         release {
+            buildConfigField("String", "TODAY_OVERRIDE", "\"\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
@@ -34,6 +40,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

@@ -9,4 +9,40 @@ object Dimens {
     val cardPadding = 20.dp    // 18 to 20 in the notes
     val touchTarget = 48.dp    // minimum on Android
     val navBarHeight = 64.dp   // plus the gesture area
+
+    // Reading page, from the Android mockup's reader layout
+    val lineGap = 6.dp         // date, title and series
+    val itemGap = 12.dp        // number or badge to its text
+    val listGap = 14.dp        // between list items
+    val paragraphGap = 18.dp   // between paragraphs
+    val sectionGap = 28.dp     // between sections
+    val skyHeight = 300.dp     // sunrise behind the header
+    val skyFade = 90.dp        // where the sky melts into the page
+    val headerTop = 76.dp      // status bar to greeting
+    val headerBottom = 80.dp   // room for the evening sun under the date
+    val chipHeight = 38.dp     // reading chips
+    val badgeSize = 28.dp      // prayer point numbers
+    val iconSmall = 18.dp      // icons beside headings
+    val sunDot = 22.dp         // gold dot above the blessing
+    val sunGlow = 34.dp        // the glow around it
+    val quoteBar = 3.dp        // line beside a quote
+    val cardShadow = 4.dp      // soft card shadow
+    val buttonHeight = 56.dp
+    val stateIcon = 56.dp      // round icon on the error card
+    val horizon = 2.dp         // line under the small sun on the empty card
+
+    // The header sun. Tops are measured below the status bar, rights from the screen edge.
+    val sunMorningTop = 102.dp
+    val sunMorningRight = 40.dp
+    val sunMorningSize = 60.dp
+    val sunAfternoonTop = 28.dp
+    val sunAfternoonRight = 74.dp
+    val sunAfternoonSize = 52.dp
+    val sunEveningGap = 4.dp       // below the date
+    val sunEveningRight = 118.dp
+    val sunEveningSize = 58.dp
+    val sunLargeTextTop = 16.dp    // above the greeting when system text is large
+    val sunInnerRing = 16.dp
+    val sunOuterRing = 34.dp
+    val sunHazeReach = 90.dp
 }
