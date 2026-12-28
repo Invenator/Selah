@@ -1,7 +1,7 @@
 ## 1. Saving ahead (core)
 
-- [ ] 1.1 Store devotionals in SQLite, sync from the API, and return only opened ones.
-- [ ] 1.2 Test midnight, travel, corrections and hidden upcoming days.
+- [x] 1.1 Store devotionals in SQLite, sync from the API, and return only opened ones.
+- [x] 1.2 Test midnight, travel, corrections and hidden upcoming days.
 
 ## 2. Server job
 
