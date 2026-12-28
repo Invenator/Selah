@@ -75,7 +75,7 @@ Four tables hold a devotional. Source: the pastor's sample "Check with God".
 | Table | Holds | From the sample |
 | --- | --- | --- |
 | `authors` | name | Pastor Bod |
-| `devotionals` | date (unique, one per day), title, series line, key verse text, reference, translation, body (Markdown), blessing, author | "Check with God", Genesis 26:1-2, KJV |
+| `devotionals` | date (unique, one per day; empty if not yet given), title, series line, key verse text, reference, translation, body (Markdown), blessing, author | "Check with God", Genesis 26:1-2, KJV |
 | `prayer_points` | devotional, order, text | 3 numbered points |
 | `readings` | devotional, order, book, chapter | Isaiah 32, Genesis 36, Romans 8 |
 
@@ -87,7 +87,7 @@ No Bible text is stored beyond the key verse. Readings are references only. The 
 
 The Pastor's devotionals come as Google Docs, one per day.
 
-1. Claude turns each doc into `content/devotionals/YYYY-MM-DD.md` and keeps the original text in `content/devotionals/raw/`.
+1. Claude turns each doc into `content/devotionals/YYYY-MM-DD.md` and keeps the original in `content/devotionals/raw/`. One with no date goes in `content/devotionals/undated/` and is never shown in the apps.
 2. A script checks that no words were lost or changed. Greatness reads each one before it is merged.
 3. `crates/import` checks the files and loads them into a Neon development branch, one per date. Running it again updates a day instead of adding a copy.
 

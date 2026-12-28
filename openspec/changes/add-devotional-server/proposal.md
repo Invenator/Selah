@@ -8,7 +8,8 @@ The apps need a server so testers get devotionals without a new build. The Pasto
 
 - New API with one route that returns past and upcoming devotionals.
 - New tables in Postgres and an import tool that loads our `.md` files.
-- Devotional files may come from Google Docs. The key verse keeps the Pastor's translation.
+- Some devotionals have no date yet. The database allows an empty date, and the server never sends those.
+- Devotional files may come from Google Docs or Word. The key verse keeps the Pastor's translation.
 - The release plan adds the sandbox app. TestFlight and Play testing wait for the church's accounts.
 
 ## Capabilities
