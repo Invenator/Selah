@@ -8,7 +8,7 @@ Full design: `docs/ARCHITECTURE.md`. Decisions: `docs/decisions/`. App behaviour
 
 - The repo is PUBLIC. Never write secrets, keys, tokens or connection strings into any file. Use environment variables or GitHub Actions secrets. In `.mcp.json` use `${VAR}` only.
 - Never touch the production Neon branch. Use a dev branch.
-- Never commit `CLAUDE.local.md` or `.env*`.
+- Never commit `CLAUDE.local.md`, `.env*`, signing keys or Firebase files (`google-services.json`, service account keys).
 - Commits follow Conventional Commits: `type(scope): summary`. Types: feat, fix, docs, refactor, test, chore, ci, build. Scopes: core, domain, api, import, ios, android, ci, docs, claude.
 - Never push to `main`. Work on a short-lived branch and open a pull request.
 - Never delete branches, local or remote, including after a pull request is merged.
@@ -26,8 +26,8 @@ Full design: `docs/ARCHITECTURE.md`. Decisions: `docs/decisions/`. App behaviour
 ```
 crates/domain    shared data types (core and API)
 crates/core      phone logic, exposed to Swift and Kotlin
-crates/api       Axum server for AWS Lambda
-crates/import    converts WhatsApp text to Markdown, loads Postgres
+crates/api       Axum server for AWS Lambda, and the timed alert job
+crates/import    checks the .md devotionals, loads Postgres
 apps/ios         SwiftUI app
 apps/android     Compose app
 openspec/        specs and change proposals
@@ -48,7 +48,7 @@ UI inspiration and raw church material live in the private repo `Invenator/Selah
 
 ## Data model
 
-Tables: `authors`, `devotionals` (one per date, unique), `prayer_points`, `readings`. Body is Markdown. Store no Bible text: readings are references only. The key verse is KJV text.
+Tables: `authors`, `devotionals` (one per date, unique), `prayer_points`, `readings`. Body is Markdown. Store no Bible text beyond the key verse: readings are references only. The key verse keeps the translation the Pastor quotes, with its label.
 
 ## Commands
 
@@ -68,12 +68,14 @@ Tables: `authors`, `devotionals` (one per date, unique), `prayer_points`, `readi
 
 ## Performance budgets
 
-Today's devotional on screen within 1 second of cold start. Download under 20 MB. Reading works fully offline after first sync. Measure on a mid-range Android phone.
+Today's devotional on screen within 1 second of cold start. Download under 20 MB. Reading works fully offline after first sync, including upcoming days once they open. Measure on a mid-range Android phone.
 
 ## Beta scope
 
-In: today's devotional, past devotionals, offline reading, daily reminder, share, text size, dark mode.
-Out: user accounts, payments, community features, server push, publishing dashboard, audio, full Bible reader.
+In: today's devotional, past devotionals, offline reading with upcoming days saved ahead, 5:30 AM daily alert, personal reminder, share, text size, dark mode.
+Out: user accounts, payments, community features, any other server push, publishing dashboard, Bible version choice, audio, full Bible reader.
+
+Never show or hint that a later devotional already exists (no counts, dots, messages or alerts). See decisions 0008 and 0009.
 
 ## Style
 
