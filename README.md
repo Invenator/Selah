@@ -145,6 +145,7 @@ Its README has the filing rules. Take the idea, not the artwork: never reuse ano
 - Changes to `CLAUDE.md`, `.claude/rules/` or skills get their own pull request.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(core): add today's devotional lookup`. A commit-message check in CI is planned ([decision 0002](docs/decisions/0002-commit-lint-tool.md)); until it exists, follow the format by hand.
 - A new dependency needs a one-line reason in the pull request.
+- Every pull request lists its decisions: what, why, what was turned down and who decided. Lasting ones also get a note in [docs/decisions/](docs/decisions/) ([decision 0011](docs/decisions/0011-log-decisions.md)).
 - Planning: OpenSpec. Run `/opsx:propose`, then `/opsx:apply`, then `/opsx:archive`. Two-line fixes skip the proposal.
 
 ## Repo layout

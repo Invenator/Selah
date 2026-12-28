@@ -66,6 +66,18 @@ Tables: `authors`, `devotionals` (one per date, unique), `prayer_points`, `readi
 - Changes to this file, `.claude/rules/` or skills go in their own pull request.
 - Keep this file under 200 lines. Put area-specific rules in `.claude/rules/`.
 
+## Log decisions
+
+Applies to every Claude session: web, app and terminal. Greatness and David review Claude's work from these notes.
+
+- Every pull request description has a `## Decisions` section. For each choice, give: what was chosen, why, what was turned down, and who decided (Greatness, David or Claude).
+- Log a choice when a reviewer could reasonably have picked differently: behaviour, wording, data, a tool, a default, something left out, or a departure from a spec or mockup. Always log the ones Claude made alone.
+- No such choices: write "None". Never leave the section out.
+- Keep it current: when a later commit or a chat changes a decision, update the section before merging.
+- A decision that outlives the pull request (architecture, product behaviour, process, accounts) also gets a note in `docs/decisions/`, in the same pull request. If a later one replaces it, mark the old note as replaced and link the new one. Never delete it.
+- Never guess who decided or why. Write "not recorded" if you don't know. No secrets or private details.
+- Naming who decided is not an attribution line.
+
 ## Performance budgets
 
 Today's devotional on screen within 1 second of cold start. Download under 20 MB. Reading works fully offline after first sync, including upcoming days once they open. Measure on a mid-range Android phone.
