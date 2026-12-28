@@ -1,0 +1,25 @@
+# Design
+
+## Context
+
+Phones read offline and must hide devotionals that have not opened yet. The API runs on AWS Lambda and the database is Postgres on Neon. The repo is public.
+
+## Goals / Non-Goals
+
+**Goals:** one simple route, safe to call again and again; an import that can be re-run.
+
+**Non-Goals:** user accounts, a writing screen for the Pastor, choosing a Bible version.
+
+## Decisions
+
+- **One route, `GET /v1/devotionals`.** It returns every day, or only days changed since `updated_since`. A few hundred small texts fit in one response.
+- **The phone decides what has opened,** because midnight depends on the person's time zone.
+- **`server_time` in each response** is what the phone sends next as `updated_since`, so a wrong phone clock cannot skip changes.
+- **The import tool reads only our `.md` format.** Google Docs are converted before that and checked by a person.
+- **Import is one transaction per file set.** If one file is wrong, nothing is loaded.
+- **`updated_at` changes only when the content changes,** so re-running the import does not make phones download everything again.
+
+## Risks / Trade-offs
+
+- [Upcoming text can be read from the API] → Accepted for now (decision 0009).
+- [Neon sleeps when unused, so the first call can be slow] → Phones show saved devotionals first and sync in the background.

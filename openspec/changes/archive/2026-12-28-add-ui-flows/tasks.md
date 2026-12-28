@@ -6,9 +6,9 @@
 ## 2. Use the spec
 
 - [x] 2.1 Feed the flow and screen list to the mockup tools.
-- [ ] 2.2 After design lock, link the design sheet from this spec.
+- [x] 2.2 After design lock, link the design sheet from this change. (2026-12-27: Morning Light, `design/themes/morning-light.md`.)
 
 ## 3. Verify and archive
 
-- [ ] 3.1 Run /verify.
-- [ ] 3.2 Archive the change with `/opsx:archive` once the pastor has reviewed the mockups.
+- [x] 3.1 Run /repo-verify-change.
+- [x] 3.2 Archive the change with `/opsx:archive` once the pastor has reviewed the mockups. (Reviewed; reported 2026-12-27.)
