@@ -1,9 +1,25 @@
 //! Phone logic shared by the iPhone and Android apps.
+//!
+//! The apps open one [`Library`] and ask it for everything: today's devotional,
+//! past ones, settings, alert times and syncing. They never touch the database
+//! or the internet themselves.
+
+mod alerts;
+mod library;
+mod markdown;
+mod model;
+mod wire;
+
+pub use alerts::{AlertTime, alert_topic};
+pub use library::Library;
+pub use model::{
+    Appearance, Block, BlockKind, CoreError, Devotional, KeyVerse, Reading, Settings, Span, Summary,
+};
 
 // Creates the code UniFFI needs so Swift and Kotlin can call into this crate.
 uniffi::setup_scaffolding!();
 
-/// The line of text both apps show on their first screen.
+/// The line of text both starter apps show. Goes away once the Today screens replace them.
 // `export` makes this function visible to Swift and Kotlin.
 #[uniffi::export]
 pub fn greeting() -> String {

@@ -19,4 +19,19 @@ path = "uniffi-bindgen.rs"
 required-features = ["bindgen"]
 
 [dependencies]
+# Reads the Markdown body, so both apps show the same bold, italic and lists.
+pulldown-cmark = { version = "0.13", default-features = false }
+# SQLite storage. "bundled" ships SQLite inside the app, so every phone has the same version.
+rusqlite = { version = "0.44", features = ["bundled"] }
+# Turns the API's JSON into Rust types and back.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Short, readable error types.
+thiserror = "2"
 uniffi = "0.33"
+# Small HTTPS client for the sync.
+ureq = "3"
+
+[dev-dependencies]
+# Throwaway folders for the storage tests.
+tempfile = "3"
