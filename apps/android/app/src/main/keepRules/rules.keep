@@ -10,3 +10,7 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# Renaming breaks a Kotlin class at launch while only packageScope is shrunk: IllegalAccessError
+# on kotlin.collections. Unused code is still removed.
+-dontobfuscate
