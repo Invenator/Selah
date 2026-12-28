@@ -12,7 +12,7 @@ Values were copied on 2026-12-22 from the token boards on each theme's canvas. S
 
 ## What all three share
 
-- The six flows in `openspec/changes/add-ui-flows`: first open, read today, browse the past, reading comfort, share, daily reminder.
+- The six flows in `openspec/specs/ui-flows`: first open, read today, browse the past, reading comfort, share, alerts.
 - Key verse in KJV in the mockups. The app uses the translation the Pastor quotes. Readings are references only, with no Bible text.
 - Light and dark, five text sizes, and text that passes WCAG AA contrast.
 - 8-point grid. Touch targets at least 44 x 44 pt on iPhone and 48 x 48 dp on Android.
