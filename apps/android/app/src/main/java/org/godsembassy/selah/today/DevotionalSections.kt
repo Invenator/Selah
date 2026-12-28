@@ -57,7 +57,7 @@ import uniffi.selah_core.KeyVerse
 import uniffi.selah_core.Reading
 import uniffi.selah_core.Span
 
-// The parts of a devotional page, top to bottom. The Reader will use the same ones.
+// The parts of a devotional page, top to bottom. The Reader uses the same ones.
 
 @Composable
 fun TitleSection(devotional: Devotional, modifier: Modifier = Modifier) {

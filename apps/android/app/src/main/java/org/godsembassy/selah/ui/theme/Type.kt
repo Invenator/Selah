@@ -74,6 +74,9 @@ val Typography = Typography(
     labelMedium = TextStyle(
         fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 20.sp,
     ),
+    labelSmall = TextStyle(     // Tabs, weekday letters, the Today badge
+        fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 16.sp,
+    ),
 )
 
 // Styles Material 3 has no slot for.
@@ -90,6 +93,18 @@ val ReadingSizes = listOf(14, 15, 16, 19, 22)
 
 val AuthorStyle = TextStyle(    // Author under the blessing
     fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 24.sp,
+)
+
+val DayNumberStyle = TextStyle( // Day in the Past list, and "Selah" at the top of Today
+    fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 22.sp,
+)
+
+val WeekdayStyle = TextStyle(   // "Fri" above the day in the Past list
+    fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 11.sp, lineHeight = 13.sp,
+)
+
+val BarTitleStyle = TextStyle(  // Devotional title in the Reader's top bar
+    fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 25.sp,
 )
 
 // The styles that grow with the text-size setting.

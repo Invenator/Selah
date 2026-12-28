@@ -2,7 +2,6 @@ package org.godsembassy.selah.today
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import uniffi.selah_core.AlertTime
 import uniffi.selah_core.Appearance
@@ -48,21 +47,12 @@ class TodayUiStateTest {
 
     @Test
     fun offersYesterdayOnlyWhenSaved() {
-        assertEquals("2026-12-24", (load("2026-12-25", "2026-12-24") as TodayUiState.Empty).yesterday?.date)
+        assertEquals("2026-12-24", (load("2026-12-25", "2026-12-24") as TodayUiState.Empty).yesterday)
         assertNull((load("2026-12-27", "2026-12-24") as TodayUiState.Empty).yesterday)
     }
 
     @Test
     fun yesterdayWorksAcrossTheNewYear() {
-        assertEquals("2026-12-31", (load("2027-01-01", "2026-12-31") as TodayUiState.Empty).yesterday?.date)
-    }
-
-    @Test
-    fun keepsPlaceUntilTheDayChanges() {
-        val reading = (load("2026-12-25", "2026-12-24") as TodayUiState.Empty).copy(readingYesterday = true)
-        val sameDay = load("2026-12-25", "2026-12-24").keepingPlaceFrom(reading)
-        assertTrue((sameDay as TodayUiState.Empty).readingYesterday)
-        val nextDay = load("2026-12-26", "2026-12-26").keepingPlaceFrom(reading)
-        assertTrue(nextDay is TodayUiState.Ready)
+        assertEquals("2026-12-31", (load("2027-01-01", "2026-12-31") as TodayUiState.Empty).yesterday)
     }
 }

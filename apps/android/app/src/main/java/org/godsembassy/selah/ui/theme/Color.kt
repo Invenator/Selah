@@ -22,6 +22,7 @@ val DawnSegmentOff = Color(0xFFF3E1D5)      // text size, appearance (not chosen
 val DawnSwitchOff = Color(0xFFF3E9DF)       // switch track, off
 val DawnSnackbar = Color(0xFF3A302A)        // "reminder refused" snackbar
 val DawnSnackbarAction = Color(0xFFF2A27E)  // "Open Settings"
+val DawnDayTint = Color(0x3DFFD700)         // day circles in the Past list (gold, 24%)
 
 // Dusk (dark)
 val DuskBackground = Color(0xFF1B1A24)
@@ -40,6 +41,8 @@ val DuskSegmentOff = Color(0xFF3A3547)
 val DuskSwitchOff = Color(0xFF302D3D)
 val DuskSnackbar = Color(0xFFF3EEE8)
 val DuskSnackbarAction = Color(0xFFA33F22)
+val DuskDayTint = Color(0x29FFD700)         // 16%
+val DuskSheet = Color(0xFF211F2C)           // bottom sheets
 
 // Same in both modes: today and the sun only
 val SunGold = Color(0xFFFFD700)

@@ -10,7 +10,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.godsembassy.selah.SelahLibrary
@@ -28,17 +27,13 @@ class TodayViewModel(app: Application) : AndroidViewModel(app) {
         loading?.cancel()
         loading = viewModelScope.launch {
             val fresh = withContext(Dispatchers.IO) { load() }
-            _state.update { fresh.keepingPlaceFrom(it) }
+            _state.value = fresh
         }
     }
 
     fun retry() {
         _state.value = TodayUiState.Loading
         refresh()
-    }
-
-    fun readYesterday(reading: Boolean) {
-        _state.update { if (it is TodayUiState.Empty) it.copy(readingYesterday = reading) else it }
     }
 
     private fun load(): TodayUiState {

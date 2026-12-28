@@ -11,13 +11,16 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import org.godsembassy.selah.today.TodayScreen
+import org.godsembassy.selah.past.PastViewModel
+import org.godsembassy.selah.reader.ReaderViewModel
 import org.godsembassy.selah.today.TodayViewModel
 import org.godsembassy.selah.ui.theme.SelahTheme
 import org.godsembassy.selah.ui.theme.useDarkTheme
 
 class MainActivity : ComponentActivity() {
     private val today: TodayViewModel by viewModels()
+    private val past: PastViewModel by viewModels()
+    private val reader: ReaderViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +34,15 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
             SelahTheme(darkTheme = dark) {
-                TodayScreen(state, onRetry = today::retry, onReadYesterday = today::readYesterday)
+                SelahApp(
+                    today = state,
+                    past = past.state.collectAsState().value,
+                    reader = reader.state.collectAsState().value,
+                    // Both read the same storage, so once one works again the other should too.
+                    onRetryToday = { today.retry(); past.refresh() },
+                    onRetryPast = { past.retry(); today.refresh() },
+                    onLoadReader = reader::open,
+                )
             }
         }
     }
@@ -41,5 +52,6 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         today.refresh()
+        past.refresh()
     }
 }
