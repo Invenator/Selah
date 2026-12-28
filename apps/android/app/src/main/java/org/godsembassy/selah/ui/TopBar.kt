@@ -19,10 +19,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import org.godsembassy.selah.R
+import org.godsembassy.selah.ui.theme.DayNumberStyle
 import org.godsembassy.selah.ui.theme.Dimens
 
 // A bar that is clear at the top of the page. Once the page scrolls, it fills in and shows the title.
@@ -62,6 +68,24 @@ fun TopBar(
                 .clearAndSetSemantics {},
         )
         end()
+    }
+}
+
+// The "Aa" button that opens the text and appearance sheet.
+@Composable
+fun TextSizeButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val spoken = stringResource(R.string.text_and_appearance)
+    // Drawn like the icons beside it, so it stays one size whatever the phone's font setting.
+    val size = with(LocalDensity.current) { Dimens.letterIcon.toSp() }
+    IconButton(onClick, modifier) {
+        Text(
+            text = stringResource(R.string.size_button),
+            style = DayNumberStyle.copy(fontSize = size, lineHeight = size),
+            maxLines = 1,
+            softWrap = false,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.semantics { contentDescription = spoken },
+        )
     }
 }
 
