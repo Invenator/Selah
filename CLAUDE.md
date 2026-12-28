@@ -48,7 +48,7 @@ UI inspiration and raw church material live in the private repo `Invenator/Selah
 
 ## Data model
 
-Tables: `authors`, `devotionals` (one per date, unique), `prayer_points`, `readings`. Body is Markdown. Store no Bible text beyond the key verse: readings are references only. The key verse keeps the translation the Pastor quotes, with its label.
+Tables: `authors`, `devotionals` (one per date, unique; a devotional with no date yet has an empty date and is never shown), `prayer_points`, `readings`. Body is Markdown. Store no Bible text beyond the key verse: readings are references only. The key verse keeps the translation the Pastor quotes, with its label.
 
 ## Commands
 
