@@ -12,7 +12,7 @@ The core's `sync` asks the server only for changes, saves them, and leaves every
 
 ## Decisions
 
-- **Sync when the app opens or comes back, at most once every 15 minutes.** The time is kept in memory, so a fresh start always asks. After a failure, the next opening asks again. If someone opens the app or taps Try again while a check is running and that check fails, the app asks once more before saying so.
+- **Sync when the app opens or comes back, at most once every 15 minutes.** The time is kept in memory, so a fresh start always asks. After a failure, the next opening asks again. If someone taps Try again while a check is running, or comes back to one that began at least 5 seconds ago, and that check fails, the app asks once more before saying so. The 5 seconds are there because opening the app can ask twice in a moment.
 - **The sync runs beside storage, not in its queue.** On iPhone, storage calls take turns, so a slow sync there would hold up every page.
 - **Pages reload only when something arrived,** the Reader included, because a past day can be corrected too. Today reloads before the sync counts as finished, so the "isn't here yet" card never flashes by.
 - **Today shows it is loading only when it has no devotional and the first check since launch is still running.** With something to read, nothing shows.

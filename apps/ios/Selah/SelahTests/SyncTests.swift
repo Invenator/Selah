@@ -49,8 +49,9 @@ struct SyncTests {
         #expect(await calls.count == 2)
     }
 
-    // As when the app is left and reopened: the old check fails, but the connection is back.
-    @Test func asksOnceMoreWhenAskedDuringACheckThatFails() async throws {
+    // The first check fails, but the connection is back by then.
+    @Test(arguments: [true, false])
+    func onlyTryAgainCountsRightAfterACheckBegins(byHand: Bool) async throws {
         let calls = Calls()
         let sync = SyncModel(server: server) { _ in
             let call = await calls.next()
@@ -60,10 +61,10 @@ struct SyncTests {
         }
         sync.run {}
         while await calls.count == 0 { try await Task.sleep(for: .milliseconds(5)) }
-        sync.run {}
-        try await finish(sync, until: .done)
-        #expect(await calls.count == 2)
-        #expect(sync.arrivals == 1)
+        sync.run(byHand: byHand) {}
+        try await finish(sync, until: byHand ? .done : .failed)
+        #expect(await calls.count == (byHand ? 2 : 1))
+        #expect(sync.arrivals == (byHand ? 1 : 0))
     }
 
     @Test func withoutAnAddressItNeverAsks() async throws {

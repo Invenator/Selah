@@ -47,7 +47,7 @@ A failed sync MUST NOT change saved devotionals or get in the way of reading. Wh
 - **THEN** Today says it couldn't get new devotionals, and Try again asks the server at once
 
 #### Scenario: Coming back during a check that fails
-- **WHEN** a check is running, the user returns or taps Try again, and that check then fails
+- **WHEN** a check is running, the user taps Try again or returns at least 5 seconds after it began, and that check then fails
 - **THEN** the app asks the server once more before it shows a failure
 
 ### Requirement: Server address outside the repo
