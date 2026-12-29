@@ -5,10 +5,10 @@
 
 ## 2. Import tool
 
-- [ ] 2.1 Add `crates/import`: check files, load them, and print them as API-shaped JSON for the sandbox backup.
-- [ ] 2.2 Add the word check between an original and its Markdown file.
-- [ ] 2.3 Load `content/devotionals/undated/` with an empty date.
-- [ ] 2.4 Test with the Dec 18 devotional: import twice, then change it.
+- [x] 2.1 Add `crates/import`: check files, load them, and print them as API-shaped JSON for the sandbox backup.
+- [x] 2.2 Add the word check between an original and its Markdown file.
+- [x] 2.3 Load `content/devotionals/undated/` with an empty date.
+- [x] 2.4 Test with the Dec 18 devotional: import twice, then change it.
 
 ## 3. API
 
