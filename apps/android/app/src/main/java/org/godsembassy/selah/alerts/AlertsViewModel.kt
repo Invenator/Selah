@@ -17,6 +17,7 @@ import uniffi.selah_core.Settings
 
 data class AlertsUiState(
     val allowed: Set<AlertKind> = emptySet(), // the kinds Android lets Selah show
+    val mustAsk: Boolean = false,             // Android has a question to answer before any can show
     val onTime: Boolean = true,               // false when Android may hold the reminder back
     val refused: Boolean = false,             // someone turned an alert on, but Android said no
     val choosingTime: Boolean = false,
@@ -46,6 +47,7 @@ class AlertsViewModel(app: Application) : AndroidViewModel(app) {
         _state.update {
             it.copy(
                 allowed = AlertKind.entries.filter { kind -> Alerts.allowed(app, kind) }.toSet(),
+                mustAsk = Alerts.permission != null && !Alerts.allowed(app),
                 onTime = Reminder.onTime(app),
             )
         }

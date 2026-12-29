@@ -9,23 +9,33 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import java.time.LocalTime
 import org.godsembassy.selah.alerts.AlertKind
 import org.godsembassy.selah.alerts.Alerts
 import org.godsembassy.selah.alerts.AlertsViewModel
 import org.godsembassy.selah.alerts.onlyAsked
+import org.godsembassy.selah.firstopen.FirstOpenScreen
 import org.godsembassy.selah.past.PastViewModel
 import org.godsembassy.selah.reader.ReaderViewModel
 import org.godsembassy.selah.settings.AlertActions
 import org.godsembassy.selah.settings.SettingsViewModel
 import org.godsembassy.selah.share.ShareViewModel
-import org.godsembassy.selah.today.TodayUiState
 import org.godsembassy.selah.today.TodayViewModel
+import org.godsembassy.selah.today.partOfDay
 import org.godsembassy.selah.ui.theme.SelahTheme
 import org.godsembassy.selah.ui.theme.useDarkTheme
 import uniffi.selah_core.Settings
@@ -42,7 +52,9 @@ class MainActivity : ComponentActivity() {
 
     // Android's own question. After two refusals it stops showing and answers no by itself.
     private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-        if (!turnOnWanted()) alerts.setRefused(true)
+        val allowed = turnOnWanted()
+        // After the welcome, a no just leads to Today. Settings explains it if they ask again.
+        if (welcoming()) finishWelcome() else if (!allowed) alerts.setRefused(true)
     }
 
     private val alertActions = AlertActions(
@@ -70,9 +82,12 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
             SelahTheme(darkTheme = dark) {
-                SelahApp(
-                    // Waits for the saved text size, so the page never opens at the wrong one.
-                    today = if (saved.loaded) state else TodayUiState.Loading,
+                // Waits for the settings, so the welcome never flashes by and the page never opens
+                // at the wrong text size. If they can't be read, nothing stops the reading.
+                val welcoming = saved.settings?.welcomed == false
+                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+                if (saved.loaded && !welcoming) SelahApp(
+                    today = state,
                     past = past.state.collectAsState().value,
                     reader = reader.state.collectAsState().value,
                     // Both read the same storage, so once one works again the other should too.
@@ -87,6 +102,15 @@ class MainActivity : ComponentActivity() {
                     onChangeSettings = { settings.change(it) },
                     alertActions = alertActions,
                 )
+                // Fades away over the app. It never fades in, so opening Selah stays quick.
+                AnimatedVisibility(welcoming, enter = EnterTransition.None, exit = fadeOut()) {
+                    FirstOpenScreen(
+                        partOfDay = partOfDay(LocalTime.now().hour),
+                        explainsAlerts = alerts.state.collectAsState().value.mustAsk,
+                        onAllowAlerts = { switchAlert(AlertKind.Daily, on = true) },
+                        onDone = ::finishWelcome,
+                    )
+                }
             }
         }
     }
@@ -107,6 +131,10 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         alertTaps++
     }
+
+    private fun welcoming() = settings.state.value.settings?.welcomed == false
+
+    private fun finishWelcome() = changeAlerts { copy(welcomed = true) }
 
     private fun switchAlert(kind: AlertKind, on: Boolean) {
         if (!on) {
