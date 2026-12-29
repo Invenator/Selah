@@ -47,7 +47,7 @@ Android SHALL get the daily alert through Firebase. The iPhone SHALL set its own
 - **THEN** the alert still arrives
 
 ### Requirement: Personal reminder
-The user SHALL be able to set one personal reminder at any time of day, change it and turn it off. The phone SHALL set it, separately from the daily alert.
+The user SHALL be able to set one personal reminder at any time of day, change it and turn it off. The phone SHALL set it, separately from the daily alert. It SHALL come every day, with the title "Time for your devotional" and the text "Your reminder to read today."
 
 #### Scenario: Both on
 - **WHEN** the daily alert is on and a reminder is set for 8:00 PM
