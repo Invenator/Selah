@@ -1,6 +1,14 @@
 # API
 
-The server that sends devotionals to phones. So far it holds only the database table.
+The server that sends devotionals to phones.
+
+| Route | What it returns |
+| --- | --- |
+| `GET /v1/devotionals` | Every devotional with a date, sorted by date, and the server's time |
+| `GET /v1/devotionals?updated_since=<time>` | Only those changed at or after that time. The phone sends back the last `server_time` |
+| `GET /health` | `{"status":"ok"}`. It does not check the database |
+
+Undated devotionals are never sent. Errors look like `{"error":"Server error"}`, and the details are only in the server's log.
 
 ## Local database
 
@@ -21,6 +29,15 @@ cargo run -p api --bin migrate
 ```
 
 It applies every new file in `migrations/` and is safe to run again. To change a table, add a new file. Never edit one that is already on `main`, because databases remember which files they have run.
+
+## Run the server
+
+```
+cargo run -p api
+curl localhost:8080/v1/devotionals
+```
+
+Set `PORT` to use another port. Only your own computer can reach it. On AWS Lambda the same program answers Lambda's requests instead of opening a port. It never runs the migrations itself.
 
 ## Test on Postgres
 

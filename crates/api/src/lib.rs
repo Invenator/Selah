@@ -1,13 +1,26 @@
-//! The server that sends devotionals to phones. So far it holds only the database table.
+//! The server that sends devotionals to phones.
 
-/// Every file in `crates/api/migrations`, built into the program.
-mod embedded {
-    refinery::embed_migrations!("migrations");
+mod database;
+mod devotionals;
+mod error;
+
+use axum::routing::get;
+use axum::{Json, Router};
+use deadpool_postgres::Pool;
+use serde_json::{Value, json};
+
+pub use database::{migrate, pool};
+
+/// Every route. The same router runs on a laptop and on AWS Lambda.
+pub fn router(db: Pool) -> Router {
+    Router::new()
+        .route("/health", get(health))
+        .route("/v1/devotionals", get(devotionals::list))
+        .with_state(db)
 }
 
-/// Applies the migrations this database doesn't have yet. Safe to run again.
-/// Returns how many it applied.
-pub async fn migrate(db: &mut tokio_postgres::Client) -> Result<usize, refinery::Error> {
-    let report = embedded::migrations::runner().run_async(db).await?;
-    Ok(report.applied_migrations().len())
+/// Says the server is running. It leaves the database alone, so checking often
+/// doesn't keep Neon awake.
+async fn health() -> Json<Value> {
+    Json(json!({ "status": "ok" }))
 }

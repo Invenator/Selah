@@ -37,7 +37,7 @@ where
 
 /// The Postgres in `DATABASE_URL`. Stops if it isn't on this computer, so the tests
 /// can never touch Neon.
-fn local_server() -> Config {
+pub fn local_server() -> Config {
     let url = std::env::var("DATABASE_URL").expect("set DATABASE_URL: see crates/api/README.md");
     let config: Config = url.parse().expect("DATABASE_URL is not a Postgres address");
     let local = config.get_hosts().iter().all(|host| match host {

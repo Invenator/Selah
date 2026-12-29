@@ -3,11 +3,33 @@ name = "api"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true
+default-run = "api"
 
 [dependencies]
+# The web server: routes, query parameters and JSON replies.
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+# Times in requests. The domain types use it too.
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+# Keeps a few database connections open and shares them between requests.
+deadpool-postgres = "0.15"
+# Lets the same routes run on AWS Lambda.
+lambda_http = { version = "1", default-features = false, features = ["apigw_http"] }
 # Runs the files in migrations/ in order, and remembers which ones a database already has.
 refinery = { version = "0.10", default-features = false, features = ["tokio-postgres"] }
-# Runs async code. tokio-postgres needs it, and so will Axum.
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+selah-domain = { path = "../domain" }
+# Reads the request's parameters.
+serde = { version = "1", features = ["derive"] }
+# Writes the small JSON replies for errors and health.
+serde_json = "1"
+# Runs async code. Axum and tokio-postgres need it.
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
 # Talks to Postgres.
-tokio-postgres = "0.7"
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4", "with-serde_json-1"] }
+# Records errors on the server, so callers never see the details.
+tracing = "0.1"
+# Prints what tracing records.
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
+
+[dev-dependencies]
+# Sends requests to the routes in tests, without opening a port.
+tower = { version = "0.5", default-features = false, features = ["util"] }
