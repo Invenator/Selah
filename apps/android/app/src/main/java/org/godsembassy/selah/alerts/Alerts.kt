@@ -3,6 +3,7 @@ package org.godsembassy.selah.alerts
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.PendingIntent
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -43,8 +44,9 @@ object Alerts {
     @SuppressLint("MissingPermission") // checked by allowed()
     fun show(context: Context, kind: AlertKind) {
         if (!allowed(context, kind)) return
-        // Goes to the open app if there is one, and MainActivity then shows Today.
-        val open = Intent(context, MainActivity::class.java)
+        // Goes to the open app if there is one, and MainActivity then shows Today. It has to look like
+        // a tap on Selah's icon, or a later tap on the icon would open a second copy of the app.
+        val open = Intent.makeMainActivity(ComponentName(context, MainActivity::class.java))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val alert = NotificationCompat.Builder(context, kind.channel)
             .setSmallIcon(R.drawable.ic_today)

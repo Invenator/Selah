@@ -15,8 +15,7 @@ class ReminderReceiver : BroadcastReceiver() {
         context,
         onFailure = { Reminder.tryAgainSoon(context) },
     ) { settings ->
-        if (settings.reminder) Alerts.show(context, AlertKind.Reminder)
-        Reminder.update(context, settings)
+        Reminder.arrived(context, settings)
     }
 }
 
@@ -25,7 +24,7 @@ class ReminderReceiver : BroadcastReceiver() {
 class AlertsResetReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = withSettings(context) { settings ->
         DailyAlert.update(context, settings)
-        Reminder.update(context, settings)
+        Reminder.update(context, settings, showMissed = true)
     }
 }
 

@@ -54,13 +54,14 @@ class MainActivity : ComponentActivity() {
     private var alertTaps by mutableIntStateOf(0)
 
     // Android's own question. After two refusals it stops showing and answers no by itself.
-    private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+    private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        // Not Android's own yes or no: it says yes when only this kind of alert is silenced.
         val turnedOn = turnOnWanted()
         lifecycleScope.launch {
             // Android may have closed the app behind its question, so the settings can still be loading.
             val saved = settings.state.first { it.loaded }
             // After the welcome, a no just leads to Today. Settings explains it if they ask again.
-            if (saved.welcoming) finishWelcome() else if (!turnedOn && !allowed) alerts.setRefused(true)
+            if (saved.welcoming) finishWelcome() else if (!turnedOn) alerts.setRefused(true)
         }
     }
 
