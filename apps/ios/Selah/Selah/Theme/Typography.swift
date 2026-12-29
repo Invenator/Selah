@@ -53,6 +53,8 @@ struct TypeStyle {
 
     static let name = TypeStyle(face: .fraunces, weight: 600, size: 20, line: 24, growsLike: .title3)
     static let greeting = TypeStyle(face: .fraunces, weight: 500, size: 36, line: 42, growsLike: .largeTitle)
+    static let welcomeName = TypeStyle(face: .fraunces, weight: 600, size: 56, line: 60, growsLike: .largeTitle)
+    static let welcomeLine = TypeStyle(face: .fraunces, size: 22, line: 30, growsLike: .title2)
     static let pageTitle = TypeStyle(face: .fraunces, weight: 600, size: 34, line: 41, growsLike: .largeTitle)
     static let cardTitle = TypeStyle(face: .fraunces, weight: 600, size: 23, line: 29, growsLike: .title2)
     static let footerName = TypeStyle(face: .fraunces, weight: 600, size: 22, line: 28, growsLike: .title2)

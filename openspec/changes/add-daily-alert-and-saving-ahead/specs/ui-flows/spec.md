@@ -9,6 +9,10 @@ Settings SHALL have two separate controls: the daily alert, on by default once p
 - **WHEN** the user turns on an alert and permission is refused
 - **THEN** the control stays off and a message explains how to allow it in system settings
 
+#### Scenario: Allowed later in system settings
+- **WHEN** permission was refused for the control the user turned on, and they then allow notifications in system settings
+- **THEN** that control turns on, and the other stays off
+
 #### Scenario: Only one alert wanted
 - **WHEN** the user turns the daily alert off and keeps the personal reminder
 - **THEN** only the personal reminder arrives

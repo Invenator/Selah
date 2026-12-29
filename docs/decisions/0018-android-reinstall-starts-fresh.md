@@ -1,4 +1,4 @@
-# 0017. Reinstalling Selah on Android starts fresh
+# 0018. Reinstalling Selah on Android starts fresh
 
 Date: 2026-12-29. Status: ACCEPTED for the beta.
 
