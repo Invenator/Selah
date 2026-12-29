@@ -33,12 +33,13 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         if (_state.value.settings == null) viewModelScope.launch(storage) { read() }
     }
 
-    // Shows the change straight away, then saves it.
-    fun change(edit: Settings.() -> Settings) {
+    // Shows the change straight away, then saves it and runs `onSaved`.
+    fun change(edit: Settings.() -> Settings, onSaved: () -> Unit = {}) {
         _state.update { it.copy(settings = it.settings?.edit()) }
         viewModelScope.launch(storage) {
             try {
                 saveChange(SelahLibrary.get(getApplication()), edit)
+                onSaved()
             } catch (e: CoreException) {
                 Log.w("Selah", "Couldn't save the settings", e)
                 read() // back to what is really saved

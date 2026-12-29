@@ -25,11 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import org.godsembassy.selah.alerts.AlertsUiState
 import org.godsembassy.selah.past.CalendarSheet
 import org.godsembassy.selah.past.PastScreen
 import org.godsembassy.selah.past.PastUiState
 import org.godsembassy.selah.reader.ReaderScreen
 import org.godsembassy.selah.reader.ReaderUiState
+import org.godsembassy.selah.settings.AlertActions
 import org.godsembassy.selah.settings.SettingsScreen
 import org.godsembassy.selah.settings.TextSheet
 import org.godsembassy.selah.share.ShareSheet
@@ -51,11 +53,14 @@ fun SelahApp(
     reader: ReaderUiState,
     settings: Settings?,
     share: ShareUiState,
+    alerts: AlertsUiState,
+    alertTaps: Int, // goes up each time an alert is tapped
     onRetryToday: () -> Unit,
     onRetryPast: () -> Unit,
     onLoadReader: (String) -> Unit,
     onPrepareShare: (String) -> Unit,
     onChangeSettings: (Settings.() -> Settings) -> Unit,
+    alertActions: AlertActions,
 ) {
     var place by rememberSaveable(stateSaver = Place.Saver) { mutableStateOf(Place()) }
     var sheet by rememberSaveable { mutableStateOf<Sheet?>(null) }
@@ -82,6 +87,13 @@ fun SelahApp(
         // On Today, today's devotional is already the page itself.
         val alreadyShown = place.tab == Tab.Today && date == opened?.today?.toString()
         go(place.read(if (alreadyShown) null else date))
+    }
+
+    LaunchedEffect(alertTaps) {
+        if (alertTaps > 0) {
+            sheet = null
+            go(place.openToday())
+        }
     }
 
     val reading = place.reading
@@ -119,7 +131,7 @@ fun SelahApp(
                             onOpenDay = ::openDay,
                             onOpenCalendar = ::openCalendar,
                         )
-                        Tab.Settings -> SettingsScreen(settings, onOpenText = ::openText)
+                        Tab.Settings -> SettingsScreen(settings, alerts, alertActions, onOpenText = ::openText)
                     }
                 }
             }
