@@ -34,7 +34,7 @@ private const val SKY_ANGLE = 165.0
 // afternoon, and setting under the date in the evening. `top` is measured below the status bar.
 private data class SunSpot(val top: Dp, val right: Dp, val size: Dp)
 
-// With large system text the greeting and date take more room, so the sun moves out of their way.
+// With large system text the greeting and date take more room, so the sun sits under the date all day.
 @Composable
 private fun sunSpot(partOfDay: PartOfDay): SunSpot {
     val type = MaterialTheme.typography
@@ -43,28 +43,22 @@ private fun sunSpot(partOfDay: PartOfDay): SunSpot {
     val textHeight = with(density) {
         type.displaySmall.lineHeight.toDp() + type.labelMedium.lineHeight.toDp()
     }
-    return when (partOfDay) {
-        PartOfDay.Morning -> SunSpot(
-            top = if (largeText) Dimens.sunLargeTextTop else Dimens.sunMorningTop,
-            right = Dimens.sunMorningRight,
-            size = Dimens.sunMorningSize,
-        )
-        PartOfDay.Afternoon -> SunSpot(
-            top = if (largeText) Dimens.sunLargeTextTop else Dimens.sunAfternoonTop,
-            right = Dimens.sunAfternoonRight,
-            size = Dimens.sunAfternoonSize,
-        )
-        PartOfDay.Evening -> SunSpot(
-            top = Dimens.headerTop + textHeight + Dimens.lineGap + Dimens.sunEveningGap,
-            right = Dimens.sunEveningRight,
-            size = Dimens.sunEveningSize,
-        )
+    val underDate = SunSpot(
+        top = Dimens.headerTop + textHeight + Dimens.lineGap + Dimens.sunEveningGap,
+        right = Dimens.sunEveningRight,
+        size = Dimens.sunEveningSize,
+    )
+    return when {
+        largeText || partOfDay == PartOfDay.Evening -> underDate
+        partOfDay == PartOfDay.Morning ->
+            SunSpot(Dimens.sunMorningTop, Dimens.sunMorningRight, Dimens.sunMorningSize)
+        else -> SunSpot(Dimens.sunAfternoonTop, Dimens.sunAfternoonRight, Dimens.sunAfternoonSize)
     }
 }
 
-// The sunrise behind the top of the page, with the sun in it. The bottom fades into the page.
+// The sunrise behind the top of the page. The bottom fades into the page. The Reader leaves out the sun.
 @Composable
-fun Sky(partOfDay: PartOfDay, modifier: Modifier = Modifier) {
+fun Sky(partOfDay: PartOfDay, modifier: Modifier = Modifier, showSun: Boolean = true) {
     val colors = when (partOfDay) {
         PartOfDay.Morning -> SelahTheme.colors.skyMorning
         PartOfDay.Afternoon -> SelahTheme.colors.skyAfternoon
@@ -82,7 +76,7 @@ fun Sky(partOfDay: PartOfDay, modifier: Modifier = Modifier) {
             .drawBehind {
                 drawRect(angledGradient(colors, size), alpha = SKY_OPACITY)
                 val radius = spot.size.toPx() / 2
-                drawSun(
+                if (showSun) drawSun(
                     center = Offset(
                         size.width - spot.right.toPx() - radius,
                         (statusBar + spot.top).toPx() + radius,

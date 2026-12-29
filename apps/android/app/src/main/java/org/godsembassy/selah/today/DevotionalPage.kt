@@ -3,9 +3,13 @@ package org.godsembassy.selah.today
 import android.content.res.Configuration
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,9 +28,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import java.time.LocalDate
+import org.godsembassy.selah.R
+import org.godsembassy.selah.past.OpenedDays
+import org.godsembassy.selah.past.WeekStrip
+import org.godsembassy.selah.past.week
+import org.godsembassy.selah.ui.BarButton
+import org.godsembassy.selah.ui.theme.DayNumberStyle
 import org.godsembassy.selah.ui.theme.Dimens
 import org.godsembassy.selah.ui.theme.SelahTheme
 import org.godsembassy.selah.ui.theme.readingStyles
@@ -37,36 +51,50 @@ import uniffi.selah_core.KeyVerse
 import uniffi.selah_core.Reading
 import uniffi.selah_core.Span
 
+// What sits above every Today page: the time of day, the date and the week.
+data class TodayHeader(
+    val partOfDay: PartOfDay,
+    val week: OpenedDays,
+    val onPickDay: (LocalDate) -> Unit,
+    val onOpenCalendar: () -> Unit,
+)
+
 // Today's devotional on one scrolling page. It only draws what it is given.
 @Composable
 fun DevotionalPage(
     devotional: Devotional,
     textSize: Int,
-    partOfDay: PartOfDay,
+    header: TodayHeader,
     modifier: Modifier = Modifier,
 ) {
-    val styles = remember(textSize) { readingStyles(textSize) }
-    SkyPage(partOfDay, devotional.date, modifier) {
-        TitleSection(devotional)
-        Spacer(Modifier.height(Dimens.cardPadding))
-        KeyVerseCard(devotional.keyVerse, styles)
-        Spacer(Modifier.height(Dimens.grid * 3))
-        BodySection(devotional.body, styles)
-        Spacer(Modifier.height(Dimens.grid * 4))
-        ReadingsSection(devotional.readings)
-        Spacer(Modifier.height(Dimens.sectionGap))
-        PrayerCard(devotional.prayerPoints, styles)
-        Spacer(Modifier.height(Dimens.grid * 5))
-        BlessingPanel(devotional.blessing, devotional.author, styles)
+    SkyPage(header, devotional.date, modifier) {
+        DevotionalContent(devotional, textSize)
         Spacer(Modifier.height(Dimens.grid * 4))
         PageFooter()
     }
 }
 
-// The scrolling page every Today state shares: sky, sun, greeting and date, then the content.
+// Title to author. Today and the Reader both show this, so they always match.
+@Composable
+fun ColumnScope.DevotionalContent(devotional: Devotional, textSize: Int) {
+    val styles = remember(textSize) { readingStyles(textSize) }
+    TitleSection(devotional)
+    Spacer(Modifier.height(Dimens.cardPadding))
+    KeyVerseCard(devotional.keyVerse, styles)
+    Spacer(Modifier.height(Dimens.grid * 3))
+    BodySection(devotional.body, styles)
+    Spacer(Modifier.height(Dimens.grid * 4))
+    ReadingsSection(devotional.readings)
+    Spacer(Modifier.height(Dimens.sectionGap))
+    PrayerCard(devotional.prayerPoints, styles)
+    Spacer(Modifier.height(Dimens.grid * 5))
+    BlessingPanel(devotional.blessing, devotional.author, styles)
+}
+
+// The scrolling page every Today state shares: sky, sun, greeting, date and week, then the content.
 @Composable
 fun SkyPage(
-    partOfDay: PartOfDay,
+    header: TodayHeader,
     date: String,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
@@ -76,24 +104,25 @@ fun SkyPage(
     val barOpacity by animateFloatAsState(if (scrolled) 1f else 0f, label = "status bar")
     Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Box(Modifier.fillMaxSize().verticalScroll(scroll)) {
-            Sky(partOfDay)
-            Column(
-                Modifier
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .padding(horizontal = Dimens.sideMargin),
-            ) {
-                Spacer(Modifier.height(Dimens.headerTop))
-                Greeting(partOfDay)
-                Spacer(Modifier.height(Dimens.lineGap))
-                Text(
-                    text = writtenDate(date),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = SelahTheme.colors.headerMuted,
-                )
-                Spacer(Modifier.height(Dimens.headerBottom))
-                content()
-                Spacer(Modifier.height(Dimens.grid * 3))
+            Sky(header.partOfDay)
+            Column(Modifier.statusBarsPadding().navigationBarsPadding()) {
+                NameRow(header.onOpenCalendar)
+                Column(Modifier.padding(horizontal = Dimens.sideMargin)) {
+                    Spacer(Modifier.height(Dimens.headerTop - Dimens.touchTarget))
+                    Greeting(header.partOfDay)
+                    Spacer(Modifier.height(Dimens.lineGap))
+                    Text(
+                        text = writtenDate(date),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = SelahTheme.colors.headerMuted,
+                    )
+                    // The strip rises over the sky, so the evening sun sets behind it.
+                    Spacer(Modifier.height(Dimens.headerBottom - Dimens.weekLift))
+                    WeekStrip(header.week.week(), header.onPickDay)
+                    Spacer(Modifier.height(Dimens.grid * 3))
+                    content()
+                    Spacer(Modifier.height(Dimens.grid * 3))
+                }
             }
         }
         // Once the page scrolls, a strip keeps the text from running under the clock.
@@ -104,6 +133,31 @@ fun SkyPage(
                 .graphicsLayer { alpha = barOpacity }
                 .background(MaterialTheme.colorScheme.surfaceContainer),
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun NameRow(onOpenCalendar: () -> Unit) {
+    Row(
+        Modifier.padding(start = Dimens.sideMargin, end = Dimens.barEdge),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Dimens.grid)) {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = DayNumberStyle,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.alignByBaseline(),
+            )
+            Text(
+                text = stringResource(R.string.church_name),
+                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                color = SelahTheme.colors.headerMuted,
+                modifier = Modifier.alignByBaseline(),
+            )
+        }
+        BarButton(R.drawable.ic_calendar, stringResource(R.string.choose_date), onOpenCalendar)
     }
 }
 
@@ -133,7 +187,7 @@ private fun DevotionalPagePreview() {
                 readings = listOf(Reading("Genesis", 13u), Reading("Joshua", 1u), Reading("Mark", 4u)),
             ),
             textSize = 2,
-            partOfDay = PartOfDay.Morning,
+            header = TodayHeader(PartOfDay.Morning, OpenedDays(LocalDate.of(2026, 12, 18)), {}, {}),
         )
     }
 }
