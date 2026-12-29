@@ -7,7 +7,7 @@ Defines the daily alert and the personal reminder, so both apps and the server b
 ## ADDED Requirements
 
 ### Requirement: Daily alert time
-The daily alert SHALL arrive at 5:30 AM in the phone's current time zone, only on days that have a devotional. It SHALL say that today's devotional is ready, and opening it SHALL show Today.
+The daily alert SHALL arrive at 5:30 AM in the phone's current time zone, only on days that have a devotional. Both apps SHALL title it "Today's devotional is ready", with the text "Take a few quiet minutes with God.", and opening it SHALL show Today.
 
 #### Scenario: Two time zones
 - **WHEN** one person is in Toronto and another is in Lagos
@@ -35,6 +35,10 @@ The app SHALL show the daily alert at most once for each date, and SHALL ignore 
 - **WHEN** a phone reconnects the next day
 - **THEN** yesterday's alert does not show
 
+#### Scenario: Flying west after the alert
+- **WHEN** the alert has shown and the phone moves to a time zone where 5:30 AM on that date is still to come
+- **THEN** the alert does not show again
+
 ### Requirement: Sending on each platform
 Android SHALL get the daily alert through Firebase. The iPhone SHALL set its own from saved devotionals until the church's Apple account exists. A platform MUST NOT use both.
 
@@ -43,7 +47,7 @@ Android SHALL get the daily alert through Firebase. The iPhone SHALL set its own
 - **THEN** the alert still arrives
 
 ### Requirement: Personal reminder
-The user SHALL be able to set one personal reminder at any time of day, change it and turn it off. The phone SHALL set it, separately from the daily alert.
+The user SHALL be able to set one personal reminder at any time of day, change it and turn it off. The phone SHALL set it, separately from the daily alert. It SHALL come every day, with the title "Time for your devotional" and the text "Your reminder to read today."
 
 #### Scenario: Both on
 - **WHEN** the daily alert is on and a reminder is set for 8:00 PM
