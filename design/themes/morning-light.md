@@ -55,10 +55,11 @@ Warm and welcoming, like a sunrise. A short "Today's path" leads through the ver
 | Key verse and blessing | 18 and 20 pt | 17 and 19 sp |
 | System font size | in-app sizes only in this mockup | follows Android up to 200% |
 | Touch targets | 44 x 44 pt | 48 x 48 dp |
-| Calendar button on Today | inside the week strip | top right, beside the name |
 | Navigation | floating glass bar, 64 pt | solid bar, 64 dp plus gesture area |
 | Pressed buttons | 16 pt corners | 16 dp, tightening to 10 dp |
 | Time picker | wheel | clock face dialog, 28 dp corners |
+
+On Today, the calendar button sits inside the week strip on both phones. The Android mockup still shows it at the top right (changed by David, 2026-12-29).
 
 New colours for Android parts:
 

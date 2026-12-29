@@ -14,7 +14,7 @@ The app SHALL have a bar with Today, Past and Settings. Each SHALL keep its plac
 - **THEN** Today shows
 
 ### Requirement: Choosing a day
-The user SHALL be able to open a day's devotional from a week strip on Today and from a month calendar on Today and Past. Only days with an opened devotional SHALL be selectable.
+The user SHALL be able to open a day's devotional from a week strip on Today and from a month calendar on Today and Past. On Today, the button for the calendar SHALL be in the week strip. Only days with an opened devotional SHALL be selectable.
 
 #### Scenario: Opened day
 - **WHEN** the user picks a past day that has a devotional

@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -93,8 +94,14 @@ fun TextSizeButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 fun ShareButton(onClick: () -> Unit) = BarButton(R.drawable.ic_share, stringResource(R.string.share), onClick)
 
 @Composable
-fun BarButton(@DrawableRes icon: Int, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun BarButton(
+    @DrawableRes icon: Int,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
+) {
     IconButton(onClick, modifier) {
-        Icon(painterResource(icon), label, tint = MaterialTheme.colorScheme.onBackground)
+        Icon(painterResource(icon), label, tint = tint)
     }
 }
