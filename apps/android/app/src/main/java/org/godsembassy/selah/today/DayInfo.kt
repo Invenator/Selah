@@ -15,7 +15,7 @@ fun partOfDay(hour: Int): PartOfDay = when {
 }
 
 // The date to ask the core for, as YYYY-MM-DD. Debug builds use a fixed day for now.
-// Remove the override once Greatness's Dec 18-to-present data PR is merged.
+// It is Dec 24, the newest devotional stored in the app. The iPhone's test builds use the same day.
 fun phoneToday(): String = BuildConfig.TODAY_OVERRIDE.ifEmpty { LocalDate.now().toString() }
 
 private val longDate = DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.US)

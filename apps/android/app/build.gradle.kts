@@ -22,9 +22,9 @@ android {
 
     buildTypes {
         debug {
-            // Temporary: the backup set has nothing for today's real date yet, so debug builds
-            // show Dec 18. Remove once Greatness's Dec 18-to-present data PR is merged.
-            buildConfigField("String", "TODAY_OVERRIDE", "\"2026-12-18\"")
+            // Temporary: no devotional is stored after Dec 24, so debug builds always show that day.
+            // Remove once the app gets devotionals from the server.
+            buildConfigField("String", "TODAY_OVERRIDE", "\"2026-12-24\"")
         }
         release {
             buildConfigField("String", "TODAY_OVERRIDE", "\"\"")
