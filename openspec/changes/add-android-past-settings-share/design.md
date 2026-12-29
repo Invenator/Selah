@@ -24,5 +24,5 @@ See proposal.md for why. The Android app has one activity, one ViewModel and one
 
 - [Some apps drop the text or the picture] → The picture carries the verse, title and church name, so it works alone.
 - [Reading every past devotional to build the list gets slow] → Fine for the beta's few weeks. Measure with a year of entries, and tell Greatness if it is slow.
-- [Debug builds show Dec 18, which has only one past devotional] → Test with the date set to Dec 24, which has five.
+- [The app follows the phone's date, and some days have no devotional] → To test another day, change the date on the emulator or phone.
 - [Pull requests are stacked on #46] → Merge in order, and point each at `main` once the one before it is merged.
