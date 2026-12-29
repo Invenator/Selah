@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -31,6 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 import org.godsembassy.selah.R
 import org.godsembassy.selah.today.letter
@@ -134,8 +136,16 @@ private fun DayNumber(day: CalendarDay, size: Dp) {
     Box(Modifier.size(size).then(circle), contentAlignment = Alignment.Center) {
         Text(
             text = "${day.date.dayOfMonth}",
+            modifier = Modifier.padding(horizontal = Dimens.numberGap),
             style = MaterialTheme.typography.labelLarge,
             color = if (day.isToday) SelahTheme.colors.onSunGold else MaterialTheme.colorScheme.onSurface,
+            // On a narrow phone with large text, "28" is wider than its day. It shrinks to fit,
+            // because a second line would be cut off and leave only the "2".
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = SMALLEST_NUMBER,
+                maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
+            ),
         )
     }
 }
@@ -155,3 +165,4 @@ private fun Modifier.pickable(day: CalendarDay, enabled: Boolean, onPick: (Local
 }
 
 private const val UNAVAILABLE = 0.4f
+private val SMALLEST_NUMBER = 9.sp
