@@ -16,8 +16,8 @@
 
 ## 4. Live server
 
-- [ ] 4.1 Sync both apps from the live server.
+- [x] 4.1 Sync both apps from the live server.
 
 ## 5. Verify
 
-- [ ] 5.1 Run /repo-verify-change.
+- [x] 5.1 Run /repo-verify-change.
