@@ -39,7 +39,6 @@ import org.godsembassy.selah.R
 import org.godsembassy.selah.past.OpenedDays
 import org.godsembassy.selah.past.WeekStrip
 import org.godsembassy.selah.past.week
-import org.godsembassy.selah.ui.BarButton
 import org.godsembassy.selah.ui.ShareButton
 import org.godsembassy.selah.ui.TextSizeButton
 import org.godsembassy.selah.ui.theme.DayNumberStyle
@@ -122,7 +121,7 @@ fun SkyPage(
                     )
                     // The strip rises over the sky, so the evening sun sets behind it.
                     Spacer(Modifier.height(Dimens.headerBottom - Dimens.weekLift))
-                    WeekStrip(header.week.week(), header.onPickDay)
+                    WeekStrip(header.week.week(), header.onPickDay, header.onOpenCalendar)
                     Spacer(Modifier.height(Dimens.grid * 3))
                     content()
                     Spacer(Modifier.height(Dimens.grid * 3))
@@ -166,7 +165,6 @@ private fun NameRow(header: TodayHeader) {
                 modifier = Modifier.alignByBaseline(),
             )
         }
-        BarButton(R.drawable.ic_calendar, stringResource(R.string.choose_date), header.onOpenCalendar)
         TextSizeButton(header.onOpenText)
         header.onOpenShare?.let { ShareButton(it) }
     }

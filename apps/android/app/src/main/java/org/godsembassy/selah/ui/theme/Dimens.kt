@@ -61,6 +61,8 @@ object Dimens {
     val weekLift = 44.dp           // how far the strip rises over the sky
     val weekHeight = 64.dp
     val weekDay = 40.dp
+    val numberGap = 3.dp           // keeps large numbers from touching the next day's
+    val weekDivider = 36.dp        // line between the days and the calendar button
     val calendarRow = 52.dp
     val dayGlow = 4.dp             // soft gold ring around today
     val dayDot = 5.dp              // marks a day with a devotional

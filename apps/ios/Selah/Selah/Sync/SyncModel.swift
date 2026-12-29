@@ -19,7 +19,7 @@ final class SyncModel {
 
     private let server: URL?
     private let fetch: Fetch
-    private var running = false
+    private var began: ContinuousClock.Instant? // set while a check is running
     private var askedAgain = false // while one was running
     private var lastWorked: ContinuousClock.Instant?
 
@@ -36,21 +36,23 @@ final class SyncModel {
         guard let server else { return }
         if byHand { status = .checking }
         guard byHand || Self.isDue(lastWorked: lastWorked, now: .now) else { return }
-        if running {
-            askedAgain = true
+        if let began {
+            // Opening the app can ask twice in a moment, and that must not count as asking again.
+            if byHand || ContinuousClock.now - began >= .seconds(5) { askedAgain = true }
             return
         }
-        running = true
+        began = .now
         Task {
             var failed: Bool
             repeat {
+                began = .now
                 askedAgain = false
                 failed = await !check(server, onNew: onNew)
                 // A check that began before the phone slept or lost its signal says nothing about
                 // now, so when someone has asked since, ask the server once more.
             } while failed && askedAgain
             status = failed ? .failed : .done
-            running = false
+            began = nil
         }
     }
 
