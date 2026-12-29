@@ -18,7 +18,10 @@ struct SelahApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(today: today, past: past, settings: settings, alerts: alerts, onRetryToday: retryToday)
+            RootView(
+                today: today, past: past, settings: settings, alerts: alerts, sync: sync,
+                onRetryToday: retryToday
+            )
                 .onChange(of: settings.settings?.appearance) { _, chosen in chosen?.apply() }
                 .task { refresh() }
                 .onChange(of: scenePhase) {

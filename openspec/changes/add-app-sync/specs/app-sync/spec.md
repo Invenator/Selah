@@ -13,6 +13,10 @@ The apps SHALL ask the server for changes each time they open or come back to th
 - **WHEN** the server has a correction and the user opens the app with a connection
 - **THEN** the saved text shows at once, and the correction replaces it without a restart
 
+#### Scenario: A corrected past devotional
+- **WHEN** a sync brings a correction for a day that is open in the Reader, or was opened before
+- **THEN** the Reader shows the corrected text without a restart
+
 #### Scenario: Coming back soon after
 - **WHEN** the user leaves and returns 5 minutes after a sync that worked
 - **THEN** the app doesn't ask the server again
@@ -41,6 +45,10 @@ A failed sync MUST NOT change saved devotionals or get in the way of reading. Wh
 #### Scenario: Offline without today's devotional
 - **WHEN** the app opens with no connection and today has no saved devotional
 - **THEN** Today says it couldn't get new devotionals, and Try again asks the server at once
+
+#### Scenario: Coming back during a check that fails
+- **WHEN** a check is running, the user returns or taps Try again, and that check then fails
+- **THEN** the app asks the server once more before it shows a failure
 
 ### Requirement: Server address outside the repo
 Both apps SHALL read the server's address from `apps/api-url.txt`, which Git MUST ignore. A build without the file SHALL work from saved devotionals only.

@@ -5,14 +5,17 @@ struct ReaderScreen: View {
     let textSize: Int
     let onOpenText: (() -> Void)?
     let onShare: (String) -> Void
+    let sync: SyncModel
 
     @State private var model: ReaderModel
     @Environment(\.colorScheme) private var colorScheme
 
     init(
-        date: String, textSize: Int, onOpenText: (() -> Void)?, onShare: @escaping (String) -> Void
+        date: String, textSize: Int, sync: SyncModel,
+        onOpenText: (() -> Void)?, onShare: @escaping (String) -> Void
     ) {
         self.textSize = textSize
+        self.sync = sync
         self.onOpenText = onOpenText
         self.onShare = onShare
         _model = State(initialValue: ReaderModel(date: date))
@@ -42,7 +45,7 @@ struct ReaderScreen: View {
             TextButton(action: onOpenText)
             ShareButton(action: share)
         }
-        .task { await model.load() }
+        .task(id: sync.arrivals) { await model.load() }
     }
 
     private var share: (() -> Void)? {

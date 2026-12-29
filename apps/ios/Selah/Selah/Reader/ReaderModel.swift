@@ -18,9 +18,12 @@ final class ReaderModel {
         self.date = date
     }
 
+    // Runs when the page opens and after a sync brings something, in case this day was corrected.
+    // The page stays up while it checks, and also when it can't be read again.
     func load() async {
-        if case .ready = state { return }
-        state = await Self.load(date, today: Day.today())
+        let fresh = await Self.load(date, today: Day.today())
+        if case .ready = state, fresh == .failed { return }
+        if fresh != state { state = fresh }
     }
 
     private nonisolated static func load(_ date: String, today: String) async -> ReaderState {

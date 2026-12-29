@@ -11,6 +11,7 @@ struct RootView: View {
     let past: PastModel
     let settings: SettingsModel
     let alerts: AlertsModel
+    let sync: SyncModel
     let onRetryToday: () -> Void
 
     @State private var tab = Tab.today
@@ -106,7 +107,7 @@ struct RootView: View {
     }
 
     private func reader(_ date: String) -> some View {
-        ReaderScreen(date: date, textSize: settings.textSize, onOpenText: openText, onShare: share)
+        ReaderScreen(date: date, textSize: settings.textSize, sync: sync, onOpenText: openText, onShare: share)
     }
 
     // Returns whether the alert is now on. Turning one on needs permission. When that is refused
