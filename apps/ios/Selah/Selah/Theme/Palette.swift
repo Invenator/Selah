@@ -29,6 +29,10 @@ enum Palette {
     static let sunLight = Color(hex: 0xFFE866)
     static let sunEdge = Color(hex: 0xF7C600)
     static let sunHaze = Color(hex: 0xFFC850)
+    // The small sun or moon beside the reminder's time.
+    static let sunInk = Color(dawn: 0x8A6A00, dusk: 0xFFD700)
+    static let moonInk = Color(dawn: 0x4E4690, dusk: 0xC9C2F0)
+    static let moonTint = Color(hex: 0x786EB4).opacity(0.16)
 
     // Decoration only: the sky behind the header, and the panel behind the blessing.
     static func sky(_ partOfDay: PartOfDay, dark: Bool) -> Gradient {

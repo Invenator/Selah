@@ -1,0 +1,21 @@
+{
+  "devotionals": [
+    {
+      "date": "2026-12-18",
+      "title": "IT IS TIME TO GO FORWARD",
+      "series": "God's Embassy | Daily Devotional",
+      "author": "Pastor Bod",
+      "key_verse": {
+        "reference": "Joshua 1:1-2",
+        "translation": "NKJV",
+        "text": "Now therefore, arise, go over this Jordan"
+      },
+      "body": "The time to go forward is **now**.",
+      "blessing": "God bless you.",
+      "prayer_points": ["Thank God for His word", "Ask God for strength"],
+      "readings": [{ "book": "Genesis", "chapter": 13 }],
+      "updated_at": "2026-12-28T20:15:00Z"
+    }
+  ],
+  "server_time": "2026-12-28T20:16:02Z"
+}
