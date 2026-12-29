@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
@@ -29,6 +30,7 @@ import org.godsembassy.selah.ui.theme.SelahTheme
 
 private const val SKY_OPACITY = 0.55f
 private const val SKY_ANGLE = 165.0
+private const val OUTER_RING = 2.125f
 
 // Where the sun sits, from the mockup: beside the greeting in the morning, high in the
 // afternoon, and setting under the date in the evening. `top` is measured below the status bar.
@@ -56,14 +58,18 @@ private fun sunSpot(partOfDay: PartOfDay): SunSpot {
     }
 }
 
+@Composable
+@ReadOnlyComposable
+fun skyColors(partOfDay: PartOfDay): List<Color> = when (partOfDay) {
+    PartOfDay.Morning -> SelahTheme.colors.skyMorning
+    PartOfDay.Afternoon -> SelahTheme.colors.skyAfternoon
+    PartOfDay.Evening -> SelahTheme.colors.skyEvening
+}
+
 // The sunrise behind the top of the page. The bottom fades into the page. The Reader leaves out the sun.
 @Composable
 fun Sky(partOfDay: PartOfDay, modifier: Modifier = Modifier, showSun: Boolean = true) {
-    val colors = when (partOfDay) {
-        PartOfDay.Morning -> SelahTheme.colors.skyMorning
-        PartOfDay.Afternoon -> SelahTheme.colors.skyAfternoon
-        PartOfDay.Evening -> SelahTheme.colors.skyEvening
-    }
+    val colors = skyColors(partOfDay)
     val page = MaterialTheme.colorScheme.background
     val spot = sunSpot(partOfDay)
     val sun = SelahTheme.colors
@@ -95,7 +101,8 @@ fun Sky(partOfDay: PartOfDay, modifier: Modifier = Modifier, showSun: Boolean = 
     )
 }
 
-private fun DrawScope.drawSun(center: Offset, radius: Float, colors: SelahColors) {
+// `ring` is how far the first soft ring reaches past the sun. The second goes about twice as far.
+fun DrawScope.drawSun(center: Offset, radius: Float, colors: SelahColors, ring: Dp = Dimens.sunInnerRing) {
     // Haze first, then two soft rings, then the sun itself.
     val haze = radius + Dimens.sunHazeReach.toPx()
     drawCircle(
@@ -109,8 +116,8 @@ private fun DrawScope.drawSun(center: Offset, radius: Float, colors: SelahColors
         haze,
         center,
     )
-    drawCircle(colors.sunGold.copy(alpha = 0.08f), radius + Dimens.sunOuterRing.toPx(), center)
-    drawCircle(colors.sunGold.copy(alpha = 0.16f), radius + Dimens.sunInnerRing.toPx(), center)
+    drawCircle(colors.sunGold.copy(alpha = 0.08f), radius + ring.toPx() * OUTER_RING, center)
+    drawCircle(colors.sunGold.copy(alpha = 0.16f), radius + ring.toPx(), center)
     drawCircle(
         Brush.radialGradient(
             0f to colors.sunLight,

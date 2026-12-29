@@ -118,6 +118,14 @@ val BarTitleStyle = TextStyle(  // Devotional title in the Reader's top bar
     fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 25.sp,
 )
 
+val WelcomeNameStyle = TextStyle(  // "Selah" on the first page anyone sees
+    fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 56.sp, lineHeight = 60.sp,
+)
+
+val WelcomeLineStyle = TextStyle(
+    fontFamily = Fraunces, fontWeight = FontWeight.Normal, fontSize = 22.sp, lineHeight = 30.sp,
+)
+
 // The share picture. Its verse takes the first of these sizes that fits.
 val PictureVerseSizes = generateSequence(20f) { it - 0.5f }.takeWhile { it >= 6f }.toList()
 

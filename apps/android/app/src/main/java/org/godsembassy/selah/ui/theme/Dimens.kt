@@ -42,7 +42,6 @@ object Dimens {
     val sunEveningRight = 118.dp
     val sunEveningSize = 58.dp
     val sunInnerRing = 16.dp
-    val sunOuterRing = 34.dp
     val sunHazeReach = 90.dp
 
     // Bars
@@ -72,6 +71,21 @@ object Dimens {
 
     // Share
     val sharePreview = 330.dp
+
+    // Welcome and the alerts page after it
+    val welcomeSun = 120.dp
+    val welcomeRing = 24.dp
+    val welcomeSunLift = 56.dp     // from the bottom of the sky to the bottom of the sun
+    val welcomeHorizon = 110.dp    // where the page covers the foot of the sun
+    val alertsSun = 84.dp
+    val alertsRing = 14.dp
+    val alertsSunLift = 92.dp
+    val alertsHorizon = 180.dp
+    val alertsBell = 34.dp
+    val firstSkyLeast = 240.dp
+    val firstWords = 340.dp        // widest the words get
+    val welcomeLine = 300.dp       // breaks the line after "God,"
+    val firstButtons = 480.dp      // widest the buttons get
 
     // Back gesture: the Reader shrinks and moves aside, showing the page behind it
     val backShift = 21.dp

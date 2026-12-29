@@ -24,6 +24,15 @@
     <string name="try_again">Try again</string>
     <string name="read_past">Read past devotionals</string>
 
+    <!-- The first launch. The iPhone uses the same words. -->
+    <string name="welcome_line">A few quiet minutes with God, every morning.</string>
+    <string name="begin">Begin</string>
+    <string name="alerts_page_title">A gentle morning alert</string>
+    <string name="alerts_page_body">Selah can tell you at 5:30 AM when the day\'s devotional is ready. In Settings you can turn this off, or add a reminder at a time you pick.</string>
+    <string name="alerts_page_next">Next, your phone will ask to allow notifications.</string>
+    <string name="continue_label">Continue</string>
+    <string name="not_now">Not now</string>
+
     <!-- Bottom bar -->
     <string name="tab_today">Today</string>
     <string name="tab_past">Past</string>
