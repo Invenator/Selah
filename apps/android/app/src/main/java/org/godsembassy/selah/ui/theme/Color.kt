@@ -23,6 +23,7 @@ val DawnSwitchOff = Color(0xFFF3E9DF)       // switch track, off
 val DawnSnackbar = Color(0xFF3A302A)        // "reminder refused" snackbar
 val DawnSnackbarAction = Color(0xFFF2A27E)  // "Open Settings"
 val DawnDayTint = Color(0x3DFFD700)         // day circles in the Past list (gold, 24%)
+val DawnVerseReference = Color(0xFF963A1E)  // reference on the share picture
 
 // Dusk (dark)
 val DuskBackground = Color(0xFF1B1A24)

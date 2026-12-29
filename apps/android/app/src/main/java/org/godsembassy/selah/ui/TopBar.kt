@@ -90,6 +90,9 @@ fun TextSizeButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun ShareButton(onClick: () -> Unit) = BarButton(R.drawable.ic_share, stringResource(R.string.share), onClick)
+
+@Composable
 fun BarButton(@DrawableRes icon: Int, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick, modifier) {
         Icon(painterResource(icon), label, tint = MaterialTheme.colorScheme.onBackground)

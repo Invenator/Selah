@@ -24,6 +24,11 @@ private val longDate = DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.US)
 // "2026-12-18" becomes "Friday, December 18".
 fun writtenDate(isoDate: String): String = LocalDate.parse(isoDate).format(longDate)
 
+private val fullDate = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.US)
+
+// "December 18, 2026", for the share picture, which may be seen long after the day.
+fun writtenFullDate(isoDate: String): String = LocalDate.parse(isoDate).format(fullDate)
+
 private val monthAndYear = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.US)
 
 // "December 2026"

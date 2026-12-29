@@ -14,6 +14,7 @@ fun TodayScreen(
     onOpenDay: (String) -> Unit,
     onOpenCalendar: () -> Unit,
     onOpenText: () -> Unit,
+    onOpenShare: () -> Unit,
     onReadPast: () -> Unit,
 ) {
     fun header(partOfDay: PartOfDay, date: String) = TodayHeader(
@@ -22,6 +23,8 @@ fun TodayScreen(
         onPickDay = { onOpenDay(it.toString()) },
         onOpenCalendar = onOpenCalendar,
         onOpenText = onOpenText,
+        // Nothing to share until there is a devotional.
+        onOpenShare = onOpenShare.takeIf { state is TodayUiState.Ready },
     )
     when (state) {
         TodayUiState.Loading -> LoadingPage()

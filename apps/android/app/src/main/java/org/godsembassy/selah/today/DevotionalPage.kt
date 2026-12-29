@@ -40,6 +40,7 @@ import org.godsembassy.selah.past.OpenedDays
 import org.godsembassy.selah.past.WeekStrip
 import org.godsembassy.selah.past.week
 import org.godsembassy.selah.ui.BarButton
+import org.godsembassy.selah.ui.ShareButton
 import org.godsembassy.selah.ui.TextSizeButton
 import org.godsembassy.selah.ui.theme.DayNumberStyle
 import org.godsembassy.selah.ui.theme.Dimens
@@ -59,6 +60,7 @@ data class TodayHeader(
     val onPickDay: (LocalDate) -> Unit,
     val onOpenCalendar: () -> Unit,
     val onOpenText: () -> Unit,
+    val onOpenShare: (() -> Unit)?,
 )
 
 // Today's devotional on one scrolling page. It only draws what it is given.
@@ -166,6 +168,7 @@ private fun NameRow(header: TodayHeader) {
         }
         BarButton(R.drawable.ic_calendar, stringResource(R.string.choose_date), header.onOpenCalendar)
         TextSizeButton(header.onOpenText)
+        header.onOpenShare?.let { ShareButton(it) }
     }
 }
 
@@ -195,7 +198,7 @@ private fun DevotionalPagePreview() {
                 readings = listOf(Reading("Genesis", 13u), Reading("Joshua", 1u), Reading("Mark", 4u)),
             ),
             textSize = 2,
-            header = TodayHeader(PartOfDay.Morning, OpenedDays(LocalDate.of(2026, 12, 18)), {}, {}, {}),
+            header = TodayHeader(PartOfDay.Morning, OpenedDays(LocalDate.of(2026, 12, 18)), {}, {}, {}, {}),
         )
     }
 }

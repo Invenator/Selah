@@ -70,7 +70,22 @@ object Dimens {
     val rowIcon = 32.dp
     val choiceGap = 3.dp           // between connected buttons
 
+    // Share
+    val sharePreview = 330.dp
+
     // Back gesture: the Reader shrinks and moves aside, showing the page behind it
     val backShift = 21.dp
     val backCorner = 32.dp
+}
+
+// The share picture, on its own 330-unit square. It is drawn larger and never follows the screen.
+object PictureDimens {
+    val side = 330.dp
+    val margin = 28.dp
+    val marginBottom = 24.dp
+    val nameGap = 8.dp         // "Selah" to the date
+    val verseGap = 10.dp       // least space above the verse and below the reference
+    val referenceGap = 14.dp
+    val sunRadius = 65.dp
+    val sunInset = 35.dp       // the sun's middle, from the top and right edges
 }

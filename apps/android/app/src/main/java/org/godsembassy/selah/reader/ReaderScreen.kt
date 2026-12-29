@@ -25,6 +25,7 @@ import org.godsembassy.selah.today.ErrorCard
 import org.godsembassy.selah.today.Sky
 import org.godsembassy.selah.today.writtenDate
 import org.godsembassy.selah.ui.BarButton
+import org.godsembassy.selah.ui.ShareButton
 import org.godsembassy.selah.ui.TextSizeButton
 import org.godsembassy.selah.ui.TopBar
 import org.godsembassy.selah.ui.theme.BarTitleStyle
@@ -41,13 +42,14 @@ fun ReaderScreen(
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onOpenText: () -> Unit,
+    onOpenShare: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         when {
             state.date != date || state is ReaderUiState.Loading ->
                 TopBar("", BarTitleStyle, scrolled = false, start = { BackButton(backLabel, onBack) })
-            state is ReaderUiState.Ready -> ReaderPage(state, textSize, backLabel, onBack, onOpenText)
+            state is ReaderUiState.Ready -> ReaderPage(state, textSize, backLabel, onBack, onOpenText, onOpenShare)
             else -> {
                 Column(
                     Modifier
@@ -71,6 +73,7 @@ private fun ReaderPage(
     backLabel: String,
     onBack: () -> Unit,
     onOpenText: () -> Unit,
+    onOpenShare: () -> Unit,
 ) {
     val scroll = rememberScrollState()
     val shrinkAt = with(LocalDensity.current) { Dimens.titleShrinks.roundToPx() }
@@ -99,7 +102,10 @@ private fun ReaderPage(
         titleStyle = BarTitleStyle,
         scrolled = scrolled,
         start = { BackButton(backLabel, onBack) },
-        end = { TextSizeButton(onOpenText) },
+        end = {
+            TextSizeButton(onOpenText)
+            ShareButton(onOpenShare)
+        },
     )
 }
 

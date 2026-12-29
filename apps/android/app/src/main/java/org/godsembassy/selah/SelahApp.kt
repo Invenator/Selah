@@ -23,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import org.godsembassy.selah.past.CalendarSheet
 import org.godsembassy.selah.past.PastScreen
@@ -31,6 +32,9 @@ import org.godsembassy.selah.reader.ReaderScreen
 import org.godsembassy.selah.reader.ReaderUiState
 import org.godsembassy.selah.settings.SettingsScreen
 import org.godsembassy.selah.settings.TextSheet
+import org.godsembassy.selah.share.ShareSheet
+import org.godsembassy.selah.share.ShareUiState
+import org.godsembassy.selah.share.openShareSheet
 import org.godsembassy.selah.today.TodayScreen
 import org.godsembassy.selah.today.TodayUiState
 import org.godsembassy.selah.ui.TabBar
@@ -46,9 +50,11 @@ fun SelahApp(
     past: PastUiState,
     reader: ReaderUiState,
     settings: Settings?,
+    share: ShareUiState,
     onRetryToday: () -> Unit,
     onRetryPast: () -> Unit,
     onLoadReader: (String) -> Unit,
+    onPrepareShare: (String) -> Unit,
     onChangeSettings: (Settings.() -> Settings) -> Unit,
 ) {
     var place by rememberSaveable(stateSaver = Place.Saver) { mutableStateOf(Place()) }
@@ -104,6 +110,7 @@ fun SelahApp(
                             onOpenDay = ::openDay,
                             onOpenCalendar = ::openCalendar,
                             onOpenText = ::openText,
+                            onOpenShare = { sheet = Sheet.Share },
                             onReadPast = { go(place.copy(tab = Tab.Past)) },
                         )
                         Tab.Past -> PastScreen(
@@ -129,6 +136,7 @@ fun SelahApp(
                         onBack = { place.back()?.let(::go) },
                         onRetry = { onLoadReader(reading) },
                         onOpenText = ::openText,
+                        onOpenShare = { sheet = Sheet.Share },
                         modifier = Modifier.followBackSwipe(backSwipe),
                     )
                 }
@@ -141,11 +149,26 @@ fun SelahApp(
             CalendarSheet(opened, onPick = { openDay(it.toString()) }, onClose = { sheet = null })
         }
         Sheet.Text -> if (settings != null) TextSheet(settings, onChangeSettings, onClose = { sheet = null })
+        Sheet.Share -> {
+            val context = LocalContext.current
+            // The open page's day: the Reader's, or today's.
+            val date = reading ?: (today as? TodayUiState.Ready)?.devotional?.date
+            if (date != null) {
+                LaunchedEffect(date) { onPrepareShare(date) }
+                ShareSheet(
+                    date = date,
+                    state = share,
+                    onShare = { sheet = null; openShareSheet(context, it) },
+                    onRetry = { onPrepareShare(date) },
+                    onClose = { sheet = null },
+                )
+            }
+        }
         null -> Unit
     }
 }
 
-private enum class Sheet { Calendar, Text }
+private enum class Sheet { Calendar, Text, Share }
 
 private fun Modifier.followBackSwipe(swipe: BackEventCompat?): Modifier {
     if (swipe == null) return this

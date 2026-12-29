@@ -58,6 +58,11 @@
     <string name="version">Version</string>
     <string name="version_beta">%1$s beta</string>
 
+    <!-- Share preview -->
+    <string name="share">Share</string>
+    <string name="share_intro">This is what people will receive.</string>
+    <string name="share_note">Shared as a square picture with the key verse.</string>
+
     <!-- Read aloud by TalkBack -->
     <string name="this_week">This week</string>
     <string name="today_date">Today, %1$s</string>

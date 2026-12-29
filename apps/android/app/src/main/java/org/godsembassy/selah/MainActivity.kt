@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import org.godsembassy.selah.past.PastViewModel
 import org.godsembassy.selah.reader.ReaderViewModel
 import org.godsembassy.selah.settings.SettingsViewModel
+import org.godsembassy.selah.share.ShareViewModel
 import org.godsembassy.selah.today.TodayUiState
 import org.godsembassy.selah.today.TodayViewModel
 import org.godsembassy.selah.ui.theme.SelahTheme
@@ -23,6 +24,7 @@ class MainActivity : ComponentActivity() {
     private val today: TodayViewModel by viewModels()
     private val past: PastViewModel by viewModels()
     private val reader: ReaderViewModel by viewModels()
+    private val share: ShareViewModel by viewModels()
     private val settings: SettingsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,7 +49,9 @@ class MainActivity : ComponentActivity() {
                     onRetryToday = { today.retry(); past.refresh(); settings.load() },
                     onRetryPast = { past.retry(); today.refresh(); settings.load() },
                     settings = saved.settings,
+                    share = share.state.collectAsState().value,
                     onLoadReader = reader::open,
+                    onPrepareShare = share::prepare,
                     onChangeSettings = settings::change,
                 )
             }
