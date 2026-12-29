@@ -48,10 +48,10 @@ Never put either value in a file inside the repo.
 
 The apps get new devotionals from our server. Its address stays out of this public repo, so each of us puts it in a file that Git ignores. Without the file, the apps build and run but only show what is built into them.
 
-1. Copy the address: AWS console > CloudFormation (Ohio) > `selah-api` > **Outputs** > `ApiUrl`. David gets it from Greatness, privately.
-2. On a Mac, run this from the repo root. It writes what you just copied into the file:
+1. Find the address: AWS console > CloudFormation (Ohio) > `selah-api` > **Outputs** > `ApiUrl`. David gets it from Greatness, privately.
+2. On a Mac, run this from the repo root and press Enter. Then paste the address and press Enter again:
    ```
-   pbpaste > apps/api-url.txt
+   read -r url && echo "$url" > apps/api-url.txt
    ```
    On Windows, make `apps/api-url.txt` in a text editor, holding only the address.
 3. Build again. For the iPhone app, run `./apps/ios/build-core.sh` first.
