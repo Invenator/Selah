@@ -1,0 +1,138 @@
+# Set up once per AWS account, by hand: infra/aws/README.md says how.
+# Lets GitHub deploy the API without a stored AWS key, and watches for abuse.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Selah - one-time setup so GitHub can deploy the API
+
+Parameters:
+  AlertEmail:
+    Type: String
+    Description: Where AWS writes when the API gets far more requests than normal
+    AllowedPattern: "[^@ ]+@[^@ ]+"
+  GitHubSubject:
+    Type: String
+    Description: The only GitHub branch that may deploy. The numbers are GitHub's public IDs for the owner and the repo
+    Default: repo:Invenator@65680559/Selah@1496949369:ref:refs/heads/main
+  RequestsPerHour:
+    Type: Number
+    Description: Send the email above this many requests in an hour
+    Default: 1000
+
+Resources:
+  GitHubSignIn:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  # Holds each built program, so AWS can go back to the last one if a deploy fails.
+  Builds:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/selah-api
+      RetentionInDays: 30
+
+  # What the running server may do in AWS: write its log, nothing else.
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: write-log
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt ApiLogs.Arn
+
+  # What a GitHub deploy may do: only the API's own function, stack and builds.
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: !Ref GitHubSignIn }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
+      Policies:
+        - PolicyName: deploy-api
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: cloudformation:*
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/selah-api/*
+              - Effect: Allow
+                Action: cloudformation:DescribeStacks
+                Resource: !Ref AWS::StackId
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject]
+                Resource: !Sub ${Builds.Arn}/*
+              - Effect: Allow
+                Action: lambda:*
+                Resource: !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:selah-api
+              - Effect: Allow
+                Action: lambda:GetAccountSettings
+                Resource: "*"
+              - Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt ApiRole.Arn
+                Condition:
+                  StringEquals:
+                    iam:PassedToService: lambda.amazonaws.com
+
+  AbuseTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  TooManyRequests:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: selah-api-too-many-requests
+      AlarmDescription: >-
+        The API got far more requests than normal in the last hour. To stop it, open the
+        selah-api function in the Lambda console and choose Throttle. Phones keep showing
+        their saved devotionals.
+      Namespace: AWS/Lambda
+      MetricName: UrlRequestCount
+      Dimensions:
+        - Name: FunctionName
+          Value: selah-api
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: !Ref RequestsPerHour
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AbuseTopic]
+
+Outputs:
+  DeployRoleArn:
+    Description: Save this in GitHub as the Actions secret AWS_DEPLOY_ROLE_ARN
+    Value: !GetAtt DeployRole.Arn
+  ApiRoleArn:
+    Value: !GetAtt ApiRole.Arn
+  BuildsBucket:
+    Value: !Ref Builds

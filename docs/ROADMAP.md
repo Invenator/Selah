@@ -50,7 +50,7 @@ The demo needs no server or alerts. It reads the devotionals stored inside the a
 | 5. Shared core | Dec 27-28 | Saving on the phone, midnight opening, settings, sync | Done |
 | 6. Sandbox app | Dec 28-29 | Today screen on both phones, offline. More screens if time allows | Android done, except alerts. iPhone has the same screens, still to be tried on a real phone |
 | 7. Show the Pastor | Dec 29, evening | Android app file for anyone; up to 3 iPhones set up from Xcode | Not started |
-| 8. Server | Dec 30-31 | Neon tables, import tool, API on AWS Lambda | Not started; specs and accounts ready |
+| 8. Server | Dec 30-31 | Neon tables, import tool, API on AWS Lambda | Started: tables and API on `main`, AWS deploy ready. Still to do: import tool, encrypted Neon connection |
 | 9. Alerts and remaining screens | Dec 30 - Jan 5 | 5:30 AM alert, personal reminder | Not started |
 | 10. Polish and beta | Jan 6-8 | Final builds; private beta on Jan 8 for Android testers. iPhone testing through TestFlight waits for the church's Apple account | Not started |
 
@@ -62,7 +62,7 @@ After the beta: the church's Apple and Google accounts, then a public App Store 
 | --- | --- |
 | The iPhone app can't be installed on a real iPhone in time | Show it in the simulator, next to Android |
 | Server work is squeezed into two days after the demo | The demo uses devotionals stored in the app. If the API is not live by Dec 31, revisit the beta date |
-| AWS not ready to deploy to | Account set up on Dec 28 ([decision 0010](decisions/0010-accounts.md)). The access used for deploying is still to be created |
+| AWS not ready to deploy to | Account set up on Dec 28 ([decision 0010](decisions/0010-accounts.md)). The access used for deploying is made by `infra/aws/setup.yml` ([decision 0017](decisions/0017-api-on-lambda.md)) |
 | No Apple account until the church enrols | Sandbox builds from Xcode, renewed every 7 days |
 | No devotional yet for Dec 29 (risk N16) | Both apps offer Dec 28 instead. Agree with the Pastor how far ahead he sends |
 

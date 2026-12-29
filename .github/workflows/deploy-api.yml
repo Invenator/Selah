@@ -1,0 +1,157 @@
+# Builds the API for AWS Lambda. On main it also deploys it.
+# Setup and reasons: infra/aws/README.md and docs/decisions/0017-api-on-lambda.md
+name: deploy-api
+
+on:
+  pull_request:
+    paths: &server
+      - "crates/api/**"
+      - "crates/domain/**"
+      - "Cargo.*"
+      - "infra/aws/*.yml"
+      - ".github/workflows/deploy-api.yml"
+  push:
+    branches: [main]
+    paths: *server
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-api-${{ github.ref }}
+  # Never stop a deploy halfway.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Has no secrets and no AWS access, because it runs code from our dependencies.
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      # actions/checkout v7.0.1, pinned to a full commit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Check the AWS templates
+        run: pipx run cfn-lint==1.64.0 infra/aws/*.yml
+
+      # musl puts everything the program needs inside it, so Lambda's Linux version doesn't matter.
+      # musl-tools is for dependencies written in C, such as encryption.
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-unknown-linux-musl
+          sudo apt-get update -q && sudo apt-get install -qy musl-tools
+
+      - name: Build
+        run: cargo build --release --locked -p api --bin api --target aarch64-unknown-linux-musl
+
+      # Lambda runs a program called "bootstrap".
+      - name: Zip
+        run: |
+          cp target/aarch64-unknown-linux-musl/release/api bootstrap
+          strip bootstrap
+          zip api.zip bootstrap
+
+      # actions/upload-artifact v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: selah-api
+          path: api.zip
+          retention-days: 7
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # Lets this job ask AWS for access that expires within the hour.
+      id-token: write
+    env:
+      # The most copies of the server at once. Each answers at most 10 requests a second.
+      MAX_COPIES: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      # actions/download-artifact v8.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: selah-api
+
+      # aws-actions/configure-aws-credentials v6.3.3
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      - name: Deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          [ -n "$DATABASE_URL" ] || { echo "::error::The DATABASE_URL secret is empty"; exit 1; }
+
+          setup() {
+            aws cloudformation describe-stacks --stack-name selah-setup --output text \
+              --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue"
+          }
+          bucket=$(setup BuildsBucket)
+          role=$(setup ApiRoleArn)
+          key="api/$GITHUB_SHA.zip"
+          aws s3 cp api.zip "s3://$bucket/$key" --only-show-errors
+
+          # AWS keeps 100 copies free for everything else, so a small new account can't
+          # set a cap. Its own limit is then the cap.
+          limit=$(aws lambda get-account-settings --query AccountLimit.ConcurrentExecutions --output text)
+          cap=$MAX_COPIES
+          if [ "$limit" -lt $((100 + MAX_COPIES)) ]; then
+            cap=""
+            echo "::notice::At most $limit copies can run, which is this AWS account's own limit"
+          fi
+
+          # A first deploy that failed leaves an empty stack that can't be updated.
+          status=$(aws cloudformation describe-stacks --stack-name selah-api --output text \
+            --query 'Stacks[0].StackStatus' 2>/dev/null || true)
+          if [ "$status" = ROLLBACK_COMPLETE ]; then
+            aws cloudformation delete-stack --stack-name selah-api
+            aws cloudformation wait stack-delete-complete --stack-name selah-api
+          fi
+
+          aws cloudformation deploy --stack-name selah-api --template-file infra/aws/api.yml \
+            --no-fail-on-empty-changeset --parameter-overrides \
+            "BuildsBucket=$bucket" "BuildKey=$key" "RoleArn=$role" \
+            "MaxCopies=$cap" "DatabaseUrl=$DATABASE_URL"
+
+      - name: Say why AWS refused
+        if: failure()
+        run: |
+          aws cloudformation describe-stack-events --stack-name selah-api --output text \
+            --query "StackEvents[?contains(ResourceStatus, 'FAILED')].[LogicalResourceId, ResourceStatusReason]" \
+            | head -n 10
+
+      - name: Check the live server
+        run: |
+          url=$(aws cloudformation describe-stacks --stack-name selah-api --output text \
+            --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue")
+          url=${url%/}
+          # This log is public. The address is kept out of it so strangers don't pick it up here.
+          echo "::add-mask::$url"
+          echo "::add-mask::${url#https://}"
+
+          curl -sS --fail --max-time 20 --retry 5 --retry-all-errors "$url/health"
+          echo
+
+          # TODO: make this an error once the server can reach Neon (task 4.2).
+          code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' "$url/v1/devotionals" || true)
+          if [ "$code" = 200 ]; then
+            echo "Devotionals: OK"
+          else
+            echo "::warning::The server is up, but /v1/devotionals answered $code"
+          fi
