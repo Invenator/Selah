@@ -2,11 +2,12 @@
 
 Date: 2026-12-29. Status: PROPOSED, accepted when its pull request is merged. Plan: `openspec/changes/add-devotional-server/` (task 4.1). How to use it: [infra/aws/README.md](../../infra/aws/README.md).
 
-**Decision:** GitHub Actions builds the API and deploys it to AWS Lambda in N. Virginia, from two CloudFormation templates in `infra/aws/`.
+**Decision:** GitHub Actions builds the API and deploys it to AWS Lambda in Ohio (`us-east-2`), from two CloudFormation templates in `infra/aws/`.
 
 | Decision | Why | Turned down | Who decided |
 | --- | --- | --- | --- |
 | Lambda's own web address (function URL) | Free, HTTPS, nothing else to run | API Gateway: better rate limits, but one more service and a cost per request | Greatness, on Claude's advice |
+| AWS in Ohio, while Neon stays in N. Virginia | AWS assigned our project to Ohio and blocks other regions. The extra distance should add about 0.1 seconds to a sync (an estimate), and phones sync in the background | Turning on AWS's advanced features to unlock N. Virginia: it can't be undone. A new Neon project in Ohio: more setup for little gain | Greatness, on Claude's advice |
 | CloudFormation templates | Reviewed like code, and work again in a church account | Console clicks; a script of AWS commands | Greatness, on Claude's advice |
 | Deploy on every merge to `main` that changes the server, plus a manual button | The live server always matches `main` | Manual only | Greatness, on Claude's advice |
 | Migrations are not run by the deploy yet | They need the encrypted Neon connection, which isn't built | Running them on each deploy | Greatness, on Claude's advice |
