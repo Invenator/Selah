@@ -4,6 +4,8 @@ import java.time.LocalTime
 import java.time.ZonedDateTime
 import org.godsembassy.selah.settings.writtenTime
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReminderTest {
@@ -32,6 +34,22 @@ class ReminderTest {
         assertEquals("2027-11-08T01:30", next("2027-11-07T01:30-04:00[America/Toronto]", "01:30"))
         assertEquals("2027-11-08T01:30", next("2027-11-07T01:10-05:00[America/Toronto]", "01:30"))
     }
+
+    private fun missed(due: String, now: String) =
+        missed(ZonedDateTime.parse(due).toInstant().toEpochMilli(), ZonedDateTime.parse(now), LocalTime.of(20, 0))
+
+    @Test
+    fun aReminderHeldBackStillCounts() {
+        val due = "2026-12-31T20:00-05:00[America/Toronto]"
+        assertTrue(missed(due, "2026-12-31T20:10-05:00[America/Toronto]"))
+        assertFalse(missed(due, "2026-12-31T19:59-05:00[America/Toronto]"))
+        assertFalse(missed(due, "2026-12-31T22:30-05:00[America/Toronto]"))
+        // An hour after 8 PM in Toronto it is only 6 PM in Vancouver, so it comes there at 8 PM.
+        assertFalse(missed(due, "2026-12-31T18:00-08:00[America/Vancouver]"))
+        assertFalse(missed(ZonedDateTime.parse(due), Long.MAX_VALUE))
+    }
+
+    private fun missed(now: ZonedDateTime, due: Long) = missed(due, now, LocalTime.of(20, 0))
 
     @Test
     fun timeFollowsThePhonesClockStyle() {

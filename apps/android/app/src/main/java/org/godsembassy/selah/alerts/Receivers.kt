@@ -15,8 +15,7 @@ class ReminderReceiver : BroadcastReceiver() {
         context,
         onFailure = { Reminder.tryAgainSoon(context) },
     ) { settings ->
-        if (settings.reminder) Alerts.show(context, AlertKind.Reminder)
-        Reminder.update(context, settings)
+        Reminder.arrived(context, settings)
     }
 }
 
@@ -24,7 +23,7 @@ class ReminderReceiver : BroadcastReceiver() {
 // moment has moved (a new time zone or clock). The full list is in AndroidManifest.xml.
 class AlertsResetReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = withSettings(context) { settings ->
-        Reminder.update(context, settings)
+        Reminder.update(context, settings, showMissed = true)
     }
 }
 

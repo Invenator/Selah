@@ -41,8 +41,9 @@ class MainActivity : ComponentActivity() {
     private var alertTaps by mutableIntStateOf(0)
 
     // Android's own question. After two refusals it stops showing and answers no by itself.
-    private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
-        if (!turnOnWanted() && !allowed) alerts.setRefused(true)
+    private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        // Not Android's own yes or no: it says yes when only this kind of alert is silenced.
+        if (!turnOnWanted()) alerts.setRefused(true)
     }
 
     private val alertActions = AlertActions(
