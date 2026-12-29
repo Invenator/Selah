@@ -21,13 +21,7 @@ android {
     }
 
     buildTypes {
-        debug {
-            // Temporary, for the demo: debug builds show Dec 24, the last day in the backup set.
-            // Release builds use the real date.
-            buildConfigField("String", "TODAY_OVERRIDE", "\"2026-12-24\"")
-        }
         release {
-            buildConfigField("String", "TODAY_OVERRIDE", "\"\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

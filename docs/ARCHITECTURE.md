@@ -2,13 +2,13 @@
 
 Repo: https://github.com/Invenator/Selah
 
-Status: updated 2026-12-27, after the Pastor's review. `crates/core`, the iOS and Android starter apps and CI exist. `crates/domain`, `crates/import` and `crates/api` are being built now. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
+Status: updated 2026-12-28. `crates/core`, the Android Today screen, the iOS starter app and CI exist. `crates/domain`, `crates/import` and `crates/api` are planned for after the 2026-12-29 demo. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
 
 ## Summary
 
 Native iPhone and Android screens sit on one shared Rust core. A small Rust API on AWS Lambda serves devotionals from Postgres on Neon. The phone stores past and upcoming devotionals in SQLite, so each day's devotional opens with no internet.
 
-Target: a sandbox app for the Pastor and the church's IT team on 2026-12-28, then the private beta on 2027-01-08. Not a public store launch.
+Target: a sandbox app for the Pastor and the church's IT team, shown on the evening of 2026-12-29, then the private beta on 2027-01-08. Not a public store launch.
 
 ## Analogy
 
@@ -44,17 +44,17 @@ The Pastor's Google Docs --> content/devotionals/*.md --> crates/import --> Post
 crates/domain: shared types used by core, api and import
 ```
 
-Android has the Morning Light theme. Both apps still show only the greeting from `crates/core`. The API, database, phone storage and sync are being built.
+Android shows today's devotional in the Morning Light theme. The iPhone app still shows only the greeting from `crates/core`. Phone storage and sync are built in the core. The API and database are not built yet, so the apps read the devotionals stored inside them.
 
 ## Repo layout
 
 ```
-crates/domain    shared data types (core, API, import)     in progress
+crates/domain    shared data types (core, API, import)     planned
 crates/core      phone logic, exposed to Swift and Kotlin  exists
-crates/api       Axum server for AWS Lambda, and the alert job   in progress
-crates/import    checks the .md devotionals and loads Postgres    in progress
+crates/api       Axum server for AWS Lambda, and the alert job   planned
+crates/import    checks the .md devotionals and loads Postgres    planned
 apps/ios         SwiftUI app                               exists (starter)
-apps/android     Compose app                               exists (starter)
+apps/android     Compose app                               exists (Today screen)
 openspec/        specs and change proposals                exists
 docs/            this file, RISKS.md, decisions/           exists
 .claude/         shared settings, hooks and skills         exists
@@ -75,7 +75,7 @@ Four tables hold a devotional. Source: the pastor's sample "Check with God".
 | Table | Holds | From the sample |
 | --- | --- | --- |
 | `authors` | name | Pastor Bod |
-| `devotionals` | date (unique, one per day), title, series line, key verse text, reference, translation, body (Markdown), blessing, author | "Check with God", Genesis 26:1-2, KJV |
+| `devotionals` | date (unique, one per day; empty if not yet given), title, series line, key verse text, reference, translation, body (Markdown), blessing, author | "Check with God", Genesis 26:1-2, KJV |
 | `prayer_points` | devotional, order, text | 3 numbered points |
 | `readings` | devotional, order, book, chapter | Isaiah 32, Genesis 36, Romans 8 |
 
@@ -87,7 +87,7 @@ No Bible text is stored beyond the key verse. Readings are references only. The 
 
 The Pastor's devotionals come as Google Docs, one per day.
 
-1. Claude turns each doc into `content/devotionals/YYYY-MM-DD.md` and keeps the original text in `content/devotionals/raw/`.
+1. Claude turns each doc into `content/devotionals/YYYY-MM-DD.md` and keeps the original in `content/devotionals/raw/`. One with no date goes in `content/devotionals/undated/` and is never shown in the apps.
 2. A script checks that no words were lost or changed. Greatness reads each one before it is merged.
 3. `crates/import` checks the files and loads them into a Neon development branch, one per date. Running it again updates a day instead of adding a copy.
 
@@ -156,7 +156,7 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 
 ## Distribution
 
-- Sandbox (2026-12-28): Android testers install the app file directly. iPhone installs come from Xcode with a free Apple account, on up to 3 iPhones, and stop opening after 7 days. It uses the test ID `org.godsembassy.selah.dev`.
+- Sandbox (2026-12-29): Android testers install the app file directly. iPhone installs come from Xcode with a free Apple account, on up to 3 iPhones, and stop opening after 7 days. It uses the test ID `org.godsembassy.selah.dev`.
 - iPhone, once the church's Apple account exists: TestFlight. Up to 100 team members need no review. Church members outside the team need a short Apple review.
 - Android beta: the app file, then Play internal testing once a Play account exists.
 - Public Android launch: a new personal account needs a closed test with at least 12 testers for 14 straight days, then about 7 days of review. Start that early.
@@ -177,16 +177,17 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 | Dates | Work |
 | --- | --- |
 | Dec 10-18 | Bridge work and mockups. Gate passed |
-| Dec 27-28 | Database, import tool, API, alerts and the Today screen for the sandbox app |
-| Dec 29 | Shown to the Pastor |
-| Dec 30 - Jan 7 | Remaining beta features, polish |
+| Dec 27-29 | Shared core, devotional files and the Today screens for the sandbox app |
+| Dec 29, evening | Shown to the Pastor |
+| Dec 30-31 | Database, import tool and API |
+| Dec 30 - Jan 7 | Alerts, remaining iPhone screens, polish |
 | Jan 8 | Private beta |
 
 Stage-by-stage status is in [ROADMAP.md](ROADMAP.md).
 
 **Dec 13 gate: passed** (confirmed 2026-12-18). The test: a screen on an iPhone and on an Android phone shows text produced by Rust through UniFFI. Simulator or emulator counts; a real phone is better. The API, database and Neon are not needed. If one platform fails, it ships to testers as soon as it works, at most about two weeks after the beta date. Feature scope stays the same.
 
-## Ownership (proposed, David to confirm)
+## Ownership
 
 Greatness: Rust core and iOS. David: Android and the API.
 
