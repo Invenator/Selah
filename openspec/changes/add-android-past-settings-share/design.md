@@ -16,7 +16,8 @@ See proposal.md for why. The Android app has one activity, one ViewModel and one
 - **The Reader reuses Today's sections.** The shared content moves into one function that both pages call, so the layouts cannot drift apart.
 - **One list of opened days** from `past(today)` feeds the Past list, the week strip and the calendar. The apps never ask for later days, so nothing on screen can hint at them.
 - **Settings are saved through the core,** by re-reading them and changing one value, so a text size change cannot overwrite alert settings. One shared holder feeds the theme and every page, so a change shows at once.
-- **Today's top row holds the calendar, text and share buttons.** The mockup puts text and share on a separate reading page reached through "Today's path". That page comes after the beta, and Today already shows the whole devotional.
+- **The calendar button sits at the end of the week strip,** as on the iPhone, next to the days it opens.
+- **Today's top row holds the text and share buttons.** The mockup puts text and share on a separate reading page reached through "Today's path". That page comes after the beta, and Today already shows the whole devotional.
 - **The picture is drawn by the app at a fixed size,** ignoring dark mode and the phone's font size, and saved in the app's cache. A `FileProvider` gives the chosen app temporary read access. `FileProvider` is in `androidx.core`, which the app already uses.
 - **Alert controls are left out of Settings** instead of shown as switches that do nothing.
 
