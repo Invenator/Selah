@@ -29,7 +29,7 @@ class SyncViewModel(app: Application) : AndroidViewModel(app) {
     private val _status = MutableStateFlow(if (server.isEmpty()) SyncStatus.Done else SyncStatus.Checking)
     val status: StateFlow<SyncStatus> = _status.asStateFlow()
 
-    private var running = false
+    private var began: Long? = null // set while a check is running
     private var askedAgain = false // while one was running
     private var lastWorked: Long? = null
 
@@ -39,22 +39,25 @@ class SyncViewModel(app: Application) : AndroidViewModel(app) {
     fun run(byHand: Boolean = false, onNew: suspend () -> Unit) {
         if (server.isEmpty()) return
         if (byHand) _status.value = SyncStatus.Checking
-        if (!byHand && !isDue(lastWorked, SystemClock.elapsedRealtime())) return
-        if (running) {
-            askedAgain = true
+        val now = SystemClock.elapsedRealtime()
+        if (!byHand && !isDue(lastWorked, now)) return
+        began?.let {
+            // Opening the app can ask twice in a moment, and that must not count as asking again.
+            if (byHand || now - it >= STALE) askedAgain = true
             return
         }
-        running = true
+        began = now
         viewModelScope.launch {
             var worked: Boolean
             do {
+                began = SystemClock.elapsedRealtime()
                 askedAgain = false
                 worked = check(onNew)
                 // A check that began before the phone slept or lost its signal says nothing about
                 // now, so when someone has asked since, ask the server once more.
             } while (!worked && askedAgain)
             _status.value = if (worked) SyncStatus.Done else SyncStatus.Failed
-            running = false
+            began = null
         }
     }
 
@@ -74,3 +77,4 @@ class SyncViewModel(app: Application) : AndroidViewModel(app) {
 fun isDue(lastWorked: Long?, now: Long): Boolean = lastWorked == null || now - lastWorked >= WAIT
 
 private const val WAIT = 15 * 60 * 1000L // 15 minutes
+private const val STALE = 5 * 1000L
