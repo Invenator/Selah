@@ -5,12 +5,20 @@ struct SelahApp: App {
     @State private var today = TodayModel()
     @State private var past = PastModel()
     @State private var settings = SettingsModel()
+    // Made as the app starts, so iOS can tell it about a tapped alert.
+    private let alerts = AlertsModel.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
-            RootView(today: today, past: past, settings: settings)
+            RootView(today: today, past: past, settings: settings, alerts: alerts)
                 .onChange(of: settings.settings?.appearance) { _, chosen in chosen?.apply() }
+                .onChange(of: settings.settings?.dailyAlert) {
+                    Task {
+                        await settings.saved()
+                        alerts.refresh()
+                    }
+                }
                 .task { refresh() }
                 .onChange(of: scenePhase) {
                     if scenePhase == .active { refresh() }
@@ -26,6 +34,7 @@ struct SelahApp: App {
         today.refresh()
         past.refresh()
         settings.load()
+        alerts.refresh()
         settings.settings?.appearance.apply() // a new window starts without it
     }
 }
