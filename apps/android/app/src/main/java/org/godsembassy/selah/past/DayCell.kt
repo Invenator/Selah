@@ -8,13 +8,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,16 +32,24 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 import org.godsembassy.selah.R
 import org.godsembassy.selah.today.letter
 import org.godsembassy.selah.today.writtenDate
+import org.godsembassy.selah.ui.BarButton
 import org.godsembassy.selah.ui.theme.Dimens
 import org.godsembassy.selah.ui.theme.SelahTheme
 
-// Sunday to Saturday, with today in gold. Sits on Today, over the edge of the sky.
+// Sunday to Saturday, with today in gold, and the button for the calendar.
+// Sits on Today, over the edge of the sky.
 @Composable
-fun WeekStrip(week: List<CalendarDay>, onPick: (LocalDate) -> Unit, modifier: Modifier = Modifier) {
+fun WeekStrip(
+    week: List<CalendarDay>,
+    onPick: (LocalDate) -> Unit,
+    onOpenCalendar: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val shape = MaterialTheme.shapes.large
     val name = stringResource(R.string.this_week)
     Row(
@@ -46,29 +57,44 @@ fun WeekStrip(week: List<CalendarDay>, onPick: (LocalDate) -> Unit, modifier: Mo
             .fillMaxWidth()
             .shadow(Dimens.cardShadow, shape, spotColor = MaterialTheme.colorScheme.outline)
             .background(MaterialTheme.colorScheme.surface, shape)
-            .padding(horizontal = Dimens.grid / 2, vertical = Dimens.grid)
-            .semantics { contentDescription = name },
+            .padding(horizontal = Dimens.grid / 2, vertical = Dimens.grid),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        week.forEach { day ->
-            Column(
-                Modifier
-                    .weight(1f)
-                    .clip(MaterialTheme.shapes.medium)
-                    // Today is already on the page, so only the other days open.
-                    .pickable(day, enabled = day.canOpen && !day.isToday, onPick)
-                    .heightIn(min = Dimens.weekHeight)
-                    .padding(vertical = Dimens.dayGlow), // room for the ring around today
-                verticalArrangement = Arrangement.spacedBy(Dimens.grid / 2, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = day.date.dayOfWeek.letter(),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                DayNumber(day, Dimens.weekDay)
-            }
+        Row(Modifier.weight(1f).semantics { contentDescription = name }) {
+            week.forEach { day -> WeekDay(day, onPick, Modifier.weight(1f)) }
         }
+        VerticalDivider(
+            Modifier.height(Dimens.weekDivider),
+            color = MaterialTheme.colorScheme.outlineVariant,
+        )
+        BarButton(
+            icon = R.drawable.ic_calendar,
+            label = stringResource(R.string.choose_date),
+            onClick = onOpenCalendar,
+            tint = MaterialTheme.colorScheme.primary,
+        )
+    }
+}
+
+@Composable
+private fun WeekDay(day: CalendarDay, onPick: (LocalDate) -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier
+            // Today's ring can be wider than its share of the strip, so it isn't clipped.
+            .then(if (day.isToday) Modifier else Modifier.clip(MaterialTheme.shapes.medium))
+            // Today is already on the page, so only the other days open.
+            .pickable(day, enabled = day.canOpen && !day.isToday, onPick)
+            .heightIn(min = Dimens.weekHeight)
+            .padding(vertical = Dimens.dayGlow), // room for the ring around today
+        verticalArrangement = Arrangement.spacedBy(Dimens.grid / 2, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = day.date.dayOfWeek.letter(),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        DayNumber(day, Dimens.weekDay)
     }
 }
 
@@ -110,8 +136,16 @@ private fun DayNumber(day: CalendarDay, size: Dp) {
     Box(Modifier.size(size).then(circle), contentAlignment = Alignment.Center) {
         Text(
             text = "${day.date.dayOfMonth}",
+            modifier = Modifier.padding(horizontal = Dimens.numberGap),
             style = MaterialTheme.typography.labelLarge,
             color = if (day.isToday) SelahTheme.colors.onSunGold else MaterialTheme.colorScheme.onSurface,
+            // On a narrow phone with large text, "28" is wider than its day. It shrinks to fit,
+            // because a second line would be cut off and leave only the "2".
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = SMALLEST_NUMBER,
+                maxFontSize = MaterialTheme.typography.labelLarge.fontSize,
+            ),
         )
     }
 }
@@ -131,3 +165,4 @@ private fun Modifier.pickable(day: CalendarDay, enabled: Boolean, onPick: (Local
 }
 
 private const val UNAVAILABLE = 0.4f
+private val SMALLEST_NUMBER = 9.sp
