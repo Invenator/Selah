@@ -7,7 +7,7 @@ struct SettingsScreen: View {
     let alertsAllowed: Bool
     let alertsRefused: Bool
     let onOpenText: () -> Void
-    let onAlert: (AlertKind, Bool) -> Void
+    let onAlert: (AlertKind, Bool) async -> Bool
     let onReminderTime: (Date) -> Void
 
     var body: some View {

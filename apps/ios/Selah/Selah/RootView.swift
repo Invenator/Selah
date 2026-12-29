@@ -17,8 +17,28 @@ struct RootView: View {
     @State private var todayPath: [String] = []
     @State private var pastPath: [String] = []
     @State private var sheet: Sheet?
+    // Kept here too, so a problem saving it can't bring the welcome back.
+    @State private var welcomeDone = false
 
     var body: some View {
+        if !settings.ready {
+            Palette.background.ignoresSafeArea() // a moment, so the welcome never flashes by
+        } else if settings.settings?.welcomed == false, !welcomeDone {
+            FirstOpenScreen(
+                partOfDay: today.partOfDay,
+                explainsAlerts: !alerts.asked,
+                onAllowAlerts: { _ = await alerts.askPermission() },
+                onDone: {
+                    withAnimation(.easeOut(duration: 0.25)) { welcomeDone = true }
+                    changeAlerts { $0.welcomed = true }
+                }
+            )
+        } else {
+            tabs // also when the settings couldn't be read, so nothing stops the reading
+        }
+    }
+
+    private var tabs: some View {
         TabView(selection: $tab) {
             NavigationStack(path: $todayPath) {
                 TodayScreen(
@@ -87,13 +107,14 @@ struct RootView: View {
         ReaderScreen(date: date, textSize: settings.textSize, onOpenText: openText, onShare: share)
     }
 
-    // Turning one on needs permission first. Without it the switch stays off.
-    private func switchAlert(_ kind: AlertKind, _ on: Bool) {
-        Task {
-            let hadPermission = alerts.allowed
-            if on, await !alerts.askPermission() { return }
-            changeAlerts { $0.turn(kind, on: on, hadPermission: hadPermission) }
-        }
+    // Returns whether the alert is now on. Turning one on needs permission. When that is refused
+    // the switch stays off, but the choice is kept, so allowing alerts in iPhone Settings later
+    // starts the one they asked for.
+    private func switchAlert(_ kind: AlertKind, _ on: Bool) async -> Bool {
+        let hadPermission = alerts.allowed
+        if on, !hadPermission { _ = await alerts.askPermission() }
+        changeAlerts { $0.turn(kind, on: on, hadPermission: hadPermission) }
+        return on && alerts.allowed
     }
 
     // The alerts are worked out from what is saved, so save first.
