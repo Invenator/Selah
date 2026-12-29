@@ -53,16 +53,20 @@ struct TypeStyle {
 
     static let name = TypeStyle(face: .fraunces, weight: 600, size: 20, line: 24, growsLike: .title3)
     static let greeting = TypeStyle(face: .fraunces, weight: 500, size: 36, line: 42, growsLike: .largeTitle)
+    static let pageTitle = TypeStyle(face: .fraunces, weight: 600, size: 34, line: 41, growsLike: .largeTitle)
     static let cardTitle = TypeStyle(face: .fraunces, weight: 600, size: 23, line: 29, growsLike: .title2)
     static let footerName = TypeStyle(face: .fraunces, weight: 600, size: 22, line: 28, growsLike: .title2)
     static let author = TypeStyle(face: .fraunces, weight: 600, size: 18, line: 24)
     static let date = TypeStyle(face: .nunitoSans, weight: 600, size: 16, line: 22)
+    static let sheetTitle = TypeStyle(face: .nunitoSans, weight: 800, size: 17, line: 24)
+    static let dayNumber = TypeStyle(face: .nunitoSans, weight: 600, size: 16, line: 22)
     static let button = TypeStyle(face: .nunitoSans, weight: 700, size: 16, line: 22)
     static let section = TypeStyle(face: .nunitoSans, weight: 700, size: 15, line: 20)
     static let note = TypeStyle(face: .nunitoSans, size: 15, line: 22)
     static let label = TypeStyle(face: .nunitoSans, weight: 700, size: 14, line: 20)
     static let detail = TypeStyle(face: .nunitoSans, size: 14, line: 20)
     static let caption = TypeStyle(face: .nunitoSans, size: 13, line: 18, growsLike: .footnote)
+    static let weekday = TypeStyle(face: .nunitoSans, weight: 700, size: 12, line: 16, growsLike: .caption1)
     static let captionBold = TypeStyle(face: .nunitoSans, weight: 700, size: 13, line: 18, growsLike: .footnote)
 
     func scale(_ typeSize: DynamicTypeSize) -> CGFloat {

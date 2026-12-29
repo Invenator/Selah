@@ -22,14 +22,14 @@ struct DayInfoTests {
     }
 }
 
-// These use the real Rust core with an empty folder, so it holds only the backup set.
-struct TodayStateTests {
-    private func library() throws -> DevotionalLibrary {
-        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        return try DevotionalLibrary.open(folder: folder.path(percentEncoded: false))
-    }
+// The real Rust core with an empty folder, so it holds only the backup set.
+func library() throws -> DevotionalLibrary {
+    let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    return try DevotionalLibrary.open(folder: folder.path(percentEncoded: false))
+}
 
+struct TodayStateTests {
     @Test(arguments: ["2026-12-18", "2026-12-24", "2026-12-28"])
     func showsTheDaysDevotional(day: String) throws {
         guard case .ready(let devotional) = try TodayModel.state(for: day, in: library()) else {
@@ -45,7 +45,7 @@ struct TodayStateTests {
             return
         }
         #expect(date == "2026-12-25")
-        #expect(yesterday?.date == "2026-12-24")
+        #expect(yesterday == "2026-12-24")
     }
 
     @Test func promisesNothingWhenYesterdayIsMissingToo() throws {

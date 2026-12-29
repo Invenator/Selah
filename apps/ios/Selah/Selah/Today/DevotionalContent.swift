@@ -1,7 +1,7 @@
 import SwiftUI
 
 // A devotional from title to author, in the order the ui-flows spec sets.
-// The Reader will show this too, so the two pages always match.
+// Today and the Reader both show this, so the two pages always match.
 struct DevotionalContent: View {
     let devotional: Devotional
     let styles: ReadingStyles

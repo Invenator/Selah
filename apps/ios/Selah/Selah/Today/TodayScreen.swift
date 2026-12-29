@@ -2,21 +2,23 @@ import SwiftUI
 
 // The app's first screen. It draws what the model gives it and never touches storage itself.
 struct TodayScreen: View {
-    @Bindable var model: TodayModel
+    let model: TodayModel
+    // Nil until the opened days have loaded.
+    let opened: OpenedDays?
+    let onOpenDay: (String) -> Void
+    let onOpenCalendar: () -> Void
+    let onReadPast: () -> Void
 
     var body: some View {
-        NavigationStack {
-            page
-                .toolbar(.hidden, for: .navigationBar)
-                .navigationDestination(isPresented: $model.readingYesterday) {
-                    if case .empty(_, let yesterday?) = model.state {
-                        devotionalPage(yesterday)
-                            .toolbarBackground(.hidden, for: .navigationBar)
-                            .navigationBarTitleDisplayMode(.inline)
-                    }
+        page
+            .navigationTitle("Today") // names the way back from the Reader
+            .toolbar {
+                if #available(iOS 26, *) {
+                    ToolbarItem(placement: .topBarLeading) { SelahName() }.sharedBackgroundVisibility(.hidden)
+                } else {
+                    ToolbarItem(placement: .topBarLeading) { SelahName() }
                 }
-        }
-        .tint(Palette.accent)
+            }
     }
 
     @ViewBuilder
@@ -26,26 +28,51 @@ struct TodayScreen: View {
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Palette.background.ignoresSafeArea())
+                .toolbar { ToolbarItem(placement: .principal) { Text(verbatim: "") } }
+                .navigationBarTitleDisplayMode(.inline)
         case .ready(let devotional):
-            devotionalPage(devotional)
+            SkyPage(partOfDay: model.partOfDay, date: devotional.date) {
+                weekStrip(devotional.date)
+                VStack(spacing: 32) {
+                    DevotionalContent(devotional: devotional, textSize: model.textSize)
+                    PageFooter()
+                }
+                .padding(.top, 24)
+            }
         case .empty(let date, let yesterday):
             SkyPage(partOfDay: model.partOfDay, date: date) {
-                EmptyCard(onReadYesterday: yesterday == nil ? nil : { model.readingYesterday = true })
+                weekStrip(date)
+                EmptyCard(onReadYesterday: yesterday.map { day in { onOpenDay(day) } })
+                    .padding(.top, 24)
             }
         case .failed(let date):
             SkyPage(partOfDay: model.partOfDay, date: date) {
-                ErrorCard(onRetry: model.retry)
+                ErrorCard(onRetry: model.retry, onReadPast: onReadPast).padding(.top, 50)
             }
         }
     }
 
-    private func devotionalPage(_ devotional: Devotional) -> some View {
-        SkyPage(partOfDay: model.partOfDay, date: devotional.date) {
-            VStack(spacing: 32) {
-                DevotionalContent(devotional: devotional, textSize: Int(model.settings?.textSize ?? 2))
-                PageFooter()
-            }
+    // Keeps its place while the opened days load, so the page doesn't jump.
+    private func weekStrip(_ date: String) -> some View {
+        WeekStrip(
+            week: (opened ?? OpenedDays(today: date, devotionals: [])).week,
+            onPick: onOpenDay,
+            onOpenCalendar: onOpenCalendar
+        )
+        .opacity(opened == nil ? 0 : 1)
+    }
+}
+
+// The app's name, at the start of the bar.
+private struct SelahName: View {
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text("Selah").typeStyle(.name).foregroundStyle(Palette.text)
+            Text("God's Embassy").typeStyle(.captionBold).foregroundStyle(Palette.headerMuted)
         }
+        .fixedSize()
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -82,20 +109,26 @@ private let sample = Devotional(
 )
 
 #Preview("Morning") {
-    SkyPage(partOfDay: .morning, date: "2026-12-24") { DevotionalContent(devotional: sample, textSize: 2) }
+    SkyPage(partOfDay: .morning, date: "2026-12-24") {
+        DevotionalContent(devotional: sample, textSize: 2).padding(.top, 50)
+    }
 }
 
 #Preview("Afternoon") {
-    SkyPage(partOfDay: .afternoon, date: "2026-12-24") { DevotionalContent(devotional: sample, textSize: 2) }
+    SkyPage(partOfDay: .afternoon, date: "2026-12-24") {
+        DevotionalContent(devotional: sample, textSize: 2).padding(.top, 50)
+    }
 }
 
 #Preview("Evening, dark") {
-    SkyPage(partOfDay: .evening, date: "2026-12-24") { DevotionalContent(devotional: sample, textSize: 2) }
+    SkyPage(partOfDay: .evening, date: "2026-12-24") {
+        DevotionalContent(devotional: sample, textSize: 2).padding(.top, 50)
+    }
         .preferredColorScheme(.dark)
 }
 
 #Preview("Couldn't load") {
-    SkyPage(partOfDay: .morning, date: "2026-12-24") { ErrorCard(onRetry: {}) }
+    SkyPage(partOfDay: .morning, date: "2026-12-24") { ErrorCard(onRetry: {}, onReadPast: {}) }
 }
 
 #Preview("Every kind of text") {

@@ -24,6 +24,8 @@ struct EmptyCard: View {
 
 struct ErrorCard: View {
     let onRetry: () -> Void
+    // Only on Today: the way to everything already saved.
+    var onReadPast: (() -> Void)?
 
     var body: some View {
         StateCard(
@@ -35,6 +37,14 @@ struct ErrorCard: View {
                 .background(Palette.accentTint, in: .circle)
         } actions: {
             Button("Try again", action: onRetry)
+            if let onReadPast {
+                Button(action: onReadPast) {
+                    Text("Read past devotionals").typeStyle(.button).frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Palette.accent)
+                .padding(.top, 8)
+            }
         }
     }
 }

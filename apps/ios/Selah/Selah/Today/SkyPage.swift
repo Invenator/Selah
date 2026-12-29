@@ -6,73 +6,33 @@ struct SkyPage<Content: View>: View {
     let date: String
     @ViewBuilder let content: Content
 
-    @State private var scrolled = false
+    private let headerTop: CGFloat = 22
 
     var body: some View {
-        GeometryReader { screen in
-            let edges = screen.safeAreaInsets
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    header
-                    content.padding(.top, 80)
-                }
-                .frame(maxWidth: 640, alignment: .leading) // keeps lines readable on wide screens
-                .padding(.horizontal, 20)
-                .padding(.bottom, 24)
-                .padding(EdgeInsets(top: edges.top + 8, leading: edges.leading, bottom: 0, trailing: edges.trailing))
-                .frame(maxWidth: .infinity)
-                .backgroundPreferenceValue(DateLineKey.self, alignment: .top) { dateLine in
-                    GeometryReader { page in
-                        Sky(
-                            partOfDay: partOfDay,
-                            statusBar: edges.top,
-                            dateBottom: dateLine.map { page[$0].maxY } ?? 0
-                        )
-                        // Pulling the page down keeps the sky against the top of the screen.
-                        .visualEffect { sky, place in
-                            sky.offset(y: -max(0, place.frame(in: .scrollView).minY))
-                        }
-                    }
-                }
-                .background {
-                    GeometryReader { page in
-                        let moved = page.frame(in: .scrollView).minY < -1
-                        Color.clear.onChange(of: moved) { scrolled = moved }
-                    }
+        BarPage(title: "") { edges in
+            VStack(alignment: .leading, spacing: 0) {
+                Text(partOfDay.greeting)
+                    .typeStyle(.greeting)
+                    .foregroundStyle(Palette.text)
+                Text(Day.written(date))
+                    .typeStyle(.date)
+                    .foregroundStyle(Palette.headerMuted)
+                    .padding(.top, 4)
+                    .anchorPreference(key: DateLineKey.self, value: .bounds) { $0 }
+                    .padding(.bottom, 30)
+                content
+            }
+            .pageColumn(edges, top: headerTop)
+            .backgroundPreferenceValue(DateLineKey.self, alignment: .top) { dateLine in
+                GeometryReader { page in
+                    Sky(
+                        partOfDay: partOfDay,
+                        greetingTop: edges.top + headerTop,
+                        dateBottom: dateLine.map { page[$0].maxY } ?? 0
+                    )
+                    .pinnedToTop()
                 }
             }
-            .ignoresSafeArea(edges: [.top, .horizontal])
-            // Once the page scrolls, a strip keeps the text from running under the clock.
-            .overlay(alignment: .top) {
-                Rectangle()
-                    .fill(.bar)
-                    .frame(height: edges.top)
-                    .ignoresSafeArea(edges: [.top, .horizontal])
-                    .opacity(scrolled ? 1 : 0)
-                    .animation(.easeOut(duration: 0.2), value: scrolled)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-        }
-        .background(Palette.background.ignoresSafeArea())
-    }
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("Selah").typeStyle(.name).foregroundStyle(Palette.text)
-                Text("God's Embassy").typeStyle(.captionBold).foregroundStyle(Palette.headerMuted)
-            }
-            .accessibilityElement(children: .combine)
-            Text(partOfDay.greeting)
-                .typeStyle(.greeting)
-                .foregroundStyle(Palette.text)
-                .padding(.top, 44)
-            Text(Day.written(date))
-                .typeStyle(.date)
-                .foregroundStyle(Palette.headerMuted)
-                .padding(.top, 4)
-                .anchorPreference(key: DateLineKey.self, value: .bounds) { $0 }
         }
     }
 }
@@ -89,7 +49,7 @@ private struct DateLineKey: PreferenceKey {
 // The sunrise behind the top of the page. The bottom fades into the page.
 private struct Sky: View {
     let partOfDay: PartOfDay
-    let statusBar: CGFloat
+    let greetingTop: CGFloat
     let dateBottom: CGFloat
 
     @Environment(\.colorScheme) private var colorScheme
@@ -119,8 +79,8 @@ private struct Sky: View {
     // under the date in the evening. Large text leaves no room beside it, so it stays under the date.
     private var sun: (top: CGFloat, right: CGFloat, size: CGFloat) {
         if partOfDay == .evening || typeSize > .xxLarge { return (dateBottom - 2, 118, 58) }
-        if partOfDay == .morning { return (statusBar + 96, 40, 60) }
-        return (statusBar + 16, 66, 52)
+        if partOfDay == .morning { return (greetingTop + 20, 40, 60) }
+        return (greetingTop - 60, 66, 52)
     }
 }
 
