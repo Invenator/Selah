@@ -22,9 +22,9 @@ android {
 
     buildTypes {
         debug {
-            // Temporary: the backup set has nothing for today's real date yet, so debug builds
-            // show Dec 18. Remove once Greatness's Dec 18-to-present data PR is merged.
-            buildConfigField("String", "TODAY_OVERRIDE", "\"2026-12-18\"")
+            // Temporary, for the demo: debug builds show Dec 24, the last day in the backup set.
+            // Release builds use the real date.
+            buildConfigField("String", "TODAY_OVERRIDE", "\"2026-12-24\"")
         }
         release {
             buildConfigField("String", "TODAY_OVERRIDE", "\"\"")
