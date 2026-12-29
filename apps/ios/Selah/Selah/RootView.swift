@@ -10,6 +10,7 @@ struct RootView: View {
     let today: TodayModel
     let past: PastModel
     let settings: SettingsModel
+    let alerts: AlertsModel
 
     @State private var tab = Tab.today
     // The dates open in the Reader, one list per tab.
@@ -48,7 +49,13 @@ struct RootView: View {
             .tag(Tab.past)
 
             NavigationStack {
-                SettingsScreen(settings: settings.settings, onOpenText: { sheet = .text })
+                SettingsScreen(
+                    settings: settings.settings,
+                    alertsAllowed: alerts.allowed,
+                    alertsRefused: alerts.refused,
+                    onOpenText: { sheet = .text },
+                    onDailyAlert: setDailyAlert
+                )
             }
             .tabItem { Label("Settings", image: tab == .settings ? .settingsTabChosen : .settingsTab) }
             .tag(Tab.settings)
@@ -68,10 +75,23 @@ struct RootView: View {
         .onChange(of: today.state.date) { old, _ in
             if old != nil { todayPath = [] }
         }
+        .onChange(of: alerts.taps) {
+            sheet = nil
+            todayPath = []
+            tab = .today
+        }
     }
 
     private func reader(_ date: String) -> some View {
         ReaderScreen(date: date, textSize: settings.textSize, onOpenText: openText, onShare: share)
+    }
+
+    // Turning it on needs permission first. Without it the switch stays off.
+    private func setDailyAlert(_ on: Bool) {
+        Task {
+            if on, await !alerts.askPermission() { return }
+            settings.change { $0.dailyAlert = on }
+        }
     }
 
     private func share(_ date: String) {

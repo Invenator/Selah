@@ -375,7 +375,7 @@ mod tests {
     fn backup_set_has_each_day_so_far() {
         let dir = tempfile::tempdir().unwrap();
         let lib = open(&dir);
-        for day in [18, 21, 22, 23, 24, 28] {
+        for day in [18, 21, 22, 23, 24, 28, 29] {
             let date = format!("2026-12-{day}");
             assert!(
                 lib.today(date.clone()).unwrap().is_some(),
