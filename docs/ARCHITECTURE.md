@@ -2,7 +2,7 @@
 
 Repo: https://github.com/Invenator/Selah
 
-Status: updated 2026-12-28. `crates/core`, the screens on both phones (Today, Past, Settings, Share) and CI exist. `crates/domain`, `crates/import` and `crates/api` are planned for after the 2026-12-29 demo. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
+Status: updated 2026-12-29. The core, both apps, the API, the import tool, the alert job and CI exist, and the server is live. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
 
 ## Summary
 
@@ -53,8 +53,8 @@ crates/domain    shared data types (core, API, import)     exists
 crates/core      phone logic, exposed to Swift and Kotlin  exists
 crates/api       Axum server for AWS Lambda, and the alert job   exists
 crates/import    checks the .md devotionals and loads Postgres    exists
-apps/ios         SwiftUI app                               exists (Today)
-apps/android     Compose app                               exists (Today screen)
+apps/ios         SwiftUI app                               exists
+apps/android     Compose app                               exists
 infra/aws        AWS setup and deploy templates            exists
 openspec/        specs and change proposals                exists
 docs/            this file, RISKS.md, decisions/           exists
@@ -144,7 +144,7 @@ The repo is public.
 
 ## CI
 
-The `checks` workflow runs Rust format, lint, tests and OpenSpec validation on every pull request (decision 0007). The other rows are planned.
+The `checks` workflow runs Rust format, lint, tests and OpenSpec validation on every pull request (decision 0007). The `apps` workflow builds the apps (decision 0014), and `deploy-api` deploys the server (decision 0017). The commit-message lint is still planned.
 
 | Check | Runs on | When |
 | --- | --- | --- |

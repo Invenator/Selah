@@ -19,7 +19,7 @@
 ## 4. Go live
 
 - [x] 4.1 Add the AWS setup and a deploy that keeps every secret out of the repo.
-- [ ] 4.2 Greatness connects the Neon, AWS and Firebase accounts.
+- [x] 4.2 Greatness connects the Neon, AWS and Firebase accounts.
 - [x] 4.3 Load the Pastor's devotionals into a Neon development branch and check the live route.
 
 ## 5. Verify
