@@ -11,6 +11,7 @@ struct TodayScreen: View {
     // Nil until there are settings to change.
     let onOpenText: (() -> Void)?
     let onShare: (String) -> Void
+    let onRetry: () -> Void
     let onReadPast: () -> Void
 
     var body: some View {
@@ -58,7 +59,7 @@ struct TodayScreen: View {
             }
         case .failed(let date):
             SkyPage(partOfDay: model.partOfDay, date: date) {
-                ErrorCard(onRetry: model.retry, onReadPast: onReadPast).padding(.top, 50)
+                ErrorCard(onRetry: onRetry, onReadPast: onReadPast).padding(.top, 50)
             }
         }
     }

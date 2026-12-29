@@ -11,6 +11,7 @@ struct RootView: View {
     let past: PastModel
     let settings: SettingsModel
     let alerts: AlertsModel
+    let onRetryToday: () -> Void
 
     @State private var tab = Tab.today
     // The dates open in the Reader, one list per tab.
@@ -49,6 +50,7 @@ struct RootView: View {
                     onOpenCalendar: { sheet = .calendar },
                     onOpenText: openText,
                     onShare: share,
+                    onRetry: onRetryToday,
                     onReadPast: { tab = .past }
                 )
                 .navigationDestination(for: String.self, destination: reader)

@@ -21,10 +21,17 @@ enum TodayState: Equatable, Sendable {
 @MainActor
 @Observable
 final class TodayModel {
-    private(set) var state = TodayState.loading
     private(set) var partOfDay = PartOfDay.now
 
+    private var saved = TodayState.loading // what is on the phone
     private var loading: Task<Void, Never>?
+    private let sync: SyncModel
+
+    init(sync: SyncModel) {
+        self.sync = sync
+    }
+
+    var state: TodayState { Self.shown(saved, while: sync.status) }
 
     // Runs every time the app comes to the front and at midnight, so a new day shows its
     // own devotional. The current page stays up while it checks.
@@ -34,13 +41,30 @@ final class TodayModel {
             let fresh = await Self.load(Day.today())
             guard !Task.isCancelled else { return }
             partOfDay = .now
-            if fresh != state { state = fresh }
+            if fresh != saved { saved = fresh }
         }
     }
 
-    func retry() {
-        state = .loading
+    // Waits until the page shows what is saved now.
+    func reload() async {
         refresh()
+        await loading?.value
+    }
+
+    func retry() {
+        saved = .loading
+        refresh()
+    }
+
+    // With something to read, a sync never shows. Without it, the first check may still bring
+    // today's devotional, so it is too early to say it isn't here.
+    nonisolated static func shown(_ saved: TodayState, while sync: SyncStatus) -> TodayState {
+        guard case .empty(let date, _) = saved else { return saved }
+        return switch sync {
+        case .checking: .loading
+        case .done: saved
+        case .failed: .failed(date: date)
+        }
     }
 
     private nonisolated static func load(_ today: String) async -> TodayState {
