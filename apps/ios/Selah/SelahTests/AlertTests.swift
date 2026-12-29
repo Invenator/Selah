@@ -114,3 +114,20 @@ struct ReminderTests {
         #expect([settings.reminderHour, settings.reminderMinute] == [hour, minute])
     }
 }
+
+struct FirstOpenTests {
+    @Test func theWelcomeShowsOnce() throws {
+        let library = try library()
+        #expect(try !library.settings().welcomed)
+        try SettingsModel.save({ $0.welcomed = true }, in: library)
+        #expect(try library.settings().welcomed)
+    }
+
+    // Allowing alerts after the welcome is enough: the daily alert is already saved as on.
+    @Test func finishingTheWelcomeLeavesTheDailyAlertOn() throws {
+        let library = try library()
+        try SettingsModel.save({ $0.welcomed = true }, in: library)
+        let saved = try library.settings()
+        #expect(saved.dailyAlert && !saved.reminder)
+    }
+}

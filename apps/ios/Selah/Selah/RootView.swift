@@ -19,6 +19,21 @@ struct RootView: View {
     @State private var sheet: Sheet?
 
     var body: some View {
+        if !settings.ready {
+            Palette.background.ignoresSafeArea() // a moment, so the welcome never flashes by
+        } else if settings.settings?.welcomed == false {
+            FirstOpenScreen(
+                partOfDay: today.partOfDay,
+                explainsAlerts: !alerts.asked,
+                onAllowAlerts: { _ = await alerts.askPermission() },
+                onDone: { withAnimation(.easeOut(duration: 0.25)) { changeAlerts { $0.welcomed = true } } }
+            )
+        } else {
+            tabs // also when the settings couldn't be read, so nothing stops the reading
+        }
+    }
+
+    private var tabs: some View {
         TabView(selection: $tab) {
             NavigationStack(path: $todayPath) {
                 TodayScreen(

@@ -10,6 +10,8 @@ final class AlertsModel: NSObject {
 
     // False until iOS says the user has allowed notifications.
     private(set) var allowed = false
+    // False until the user has answered iOS's question, either way.
+    private(set) var asked = false
     // True after someone turns an alert on while iOS is refusing them.
     private(set) var refused = false
     // Goes up each time an alert is tapped, so the app can go to Today.
@@ -40,12 +42,15 @@ final class AlertsModel: NSObject {
             Self.log.error("Couldn't ask to send alerts: \(error)")
             allowed = false
         }
+        asked = true
         refused = !allowed
         return allowed
     }
 
     private func update() async {
-        switch await center.notificationSettings().authorizationStatus {
+        let status = await center.notificationSettings().authorizationStatus
+        asked = status != .notDetermined
+        switch status {
         case .authorized, .provisional, .ephemeral: allowed = true
         default: allowed = false
         }
