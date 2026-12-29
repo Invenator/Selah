@@ -62,7 +62,7 @@ The task list is in `openspec/changes/add-daily-alert-and-saving-ahead/tasks.md`
 | 5. Shared core | Dec 27-28 | Saving on the phone, midnight opening, settings, sync | Done |
 | 6. Sandbox app | Dec 28-29 | Today screen on both phones, offline. More screens if time allows | Screens, reminder and welcome on both. Both tried on real phones before the alerts were added |
 | 7. Show the Pastor | Dec 29, evening | Android app file for anyone; up to 3 iPhones set up from Xcode | 1 iPhone set up |
-| 8. Server | Dec 29-31 | Neon tables, import tool, API on AWS Lambda | Live on AWS since Dec 29, with the Neon sandbox branch loaded. Still to do: both apps syncing from it (`add-app-sync`) |
+| 8. Server | Dec 29-31 | Neon tables, import tool, API on AWS Lambda | Live on AWS since Dec 29, with the Neon sandbox branch loaded. Both apps sync from it when opened (`add-app-sync`). Still to do: try that on real phones |
 | 9. Alerts and remaining screens | Dec 28 - Jan 5 | 5:30 AM alert, personal reminder | Phone side done. Server job and send-now command not started |
 | 10. Polish and beta | Jan 6-8 | Final builds; private beta on Jan 8 for Android testers. iPhone testing through TestFlight waits for the church's Apple account | Not started |
 

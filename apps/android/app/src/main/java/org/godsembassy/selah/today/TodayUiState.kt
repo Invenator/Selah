@@ -1,6 +1,7 @@
 package org.godsembassy.selah.today
 
 import java.time.LocalDate
+import org.godsembassy.selah.sync.SyncStatus
 import uniffi.selah_core.Devotional
 import uniffi.selah_core.DevotionalLibraryInterface
 
@@ -21,6 +22,15 @@ sealed interface TodayUiState {
     ) : TodayUiState
 
     data class Error(val date: String, val partOfDay: PartOfDay) : TodayUiState
+}
+
+// What to show while a sync is running or has failed. With something to read, a sync never shows.
+// Without it, the first check may still bring today's devotional, so it is too early to say it isn't here.
+fun TodayUiState.during(sync: SyncStatus): TodayUiState = when {
+    this !is TodayUiState.Empty -> this
+    sync == SyncStatus.Checking -> TodayUiState.Loading
+    sync == SyncStatus.Failed -> TodayUiState.Error(date, partOfDay)
+    else -> this
 }
 
 // Asks the core for today's devotional. `today` is the phone's local date, YYYY-MM-DD.

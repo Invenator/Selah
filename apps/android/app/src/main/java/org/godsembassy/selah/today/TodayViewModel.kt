@@ -31,6 +31,12 @@ class TodayViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // Waits until the page shows what is saved now.
+    suspend fun reload() {
+        refresh()
+        loading?.join()
+    }
+
     fun retry() {
         _state.value = TodayUiState.Loading
         refresh()

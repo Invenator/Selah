@@ -37,7 +37,9 @@ import org.godsembassy.selah.reader.ReaderViewModel
 import org.godsembassy.selah.settings.AlertActions
 import org.godsembassy.selah.settings.SettingsViewModel
 import org.godsembassy.selah.share.ShareViewModel
+import org.godsembassy.selah.sync.SyncViewModel
 import org.godsembassy.selah.today.TodayViewModel
+import org.godsembassy.selah.today.during
 import org.godsembassy.selah.today.partOfDay
 import org.godsembassy.selah.ui.theme.SelahTheme
 import org.godsembassy.selah.ui.theme.useDarkTheme
@@ -50,6 +52,7 @@ class MainActivity : ComponentActivity() {
     private val share: ShareViewModel by viewModels()
     private val settings: SettingsViewModel by viewModels()
     private val alerts: AlertsViewModel by viewModels()
+    private val sync: SyncViewModel by viewModels()
 
     private var alertTaps by mutableIntStateOf(0)
 
@@ -94,11 +97,11 @@ class MainActivity : ComponentActivity() {
                 // at the wrong text size. If they can't be read, nothing stops the reading.
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
                 if (saved.loaded && !saved.welcoming) SelahApp(
-                    today = state,
+                    today = state.during(sync.status.collectAsState().value),
                     past = past.state.collectAsState().value,
                     reader = reader.state.collectAsState().value,
                     // Both read the same storage, so once one works again the other should too.
-                    onRetryToday = { today.retry(); past.refresh(); settings.load() },
+                    onRetryToday = { today.retry(); past.refresh(); settings.load(); sync(byHand = true) },
                     onRetryPast = { past.retry(); today.refresh(); settings.load() },
                     settings = saved.settings,
                     share = share.state.collectAsState().value,
@@ -134,6 +137,19 @@ class MainActivity : ComponentActivity() {
         past.refresh()
         alerts.refresh()
         turnOnWanted() // in case it was just allowed in the phone's settings
+        sync()
+    }
+
+    // The pages outlive this activity when the phone turns, so the sync holds on to them, not to it.
+    private fun sync(byHand: Boolean = false) {
+        val today = today
+        val past = past
+        val reader = reader
+        sync.run(byHand) {
+            past.refresh()
+            reader.reload()
+            today.reload()
+        }
     }
 
     // Only an alert opens the app this way while it is already running.

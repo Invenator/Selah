@@ -44,7 +44,7 @@ The Pastor's Google Docs --> content/devotionals/*.md --> crates/import --> Post
 crates/domain: shared types used by core, api and import
 ```
 
-Both apps show today's devotional in the Morning Light theme. Phone storage and sync are built in the core. The API is built but not live yet, so the apps read the devotionals stored inside them.
+Both apps show today's devotional in the Morning Light theme. Phone storage and sync are built in the core. The API is live. The apps ask it for changes when they open, and show the devotionals stored inside them until then.
 
 ## Repo layout
 
