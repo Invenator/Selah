@@ -32,6 +32,7 @@ final class AlertsModel: NSObject {
     }
 
     // iOS shows its question only the first time. After that it answers by itself.
+    // Call refresh() afterwards, once the choice is saved.
     func askPermission() async -> Bool {
         do {
             allowed = try await center.requestAuthorization(options: [.alert, .sound])
@@ -40,7 +41,6 @@ final class AlertsModel: NSObject {
             allowed = false
         }
         refused = !allowed
-        if allowed { refresh() }
         return allowed
     }
 
@@ -56,8 +56,13 @@ final class AlertsModel: NSObject {
             let now = Date.now
             var scheduled = DailyAlert.sent(Self.scheduled, waiting: waiting, now: now)
             let sent = Set(scheduled.keys)
-            let alerts = try await SelahLibrary.shared.use {
-                try DailyAlert.plan(at: now, in: .current, sent: sent, library: $0)
+            let (alerts, settings) = try await SelahLibrary.shared.use {
+                (try DailyAlert.plan(at: now, in: .current, sent: sent, library: $0), try $0.settings())
+            }
+            if settings.reminder {
+                try await center.add(Reminder.request(hour: settings.reminderHour, minute: settings.reminderMinute))
+            } else {
+                center.removePendingNotificationRequests(withIdentifiers: [Reminder.id])
             }
             let wanted = Set(alerts.map { DailyAlert.id($0.date) })
             center.removePendingNotificationRequests(
@@ -72,7 +77,7 @@ final class AlertsModel: NSObject {
             // A few days is long enough to remember: time zones are about a day apart at most.
             Self.scheduled = scheduled.filter { $0.value > now.addingTimeInterval(-3 * 24 * 60 * 60) }
         } catch {
-            Self.log.error("Couldn't set the daily alerts: \(error)")
+            Self.log.error("Couldn't set the alerts: \(error)")
         }
     }
 

@@ -7,7 +7,8 @@ struct SettingsScreen: View {
     let alertsAllowed: Bool
     let alertsRefused: Bool
     let onOpenText: () -> Void
-    let onDailyAlert: (Bool) -> Void
+    let onAlert: (AlertKind, Bool) -> Void
+    let onReminderTime: (Date) -> Void
 
     var body: some View {
         BarPage(title: "Settings") { edges in
@@ -30,20 +31,13 @@ struct SettingsScreen: View {
                             }
                         }
                     }
-                    SettingsGroup(title: "Alerts") {
-                        SwitchRow(
-                            label: "Daily alert",
-                            symbol: "bell",
-                            on: settings.dailyAlert && alertsAllowed,
-                            onChange: onDailyAlert
-                        )
-                    }
-                    Text("The daily alert tells you at 5:30 AM that today's devotional is ready.")
-                        .typeStyle(.note)
-                        .foregroundStyle(Palette.muted)
-                        .padding(.horizontal, 4)
-                        .padding(.top, 8)
-                    if alertsRefused { RefusedNote().padding(.top, 10) }
+                    AlertRows(
+                        settings: settings,
+                        allowed: alertsAllowed,
+                        refused: alertsRefused,
+                        onSwitch: onAlert,
+                        onTime: onReminderTime
+                    )
                 }
                 SettingsGroup(title: "About") {
                     SettingRow(label: "Church", value: "God's Embassy") {
@@ -67,7 +61,7 @@ struct SettingsScreen: View {
     private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
 }
 
-private struct SettingsGroup<Rows: View>: View {
+struct SettingsGroup<Rows: View>: View {
     let title: LocalizedStringKey
     @ViewBuilder let rows: Rows
 
@@ -132,61 +126,15 @@ private struct SettingRow<Picture: View>: View {
     }
 }
 
-private struct SwitchRow: View {
-    let label: LocalizedStringKey
-    let symbol: String
-    let on: Bool
-    let onChange: (Bool) -> Void
-
-    var body: some View {
-        HStack(spacing: 14) {
-            RowIcon { Image(systemName: symbol) }.accessibilityHidden(true)
-            Toggle(isOn: Binding(get: { on }, set: onChange)) {
-                Text(label).typeStyle(.dayNumber).foregroundStyle(Palette.text)
-            }
-            .tint(Palette.accent)
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
-        .frame(minHeight: 56)
-    }
-}
-
-// Shown when someone turns an alert on but iOS isn't allowed to show it.
-private struct RefusedNote: View {
-    @Environment(\.openURL) private var openURL
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Notifications are off for Selah, so this stays off. To turn it on, open iPhone Settings, then Selah, then Notifications.")
-                .typeStyle(.note)
-                .foregroundStyle(Palette.text)
-            Button {
-                if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
-            } label: {
-                Text("Open Settings")
-                    .typeStyle(.label)
-                    .foregroundStyle(Palette.accent)
-                    .frame(minHeight: 44)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.verseCard, in: .rect(cornerRadius: 20))
-    }
-}
-
-private struct RowIcon<Picture: View>: View {
+struct RowIcon<Picture: View>: View {
     var tint = Palette.accentTint
+    var ink = Palette.accent
     @ViewBuilder let picture: Picture
 
     var body: some View {
         picture
             .font(.system(size: 17, weight: .medium))
-            .foregroundStyle(Palette.accent)
+            .foregroundStyle(ink)
             .dynamicTypeSize(.large) // the circle stays one size, so what is in it does too
             .frame(width: 32, height: 32)
             .background(tint, in: .circle)
@@ -194,7 +142,7 @@ private struct RowIcon<Picture: View>: View {
 }
 
 // Starts under the label, not under the icon.
-private struct RowLine: View {
+struct RowLine: View {
     var body: some View {
         Rectangle().fill(Palette.hairline).frame(height: 1).padding(.leading, 62)
     }
