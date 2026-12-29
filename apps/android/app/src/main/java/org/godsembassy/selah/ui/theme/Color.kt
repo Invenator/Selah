@@ -23,6 +23,8 @@ val DawnSwitchOff = Color(0xFFF3E9DF)       // switch track, off
 val DawnSnackbar = Color(0xFF3A302A)        // "reminder refused" snackbar
 val DawnSnackbarAction = Color(0xFFF2A27E)  // "Open Settings"
 val DawnDayTint = Color(0x3DFFD700)         // day circles in the Past list (gold, 24%)
+val DawnSunInk = Color(0xFF8A6A00)          // the sun beside a morning reminder
+val DawnMoonInk = Color(0xFF4E4690)         // the moon beside an evening one
 val DawnVerseReference = Color(0xFF963A1E)  // reference on the share picture
 
 // Dusk (dark)
@@ -43,10 +45,14 @@ val DuskSwitchOff = Color(0xFF302D3D)
 val DuskSnackbar = Color(0xFFF3EEE8)
 val DuskSnackbarAction = Color(0xFFA33F22)
 val DuskDayTint = Color(0x29FFD700)         // 16%
+val DuskSunInk = Color(0xFFFFD700)
+val DuskMoonInk = Color(0xFFC9C2F0)
 val DuskSheet = Color(0xFF211F2C)           // bottom sheets
 
 // Same in both modes: today and the sun only
 val SunGold = Color(0xFFFFD700)
+val SunTint = Color(0x47FFD700)    // circle behind a small sun (28%)
+val MoonTint = Color(0x29786EB4)   // circle behind a small moon (16%)
 val SunLight = Color(0xFFFFE866)   // bright spot on the header sun
 val SunEdge = Color(0xFFF7C600)    // its rim
 val SunHaze = Color(0xFFFFC850)    // warm glow around it

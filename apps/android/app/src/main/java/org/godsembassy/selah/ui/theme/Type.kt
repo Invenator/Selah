@@ -44,6 +44,9 @@ val NunitoSans = FontFamily(
 
 // Android sizes from the theme's "Android changes" table; others match iPhone (pt -> sp).
 val Typography = Typography(
+    displayLarge = TextStyle(   // Digits in the clock dialog
+        fontFamily = NunitoSans, fontWeight = FontWeight.Normal, fontSize = 52.sp, lineHeight = 60.sp,
+    ),
     displaySmall = TextStyle(   // Greeting
         fontFamily = Fraunces, fontWeight = FontWeight.Medium, fontSize = 36.sp, lineHeight = 42.sp,
     ),

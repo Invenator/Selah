@@ -58,6 +58,20 @@
     <string name="version">Version</string>
     <string name="version_beta">%1$s beta</string>
 
+    <!-- Settings: the personal reminder. The iPhone uses the same words. -->
+    <string name="settings_alerts">Alerts</string>
+    <string name="personal_reminder">Personal reminder</string>
+    <string name="reminder_title">Time for your devotional</string>
+    <string name="reminder_text">Your reminder to read today.</string>
+    <string name="reminder_time">Time</string>
+    <string name="reminder_time_title">Choose a time</string>
+    <string name="alerts_note">The reminder comes every day at the time you pick.</string>
+    <string name="alerts_refused">Notifications are off for Selah, so alerts stay off. To turn them on, allow notifications for Selah in Android Settings.</string>
+    <string name="reminder_late">Your reminder may come late. To get it on time, allow \"Alarms &amp; reminders\" for Selah.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+
     <!-- Share preview -->
     <string name="share">Share</string>
     <string name="share_intro">This is what people will receive.</string>

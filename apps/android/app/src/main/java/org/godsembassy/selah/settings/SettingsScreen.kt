@@ -20,13 +20,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -34,6 +43,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -42,16 +53,26 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import org.godsembassy.selah.BuildConfig
 import org.godsembassy.selah.R
+import org.godsembassy.selah.alerts.Alerts
+import org.godsembassy.selah.alerts.AlertsUiState
 import org.godsembassy.selah.today.AppSignature
 import org.godsembassy.selah.ui.TopBar
 import org.godsembassy.selah.ui.theme.Dimens
 import org.godsembassy.selah.ui.theme.SelahTheme
 import uniffi.selah_core.Settings
 
-// Reading and About. The alert controls join when the alerts are built.
+// Reading, Alerts and About.
 // `settings` is null when they couldn't be read, and then there is nothing to change.
 @Composable
-fun SettingsScreen(settings: Settings?, onOpenText: () -> Unit, modifier: Modifier = Modifier) {
+fun SettingsScreen(
+    settings: Settings?,
+    alerts: AlertsUiState,
+    alertActions: AlertActions,
+    onOpenText: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val snackbars = remember { SnackbarHostState() }
+    RefusedMessage(alerts.refused, snackbars, alertActions.onRefusedSeen)
     val scroll = rememberScrollState()
     val shrinkAt = with(LocalDensity.current) { Dimens.titleShrinks.roundToPx() }
     val scrolled by remember(shrinkAt) { derivedStateOf { scroll.value > shrinkAt } }
@@ -86,9 +107,16 @@ fun SettingsScreen(settings: Settings?, onOpenText: () -> Unit, modifier: Modifi
                         onClick = onOpenText,
                     )
                 }
+                AlertRows(settings, alerts, alertActions)
             }
             Group(R.string.settings_about) {
-                SettingRow(R.drawable.ic_church, R.string.church, stringResource(R.string.church_name))
+                SettingRow(
+                    icon = R.drawable.ic_church,
+                    label = R.string.church,
+                    value = stringResource(R.string.church_name),
+                    tint = SelahTheme.colors.sunGold,
+                    circle = SelahTheme.colors.sunTint,
+                )
                 Hairline()
                 SettingRow(
                     icon = R.drawable.ic_info,
@@ -107,11 +135,31 @@ fun SettingsScreen(settings: Settings?, onOpenText: () -> Unit, modifier: Modifi
             Spacer(Modifier.height(Dimens.grid * 3))
         }
         TopBar(stringResource(R.string.tab_settings), MaterialTheme.typography.titleLarge, scrolled)
+        SnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter)) {
+            Snackbar(it, actionOnNewLine = true, shape = MaterialTheme.shapes.medium)
+        }
+    }
+}
+
+// Says how to allow alerts after Android refused them. It stays until someone answers it or leaves.
+@Composable
+private fun RefusedMessage(refused: Boolean, snackbars: SnackbarHostState, onSeen: () -> Unit) {
+    val context = LocalContext.current
+    val message = stringResource(R.string.alerts_refused)
+    val openSettings = stringResource(R.string.open_settings)
+    LaunchedEffect(refused) {
+        if (!refused) return@LaunchedEffect
+        try {
+            val answer = snackbars.showSnackbar(message, openSettings, withDismissAction = true, SnackbarDuration.Indefinite)
+            if (answer == SnackbarResult.ActionPerformed) context.startActivity(Alerts.settingsPage(context))
+        } finally {
+            onSeen()
+        }
     }
 }
 
 @Composable
-private fun Group(@StringRes title: Int, rows: @Composable ColumnScope.() -> Unit) {
+internal fun Group(@StringRes title: Int, rows: @Composable ColumnScope.() -> Unit) {
     val shape = MaterialTheme.shapes.large
     Text(
         text = stringResource(title),
@@ -134,10 +182,12 @@ private fun Group(@StringRes title: Int, rows: @Composable ColumnScope.() -> Uni
 // With large text the value moves to its own line under the label.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SettingRow(
+internal fun SettingRow(
     @DrawableRes icon: Int,
     @StringRes label: Int,
     value: String,
+    tint: Color = MaterialTheme.colorScheme.primary,
+    circle: Color = tint.copy(alpha = 0.12f),
     onClick: (() -> Unit)? = null,
 ) {
     Row(
@@ -150,7 +200,7 @@ private fun SettingRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dimens.listGap),
     ) {
-        RowIcon(icon)
+        RowIcon(icon, tint, circle)
         FlowRow(
             Modifier.weight(1f),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -179,14 +229,45 @@ private fun SettingRow(
     }
 }
 
+// The whole row is the switch, so TalkBack reads its name and state together.
 @Composable
-private fun RowIcon(@DrawableRes icon: Int) {
-    val sun = icon == R.drawable.ic_church
-    val tint = if (sun) SelahTheme.colors.sunGold else MaterialTheme.colorScheme.primary
+internal fun SwitchRow(@DrawableRes icon: Int, @StringRes label: Int, on: Boolean, onChange: (Boolean) -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .toggleable(value = on, role = Role.Switch, onValueChange = onChange)
+            .heightIn(min = Dimens.buttonHeight)
+            .padding(horizontal = Dimens.grid * 2, vertical = Dimens.grid),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Dimens.listGap),
+    ) {
+        RowIcon(icon, primary, primary.copy(alpha = 0.12f))
+        Text(
+            text = stringResource(label),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(
+            checked = on,
+            onCheckedChange = null,
+            thumbContent = if (on) {
+                { Icon(painterResource(R.drawable.ic_check), null, Modifier.size(SwitchDefaults.IconSize)) }
+            } else {
+                null
+            },
+            colors = SwitchDefaults.colors(checkedIconColor = primary),
+        )
+    }
+}
+
+@Composable
+private fun RowIcon(@DrawableRes icon: Int, tint: Color, circle: Color) {
     Box(
         Modifier
             .size(Dimens.rowIcon)
-            .background(tint.copy(alpha = if (sun) 0.28f else 0.12f), CircleShape),
+            .background(circle, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(painterResource(icon), contentDescription = null, tint = tint, modifier = Modifier.size(Dimens.iconSmall))
@@ -194,7 +275,7 @@ private fun RowIcon(@DrawableRes icon: Int) {
 }
 
 @Composable
-private fun Hairline() {
+internal fun Hairline() {
     HorizontalDivider(
         Modifier.padding(start = Dimens.grid * 2 + Dimens.rowIcon + Dimens.listGap),
         color = MaterialTheme.colorScheme.outlineVariant,
