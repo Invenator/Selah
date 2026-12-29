@@ -8,10 +8,10 @@ Update this file in the same pull request whenever a stage starts, finishes or m
 
 **Before the Pastor sees it (Dec 28-29)**
 
-1. **iPhone Today screen** (Greatness). The iPhone app on `main` still shows only the greeting.
+1. **iPhone Today screen** (Greatness). Built and checked in the simulator. Still to do: try it on a real iPhone.
 2. **Android Past, Settings and Share** (David). Built and in review. Merge #48, then #49, then #50. The iPhone will share the same way, so Greatness checks the Share change in the `ui-flows` spec in #48.
-3. **Choose the day the demo shows** (both). No devotional is stored after Dec 24, so an app on the real date has nothing for Dec 29. Android test builds are fixed to Dec 18; release builds use the real date.
-4. **Install on real phones** (both). The Android app file comes from David's laptop. iPhones are set up from Xcode with the test ID `org.godsembassy.selah.dev`, which the iPhone app does not use yet.
+3. **Show Dec 24 in the demo** (both). Chosen by Greatness: it is the newest devotional stored in the app. iPhone test builds are fixed to it; Android's still show Dec 18 until its test date is changed. Release builds use the real date, so on Dec 29 they show "Today's devotional isn't here yet".
+4. **Install on real phones** (both). The Android app file comes from David's laptop. iPhones are set up from Xcode with the test ID `org.godsembassy.selah.dev`.
 
 The demo needs no server or alerts. It reads the devotionals stored inside the app.
 
@@ -29,6 +29,7 @@ The demo needs no server or alerts. It reads the devotionals stored inside the a
 - Morning Light chosen by the Pastor ([decision 0005](decisions/0005-theme-morning-light.md)). Mockups and design sheet are in `design/`.
 - Shared core: devotionals saved on the phone, opened at local midnight, settings, alert times, sync and share text (#44).
 - Android Today screen, tried on a real phone (#46).
+- iPhone Today screen, tried in the simulator.
 - Devotionals: 33 with a date (Nov 2 to Dec 24, with gaps) and 5 undated ones that are never shown ([decision 0012](decisions/0012-november-december-devotionals.md)). Five are also stored inside the app: Dec 18 and 21 to 24.
 - Specs for the server, alerts and saving ahead (`openspec/changes/`).
 - AWS, Neon and Firebase accounts ([decision 0010](decisions/0010-accounts.md)).
@@ -47,7 +48,7 @@ The demo needs no server or alerts. It reads the devotionals stored inside the a
 | 3. Design lock | Dec 27 | Morning Light. Both apps build from `design/themes/morning-light.md` | Done |
 | 4. Devotional files | Dec 27-28 | The Pastor's devotionals as `.md` files | Done for everything received. Nothing yet after Dec 24 |
 | 5. Shared core | Dec 27-28 | Saving on the phone, midnight opening, settings, sync | Done |
-| 6. Sandbox app | Dec 28-29 | Today screen on both phones, offline. More screens if time allows | Android Today done, three more parts in review. iPhone Today not on `main` yet |
+| 6. Sandbox app | Dec 28-29 | Today screen on both phones, offline. More screens if time allows | Today done on both; iPhone still to be tried on a real phone. Three more Android parts in review |
 | 7. Show the Pastor | Dec 29, evening | Android app file for anyone; up to 3 iPhones set up from Xcode | Not started |
 | 8. Server | Dec 30-31 | Neon tables, import tool, API on AWS Lambda | Not started; specs and accounts ready |
 | 9. Alerts and remaining screens | Dec 30 - Jan 5 | 5:30 AM alert, personal reminder, the other iPhone screens | Not started |
@@ -59,10 +60,10 @@ After the beta: the church's Apple and Google accounts, then a public App Store 
 
 | Risk | What to do |
 | --- | --- |
-| The iPhone Today screen is not ready for the demo | Show Android, and the iPhone design from the mockups |
+| The iPhone app can't be installed on a real iPhone in time | Show it in the simulator, next to Android |
 | Server work is squeezed into two days after the demo | The demo uses devotionals stored in the app. If the API is not live by Dec 31, revisit the beta date |
 | AWS not ready to deploy to | Account set up on Dec 28 ([decision 0010](decisions/0010-accounts.md)). The access used for deploying is still to be created |
 | No Apple account until the church enrols | Sandbox builds from Xcode, renewed every 7 days |
-| No devotionals after Dec 24 (risk N16) | Choose the demo day now. Agree with the Pastor how far ahead he sends |
+| No devotionals after Dec 24 (risk N16) | The demo shows Dec 24. Agree with the Pastor how far ahead he sends |
 
 The full list is in [RISKS.md](RISKS.md).
