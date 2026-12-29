@@ -2,7 +2,7 @@
 
 Selah is a daily devotional app (sample branding: "God's Embassy | Daily Devotional"). A mobile app for iOS and Android that puts the pastor's daily devotionals in one place. Native screens (SwiftUI, Jetpack Compose) over one shared Rust core.
 
-Status: pre-beta (2026-12-27). The shared Rust core (`crates/core`), starter iOS and Android apps and CI exist. The API, database, import tool and alerts are being built. Targets: a sandbox app for the Pastor on 2026-12-28 and the private beta on 2027-01-08.
+Status: pre-beta (2026-12-28). The shared Rust core (`crates/core`), the Android Today screen, a starter iOS app and CI exist. The database, import tool, API and alerts come after the demo. Targets: a sandbox app shown to the Pastor on the evening of 2026-12-29 and the private beta on 2027-01-08. What to work on next: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 Architecture and rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Decisions: [docs/decisions/](docs/decisions/).
 
@@ -145,6 +145,7 @@ Its README has the filing rules. Take the idea, not the artwork: never reuse ano
 - Changes to `CLAUDE.md`, `.claude/rules/` or skills get their own pull request.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(core): add today's devotional lookup`. A commit-message check in CI is planned ([decision 0002](docs/decisions/0002-commit-lint-tool.md)); until it exists, follow the format by hand.
 - A new dependency needs a one-line reason in the pull request.
+- Every pull request lists its decisions: what, why, what was turned down and who decided. Lasting ones also get a note in [docs/decisions/](docs/decisions/) ([decision 0011](docs/decisions/0011-log-decisions.md)).
 - Planning: OpenSpec. Run `/opsx:propose`, then `/opsx:apply`, then `/opsx:archive`. Two-line fixes skip the proposal.
 
 ## Repo layout

@@ -12,7 +12,7 @@ Android beta testers SHALL get the app file, or Play internal testing once a Pla
 ## ADDED Requirements
 
 ### Requirement: Sandbox app
-A sandbox app SHALL be ready on 2026-12-28 for the Pastor and the church's IT team. It SHALL use the test ID `org.godsembassy.selah.dev`. It MAY carry devotionals inside the app as a backup, and those SHALL be removed once the server is live.
+A sandbox app SHALL be ready by the evening of 2026-12-29 for the Pastor and the church's IT team. It SHALL use the test ID `org.godsembassy.selah.dev`. It MAY carry devotionals inside the app as a backup, and those SHALL be removed once the server is live.
 
 #### Scenario: Server not ready
 - **WHEN** the sandbox app is shown and the server is not live
