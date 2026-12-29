@@ -11,7 +11,10 @@ import uniffi.selah_core.Settings
 
 // Android runs this at the reminder's time, even when the app is closed.
 class ReminderReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) = withSettings(context) { settings ->
+    override fun onReceive(context: Context, intent: Intent) = withSettings(
+        context,
+        onFailure = { Reminder.tryAgainSoon(context) },
+    ) { settings ->
         if (settings.reminder) Alerts.show(context, AlertKind.Reminder)
         Reminder.update(context, settings)
     }
@@ -27,13 +30,18 @@ class AlertsResetReceiver : BroadcastReceiver() {
 }
 
 // Reading storage isn't allowed on the main thread, so this asks Android to wait for another one.
-private fun BroadcastReceiver.withSettings(context: Context, work: (Settings) -> Unit) {
+private fun BroadcastReceiver.withSettings(
+    context: Context,
+    onFailure: () -> Unit = {},
+    work: (Settings) -> Unit,
+) {
     val waiting = goAsync()
     thread {
         try {
             work(SelahLibrary.get(context).settings())
         } catch (e: CoreException) {
             Log.w("Selah", "Couldn't read the settings for an alert", e)
+            onFailure()
         } finally {
             waiting.finish()
         }

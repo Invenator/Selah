@@ -23,7 +23,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.lifecycleScope
 import java.time.LocalTime
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import org.godsembassy.selah.alerts.AlertKind
 import org.godsembassy.selah.alerts.Alerts
 import org.godsembassy.selah.alerts.AlertsViewModel
@@ -51,14 +54,18 @@ class MainActivity : ComponentActivity() {
     private var alertTaps by mutableIntStateOf(0)
 
     // Android's own question. After two refusals it stops showing and answers no by itself.
-    private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-        val allowed = turnOnWanted()
-        // After the welcome, a no just leads to Today. Settings explains it if they ask again.
-        if (welcoming()) finishWelcome() else if (!allowed) alerts.setRefused(true)
+    private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        val turnedOn = turnOnWanted()
+        lifecycleScope.launch {
+            // Android may have closed the app behind its question, so the settings can still be loading.
+            val saved = settings.state.first { it.loaded }
+            // After the welcome, a no just leads to Today. Settings explains it if they ask again.
+            if (saved.welcoming) finishWelcome() else if (!turnedOn && !allowed) alerts.setRefused(true)
+        }
     }
 
     private val alertActions = AlertActions(
-        onSwitch = ::switchAlert,
+        onSwitch = { kind, on -> switchAlert(kind, on) },
         onPickTime = { time ->
             alerts.setChoosingTime(false)
             changeAlerts {
@@ -84,9 +91,8 @@ class MainActivity : ComponentActivity() {
             SelahTheme(darkTheme = dark) {
                 // Waits for the settings, so the welcome never flashes by and the page never opens
                 // at the wrong text size. If they can't be read, nothing stops the reading.
-                val welcoming = saved.settings?.welcomed == false
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
-                if (saved.loaded && !welcoming) SelahApp(
+                if (saved.loaded && !saved.welcoming) SelahApp(
                     today = state,
                     past = past.state.collectAsState().value,
                     reader = reader.state.collectAsState().value,
@@ -103,11 +109,14 @@ class MainActivity : ComponentActivity() {
                     alertActions = alertActions,
                 )
                 // Fades away over the app. It never fades in, so opening Selah stays quick.
-                AnimatedVisibility(welcoming, enter = EnterTransition.None, exit = fadeOut()) {
+                AnimatedVisibility(saved.welcoming, enter = EnterTransition.None, exit = fadeOut()) {
                     FirstOpenScreen(
                         partOfDay = partOfDay(LocalTime.now().hour),
                         explainsAlerts = alerts.state.collectAsState().value.mustAsk,
-                        onAllowAlerts = { switchAlert(AlertKind.Daily, on = true) },
+                        onAllowAlerts = {
+                            // No question comes if they were just allowed in the phone's settings.
+                            if (!switchAlert(AlertKind.Daily, on = true)) finishWelcome()
+                        },
                         onDone = ::finishWelcome,
                     )
                 }
@@ -129,14 +138,17 @@ class MainActivity : ComponentActivity() {
     // Only an alert opens the app this way while it is already running.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        alerts.setChoosingTime(false)
         alertTaps++
     }
 
-    private fun welcoming() = settings.state.value.settings?.welcomed == false
+    private fun finishWelcome() {
+        settings.endWelcome()
+        changeAlerts { copy(welcomed = true) }
+    }
 
-    private fun finishWelcome() = changeAlerts { copy(welcomed = true) }
-
-    private fun switchAlert(kind: AlertKind, on: Boolean) {
+    // True when Android is now asking, and its answer is still to come.
+    private fun switchAlert(kind: AlertKind, on: Boolean): Boolean {
         if (!on) {
             alerts.forgetWanted()
             changeAlerts {
@@ -145,12 +157,13 @@ class MainActivity : ComponentActivity() {
                     AlertKind.Reminder -> copy(reminder = false)
                 }
             }
-            return
+            return false
         }
         alerts.want(kind)
-        if (turnOnWanted()) return
+        if (turnOnWanted()) return false
         val permission = Alerts.permission
         if (permission != null) askPermission.launch(permission) else alerts.setRefused(true)
+        return permission != null
     }
 
     // Turns on the switch that was waiting, if Android now allows it.

@@ -1,8 +1,11 @@
 package org.godsembassy.selah.alerts
 
 import android.app.Application
+import android.content.Context
 import android.util.Log
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,7 +26,7 @@ data class AlertsUiState(
     val choosingTime: Boolean = false,
 )
 
-// A switch someone turned on. `firstTime` means Selah couldn't show any alert before that.
+// A switch someone turned on. `firstTime` means they had never allowed Selah's alerts before.
 data class Wanted(val kind: AlertKind, val firstTime: Boolean)
 
 // The daily alert is saved as on before Android has been asked, so that allowing alerts starts it.
@@ -31,11 +34,19 @@ data class Wanted(val kind: AlertKind, val firstTime: Boolean)
 fun Settings.onlyAsked(): Settings = copy(dailyAlert = false, reminder = false)
 
 // What Android allows, and the switch that is waiting for its answer.
-class AlertsViewModel(app: Application) : AndroidViewModel(app) {
+class AlertsViewModel(app: Application, private val kept: SavedStateHandle) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(AlertsUiState())
     val state: StateFlow<AlertsUiState> = _state.asStateFlow()
 
-    private var wanted: Wanted? = null
+    // Kept even if Android closes the app while its question or its settings are open.
+    private var wanted: Wanted?
+        get() = kept.get<String>("wanted")?.let { Wanted(AlertKind.valueOf(it), kept["firstTime"] ?: false) }
+        set(value) {
+            kept["wanted"] = value?.kind?.name
+            kept["firstTime"] = value?.firstTime
+        }
+
+    private val notes = app.getSharedPreferences("alerts", Context.MODE_PRIVATE)
 
     // One at a time, so the last change made is the one the phone keeps.
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -51,6 +62,7 @@ class AlertsViewModel(app: Application) : AndroidViewModel(app) {
                 onTime = Reminder.onTime(app),
             )
         }
+        if (Alerts.allowed(app)) notes.edit { putBoolean(ALLOWED_BEFORE, true) }
         viewModelScope.launch(storage) {
             try {
                 val settings = SelahLibrary.get(app).settings()
@@ -63,7 +75,7 @@ class AlertsViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun want(kind: AlertKind) {
-        wanted = Wanted(kind, firstTime = !Alerts.allowed(getApplication()))
+        wanted = Wanted(kind, firstTime = !notes.getBoolean(ALLOWED_BEFORE, false))
     }
 
     // The waiting switch, once Android allows it. It keeps waiting if someone has gone to the
@@ -82,4 +94,8 @@ class AlertsViewModel(app: Application) : AndroidViewModel(app) {
     fun setRefused(refused: Boolean) = _state.update { it.copy(refused = refused) }
 
     fun setChoosingTime(choosing: Boolean) = _state.update { it.copy(choosingTime = choosing) }
+
+    private companion object {
+        const val ALLOWED_BEFORE = "allowed-before"
+    }
 }

@@ -17,7 +17,13 @@ import uniffi.selah_core.DevotionalLibraryInterface
 import uniffi.selah_core.Settings
 
 // `loaded` with no settings means they couldn't be read, so pages use the usual look.
-data class SettingsUiState(val settings: Settings? = null, val loaded: Boolean = false)
+data class SettingsUiState(
+    val settings: Settings? = null,
+    val loaded: Boolean = false,
+    val welcomeEnded: Boolean = false, // so it stays away even when saving that fails
+) {
+    val welcoming get() = settings?.welcomed == false && !welcomeEnded
+}
 
 // The one copy of the settings that the theme and every page share, so a change shows everywhere at once.
 class SettingsViewModel(app: Application) : AndroidViewModel(app) {
@@ -33,12 +39,17 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         if (_state.value.settings == null) viewModelScope.launch(storage) { read() }
     }
 
+    fun endWelcome() = _state.update { it.copy(welcomeEnded = true) }
+
     // Shows the change straight away, then saves it and runs `onSaved`.
     fun change(edit: Settings.() -> Settings, onSaved: () -> Unit = {}) {
+        // A change can come before the settings are read, when Android has just restarted the app.
+        val shown = _state.value.settings != null
         _state.update { it.copy(settings = it.settings?.edit()) }
         viewModelScope.launch(storage) {
             try {
                 saveChange(SelahLibrary.get(getApplication()), edit)
+                if (!shown) read()
                 onSaved()
             } catch (e: CoreException) {
                 Log.w("Selah", "Couldn't save the settings", e)
@@ -54,7 +65,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             Log.w("Selah", "Couldn't read the settings", e)
             null
         }
-        _state.value = SettingsUiState(settings, loaded = true)
+        _state.update { it.copy(settings = settings, loaded = true) }
     }
 }
 

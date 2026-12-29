@@ -1,6 +1,7 @@
 package org.godsembassy.selah.alerts
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import androidx.core.content.edit
 import com.google.firebase.FirebaseApp
@@ -18,23 +19,57 @@ import uniffi.selah_core.alertTopic
 // The 5:30 AM alert. Selah's server sends it through Firebase to a topic, a kind of mailing list,
 // and there is one topic for each time zone. The phone only joins or leaves.
 object DailyAlert {
-    // Safe to call often: it only talks to Firebase when the topic should change. Offline is fine
-    // too, because Firebase keeps trying.
+    // The last request for each topic that Firebase hasn't answered yet: true to join, false to leave.
+    private val asking = mutableMapOf<String, Boolean>()
+
+    // Safe to call often: it only talks to Firebase when something should change. A request that
+    // failed is made again the next time this runs.
     @Synchronized
     fun update(context: Context, settings: Settings) {
         // A build without Firebase's settings file has nothing to join.
         if (FirebaseApp.getApps(context).isEmpty()) return
         val saved = saved(context)
-        val joined = saved.getString(TOPIC, null)
         // Leaving when alerts can't show matters: Firebase slows messages that show nothing.
         val wanted = alertTopic(ZoneId.systemDefault().id)
             .takeIf { settings.dailyAlert && Alerts.allowed(context, AlertKind.Daily) }
-        if (joined == wanted) return
+        // An old time zone's topic would bring its alert at that zone's 5:30 AM.
+        saved.maybeIn().filter { it != wanted }.forEach { ask(context, it, join = false) }
+        if (wanted != null && saved.getString(TOPIC, null) != wanted) ask(context, wanted, join = true)
+    }
+
+    private fun ask(context: Context, topic: String, join: Boolean) {
+        if (asking[topic] == join) return
+        asking[topic] = join
+        val saved = saved(context)
+        // Noted before the answer, in case the app closes first.
+        saved.edit {
+            if (join) putStringSet(MAYBE_IN, saved.maybeIn() + topic)
+            else if (saved.getString(TOPIC, null) == topic) remove(TOPIC)
+        }
         val firebase = FirebaseMessaging.getInstance()
-        if (joined != null) firebase.unsubscribeFromTopic(joined)
-        if (wanted != null) firebase.subscribeToTopic(wanted)
-        saved.edit { putString(TOPIC, wanted) }
-        Log.i("Selah", "Daily alert topic: ${wanted ?: "none"}")
+        val request = if (join) firebase.subscribeToTopic(topic) else firebase.unsubscribeFromTopic(topic)
+        request.addOnCompleteListener(Runnable::run) { answered(context, topic, join, it.exception) }
+    }
+
+    @Synchronized
+    private fun answered(context: Context, topic: String, join: Boolean, problem: Exception?) {
+        if (asking[topic] == join) asking.remove(topic)
+        val action = if (join) "join" else "leave"
+        if (problem != null) {
+            Log.w("Selah", "Daily alert topic: couldn't $action $topic", problem)
+            return
+        }
+        val saved = saved(context)
+        saved.edit {
+            if (join) {
+                putString(TOPIC, topic)
+                putStringSet(MAYBE_IN, saved.maybeIn() + topic)
+            } else {
+                putStringSet(MAYBE_IN, saved.maybeIn() - topic)
+                if (saved.getString(TOPIC, null) == topic) remove(TOPIC)
+            }
+        }
+        Log.i("Selah", "Daily alert topic: $action $topic")
     }
 
     // Firebase gives a phone a new id after a restore or a reinstall, and topics don't move with it.
@@ -45,7 +80,9 @@ object DailyAlert {
         saved.edit {
             putString(ID, id)
             remove(TOPIC)
+            remove(MAYBE_IN)
         }
+        asking.clear()
         update(context, SelahLibrary.get(context).settings())
     }
 
@@ -57,7 +94,10 @@ object DailyAlert {
     // Notes about this phone's place at Firebase, not app data, so they stay out of the core.
     private fun saved(context: Context) = context.getSharedPreferences("daily-alert", Context.MODE_PRIVATE)
 
-    private const val TOPIC = "topic"
+    private fun SharedPreferences.maybeIn(): Set<String> = getStringSet(MAYBE_IN, null).orEmpty()
+
+    private const val TOPIC = "topic"       // the one Firebase says this phone is in
+    private const val MAYBE_IN = "maybe-in" // every one it could still be in
     private const val ID = "firebase-id"
 }
 
