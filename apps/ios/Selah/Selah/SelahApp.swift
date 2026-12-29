@@ -13,12 +13,6 @@ struct SelahApp: App {
         WindowGroup {
             RootView(today: today, past: past, settings: settings, alerts: alerts)
                 .onChange(of: settings.settings?.appearance) { _, chosen in chosen?.apply() }
-                .onChange(of: settings.settings?.dailyAlert) {
-                    Task {
-                        await settings.saved()
-                        alerts.refresh()
-                    }
-                }
                 .task { refresh() }
                 .onChange(of: scenePhase) {
                     if scenePhase == .active { refresh() }

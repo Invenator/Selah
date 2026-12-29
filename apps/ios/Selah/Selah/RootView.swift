@@ -54,7 +54,8 @@ struct RootView: View {
                     alertsAllowed: alerts.allowed,
                     alertsRefused: alerts.refused,
                     onOpenText: { sheet = .text },
-                    onDailyAlert: setDailyAlert
+                    onAlert: switchAlert,
+                    onReminderTime: { time in changeAlerts { $0.reminderTime = time } }
                 )
             }
             .tabItem { Label("Settings", image: tab == .settings ? .settingsTabChosen : .settingsTab) }
@@ -86,11 +87,21 @@ struct RootView: View {
         ReaderScreen(date: date, textSize: settings.textSize, onOpenText: openText, onShare: share)
     }
 
-    // Turning it on needs permission first. Without it the switch stays off.
-    private func setDailyAlert(_ on: Bool) {
+    // Turning one on needs permission first. Without it the switch stays off.
+    private func switchAlert(_ kind: AlertKind, _ on: Bool) {
         Task {
+            let hadPermission = alerts.allowed
             if on, await !alerts.askPermission() { return }
-            settings.change { $0.dailyAlert = on }
+            changeAlerts { $0.turn(kind, on: on, hadPermission: hadPermission) }
+        }
+    }
+
+    // The alerts are worked out from what is saved, so save first.
+    private func changeAlerts(_ edit: @escaping @Sendable (inout Settings) -> Void) {
+        settings.change(edit)
+        Task {
+            await settings.saved()
+            alerts.refresh()
         }
     }
 

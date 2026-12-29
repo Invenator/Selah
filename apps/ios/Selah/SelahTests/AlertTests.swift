@@ -64,3 +64,53 @@ struct AlertTests {
         #expect(content.body == "Take a few quiet minutes with God.")
     }
 }
+
+struct ReminderTests {
+    private func settings(daily: Bool = true, reminder: Bool = false) throws -> Settings {
+        var settings = try library().settings()
+        (settings.dailyAlert, settings.reminder) = (daily, reminder)
+        return settings
+    }
+
+    @Test func comesEveryDayAtTheChosenTime() throws {
+        let request = Reminder.request(hour: 20, minute: 5)
+        let trigger = try #require(request.trigger as? UNCalendarNotificationTrigger)
+        #expect(trigger.repeats)
+        #expect([trigger.dateComponents.hour, trigger.dateComponents.minute] == [20, 5])
+        #expect(trigger.dateComponents.timeZone == nil)
+        #expect(!DailyAlert.isDaily(request.identifier))
+    }
+
+    @Test func startsOffAtHalfPastSix() throws {
+        let fresh = try library().settings()
+        #expect(!fresh.reminder)
+        #expect([fresh.reminderHour, fresh.reminderMinute] == [6, 30])
+    }
+
+    @Test func theFirstSwitchAllowedIsTheOnlyOneOn() throws {
+        var one = try settings()
+        one.turn(.reminder, on: true, hadPermission: false)
+        #expect(one.reminder && !one.dailyAlert)
+        var other = try settings()
+        other.turn(.daily, on: true, hadPermission: false)
+        #expect(other.dailyAlert && !other.reminder)
+    }
+
+    @Test func eachSwitchLeavesTheOtherAlone() throws {
+        var both = try settings()
+        both.turn(.reminder, on: true, hadPermission: true)
+        #expect(both.dailyAlert && both.reminder)
+        both.turn(.daily, on: false, hadPermission: true)
+        #expect(!both.dailyAlert && both.reminder)
+    }
+
+    @Test(arguments: [(UInt8(0), UInt8(0)), (6, 30), (12, 0), (23, 59)])
+    func theWheelKeepsTheTime(hour: UInt8, minute: UInt8) throws {
+        var settings = try settings()
+        (settings.reminderHour, settings.reminderMinute) = (hour, minute)
+        let shown = settings.reminderTime
+        (settings.reminderHour, settings.reminderMinute) = (1, 1)
+        settings.reminderTime = shown
+        #expect([settings.reminderHour, settings.reminderMinute] == [hour, minute])
+    }
+}
