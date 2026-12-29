@@ -51,6 +51,12 @@ fun TabBar(chosen: Tab, onChoose: (Tab) -> Unit, modifier: Modifier = Modifier) 
             chosen = chosen == Tab.Past,
             onClick = { onChoose(Tab.Past) },
         )
+        TabItem(
+            label = R.string.tab_settings,
+            icon = if (chosen == Tab.Settings) R.drawable.ic_settings_chosen else R.drawable.ic_settings,
+            chosen = chosen == Tab.Settings,
+            onClick = { onChoose(Tab.Settings) },
+        )
     }
 }
 

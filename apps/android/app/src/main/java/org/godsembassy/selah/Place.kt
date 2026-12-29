@@ -2,7 +2,7 @@ package org.godsembassy.selah
 
 import androidx.compose.runtime.saveable.listSaver
 
-enum class Tab { Today, Past }
+enum class Tab { Today, Past, Settings }
 
 // Where the user is: the chosen tab, and the date open in the Reader on top of each tab, if any.
 data class Place(
@@ -10,10 +10,18 @@ data class Place(
     val todayReading: String? = null,
     val pastReading: String? = null,
 ) {
-    val reading: String? get() = if (tab == Tab.Today) todayReading else pastReading
+    val reading: String?
+        get() = when (tab) {
+            Tab.Today -> todayReading
+            Tab.Past -> pastReading
+            Tab.Settings -> null
+        }
 
-    fun read(date: String?): Place =
-        if (tab == Tab.Today) copy(todayReading = date) else copy(pastReading = date)
+    fun read(date: String?): Place = when (tab) {
+        Tab.Today -> copy(todayReading = date)
+        Tab.Past -> copy(pastReading = date)
+        Tab.Settings -> this // nothing opens from Settings
+    }
 
     // Choosing the tab you're already on closes its Reader.
     fun choose(next: Tab): Place = if (next == tab) read(null) else copy(tab = next)

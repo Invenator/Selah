@@ -26,7 +26,6 @@ sealed interface ReaderUiState {
     data class Loading(override val date: String?) : ReaderUiState
     data class Ready(
         val devotional: Devotional,
-        val textSize: Int,
         val partOfDay: PartOfDay,
     ) : ReaderUiState {
         override val date get() = devotional.date
@@ -55,7 +54,7 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
         if (devotional == null) {
             ReaderUiState.Error(date)
         } else {
-            ReaderUiState.Ready(devotional, library.settings().textSize.toInt(), partOfDay(LocalTime.now().hour))
+            ReaderUiState.Ready(devotional, partOfDay(LocalTime.now().hour))
         }
     } catch (e: CoreException) {
         Log.w("Selah", "Couldn't open the devotional for $date", e)

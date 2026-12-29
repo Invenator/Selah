@@ -91,6 +91,14 @@ val BlessingStyle = TextStyle(  // 19 sp italic on Android
 // The five reading sizes for the text-size setting (sp). Default is 16.
 val ReadingSizes = listOf(14, 15, 16, 19, 22)
 
+// Used when the saved text size can't be read. Matches the core's default.
+const val DEFAULT_TEXT_SIZE = 2
+
+// The five letters on the text size buttons, drawn small to large.
+val SizeLetterStyles = listOf(14, 16, 19, 23, 28).map {
+    TextStyle(fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = it.sp, lineHeight = it.sp)
+}
+
 val AuthorStyle = TextStyle(    // Author under the blessing
     fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 24.sp,
 )

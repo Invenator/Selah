@@ -35,8 +35,8 @@ object Dimens {
     val sunMorningTop = 102.dp
     val sunMorningRight = 40.dp
     val sunMorningSize = 60.dp
-    val sunAfternoonTop = 28.dp
-    val sunAfternoonRight = 74.dp
+    val sunAfternoonTop = 56.dp    // lower than the mockup, to clear the buttons at the top
+    val sunAfternoonRight = 20.dp
     val sunAfternoonSize = 52.dp
     val sunEveningGap = 4.dp       // below the date
     val sunEveningRight = 118.dp
@@ -49,6 +49,7 @@ object Dimens {
     val topBarHeight = 64.dp       // below the status bar
     val tabPillWidth = 56.dp
     val tabPillHeight = 32.dp
+    val letterIcon = 20.dp         // "Aa"
     val barEdge = 8.dp             // icon buttons sit closer to the edge than text
     val titleShrinks = 44.dp       // scroll distance before the big title moves into the bar
 
@@ -64,6 +65,10 @@ object Dimens {
     val calendarRow = 52.dp
     val dayGlow = 4.dp             // soft gold ring around today
     val dayDot = 5.dp              // marks a day with a devotional
+
+    // Settings
+    val rowIcon = 32.dp
+    val choiceGap = 3.dp           // between connected buttons
 
     // Back gesture: the Reader shrinks and moves aside, showing the page behind it
     val backShift = 21.dp

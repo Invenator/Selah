@@ -13,10 +13,10 @@
 
 ## 2. Settings (second pull request)
 
-- [ ] 2.1 Share one settings holder across the app. Verify with a unit test that changing one value keeps the others.
-- [ ] 2.2 Build the text and appearance sheet, opened from Today and the Reader. Verify the page behind changes at once and the choice survives a restart.
-- [ ] 2.3 Add the Settings tab with text size, appearance and About. Verify against the mockup in light, dark and 200% font.
-- [ ] 2.4 Test on a phone, then run /repo-verify-change.
+- [x] 2.1 Share one settings holder across the app. Verify with a unit test that changing one value keeps the others.
+- [x] 2.2 Build the text and appearance sheet, opened from Today and the Reader. Verify the page behind changes at once and the choice survives a restart.
+- [x] 2.3 Add the Settings tab with text size, appearance and About. Verify against the mockup in light, dark and 200% font.
+- [x] 2.4 Test on a phone, then run /repo-verify-change.
 
 ## 3. Share (third pull request)
 
