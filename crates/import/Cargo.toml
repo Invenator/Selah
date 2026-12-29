@@ -1,0 +1,26 @@
+[package]
+name = "import"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The shared way to connect to Postgres.
+api = { path = "../api" }
+# Checks that a date is a real one.
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+# Reads the text inside a Word document.
+quick-xml = "0.43"
+selah-domain = { path = "../domain" }
+# Turns YAML into our types, and our types into JSON.
+serde = { version = "1", features = ["derive"] }
+# Reads the YAML at the top of each file. `serde_yaml`, the usual choice, is no longer maintained.
+serde-saphyr = { version = "3", default-features = false, features = ["deserialize"] }
+# Writes the JSON for the backup set.
+serde_json = "1"
+# Runs async code. tokio-postgres needs it.
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# Talks to Postgres.
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1"] }
+# Opens a Word document, which is a zip file.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

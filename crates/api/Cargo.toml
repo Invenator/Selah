@@ -16,6 +16,8 @@ deadpool-postgres = "0.15"
 lambda_http = { version = "1", default-features = false, features = ["apigw_http"] }
 # Runs the files in migrations/ in order, and remembers which ones a database already has.
 refinery = { version = "0.10", default-features = false, features = ["tokio-postgres"] }
+# Encrypts the connection to Neon. `aws_lc_rs` does the encryption, as in the phone core.
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
 selah-domain = { path = "../domain" }
 # Reads the request's parameters.
 serde = { version = "1", features = ["derive"] }
@@ -25,10 +27,14 @@ serde_json = "1"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
 # Talks to Postgres.
 tokio-postgres = { version = "0.7", features = ["with-chrono-0_4", "with-serde_json-1"] }
+# Lets tokio-postgres use rustls.
+tokio-postgres-rustls = { version = "0.14", default-features = false }
 # Records errors on the server, so callers never see the details.
 tracing = "0.1"
 # Prints what tracing records.
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
+# The public list of certificate authorities to trust, so Neon's certificate can be checked.
+webpki-roots = "1"
 
 [dev-dependencies]
 # Sends requests to the routes in tests, without opening a port.
