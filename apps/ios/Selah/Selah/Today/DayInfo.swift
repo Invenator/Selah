@@ -33,7 +33,11 @@ enum Day {
         #if DEBUG
         if let chosen = UserDefaults.standard.string(forKey: "today") { return chosen }
         #endif
-        return formatter("yyyy-MM-dd", .current).string(from: .now)
+        return text(.now, in: .current)
+    }
+
+    static func text(_ date: Date, in zone: TimeZone) -> String {
+        formatter("yyyy-MM-dd", zone).string(from: date)
     }
 
     static func before(_ day: String) -> String? {
@@ -41,7 +45,7 @@ enum Day {
     }
 
     static func moved(_ day: String, by days: Int) -> String? {
-        date(day).map { text($0.addingTimeInterval(Double(days) * 24 * 60 * 60)) }
+        date(day).map { text($0.addingTimeInterval(Double(days) * 24 * 60 * 60), in: .gmt) }
     }
 
     // "2026-12-24" becomes "Thursday, December 24".
@@ -81,10 +85,6 @@ enum Day {
 
     private static func date(_ day: String) -> Date? {
         formatter("yyyy-MM-dd", .gmt).date(from: day)
-    }
-
-    private static func text(_ date: Date) -> String {
-        formatter("yyyy-MM-dd", .gmt).string(from: date)
     }
 
     private static func written(_ day: String, as format: String) -> String {

@@ -34,6 +34,11 @@ final class SettingsModel {
         }
     }
 
+    // Waits until the latest change is saved.
+    func saved() async {
+        await saving?.value
+    }
+
     // Starts from what is saved now, so changing one setting never undoes another.
     nonisolated static func save(_ edit: (inout Settings) -> Void, in library: DevotionalLibraryProtocol) throws {
         var saved = try library.settings()
