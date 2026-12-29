@@ -56,7 +56,8 @@ fun WeekStrip(week: List<CalendarDay>, onPick: (LocalDate) -> Unit, modifier: Mo
                     .clip(MaterialTheme.shapes.medium)
                     // Today is already on the page, so only the other days open.
                     .pickable(day, enabled = day.canOpen && !day.isToday, onPick)
-                    .heightIn(min = Dimens.weekHeight),
+                    .heightIn(min = Dimens.weekHeight)
+                    .padding(vertical = Dimens.dayGlow), // room for the ring around today
                 verticalArrangement = Arrangement.spacedBy(Dimens.grid / 2, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
