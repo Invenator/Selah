@@ -12,12 +12,15 @@ enum SyncStatus: Sendable {
 @Observable
 final class SyncModel {
     private(set) var status: SyncStatus
+    // Goes up each time something arrives, so an open Reader knows to read its page again.
+    private(set) var arrivals = 0
 
     typealias Fetch = @Sendable (URL) async throws -> Int
 
     private let server: URL?
     private let fetch: Fetch
     private var running = false
+    private var askedAgain = false // while one was running
     private var lastWorked: ContinuousClock.Instant?
 
     init(server: URL? = SyncModel.address, fetch: @escaping Fetch = { try await SelahLibrary.shared.sync(from: $0) }) {
@@ -32,18 +35,36 @@ final class SyncModel {
     func run(byHand: Bool = false, onNew: @escaping @MainActor () async -> Void) {
         guard let server else { return }
         if byHand { status = .checking }
-        guard !running, byHand || Self.isDue(lastWorked: lastWorked, now: .now) else { return }
+        guard byHand || Self.isDue(lastWorked: lastWorked, now: .now) else { return }
+        if running {
+            askedAgain = true
+            return
+        }
         running = true
         Task {
-            do {
-                if try await fetch(server) > 0 { await onNew() }
-                lastWorked = .now
-                status = .done
-            } catch {
-                Self.log.error("Couldn't sync: \(error)")
-                status = .failed
-            }
+            var failed: Bool
+            repeat {
+                askedAgain = false
+                failed = await !check(server, onNew: onNew)
+                // A check that began before the phone slept or lost its signal says nothing about
+                // now, so when someone has asked since, ask the server once more.
+            } while failed && askedAgain
+            status = failed ? .failed : .done
             running = false
+        }
+    }
+
+    private func check(_ server: URL, onNew: @MainActor () async -> Void) async -> Bool {
+        do {
+            if try await fetch(server) > 0 {
+                arrivals += 1
+                await onNew()
+            }
+            lastWorked = .now
+            return true
+        } catch {
+            Self.log.error("Couldn't sync: \(error)")
+            return false
         }
     }
 

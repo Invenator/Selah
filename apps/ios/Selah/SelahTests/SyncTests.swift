@@ -49,6 +49,23 @@ struct SyncTests {
         #expect(await calls.count == 2)
     }
 
+    // As when the app is left and reopened: the old check fails, but the connection is back.
+    @Test func asksOnceMoreWhenAskedDuringACheckThatFails() async throws {
+        let calls = Calls()
+        let sync = SyncModel(server: server) { _ in
+            let call = await calls.next()
+            try await Task.sleep(for: .milliseconds(50))
+            if call == 1 { throw URLError(.networkConnectionLost) }
+            return 1
+        }
+        sync.run {}
+        while await calls.count == 0 { try await Task.sleep(for: .milliseconds(5)) }
+        sync.run {}
+        try await finish(sync, until: .done)
+        #expect(await calls.count == 2)
+        #expect(sync.arrivals == 1)
+    }
+
     @Test func withoutAnAddressItNeverAsks() async throws {
         let sync = SyncModel(server: nil) { _ in
             Issue.record("There is no server to ask")
