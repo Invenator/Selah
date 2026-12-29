@@ -1,10 +1,13 @@
 import SwiftUI
 
-// Reading and About. The reminder controls join when the alerts are built.
+// Reading, Alerts and About.
 struct SettingsScreen: View {
     // Nil when they couldn't be read, and then there is nothing to change.
     let settings: Settings?
+    let alertsAllowed: Bool
+    let alertsRefused: Bool
     let onOpenText: () -> Void
+    let onDailyAlert: (Bool) -> Void
 
     var body: some View {
         BarPage(title: "Settings") { edges in
@@ -27,6 +30,20 @@ struct SettingsScreen: View {
                             }
                         }
                     }
+                    SettingsGroup(title: "Alerts") {
+                        SwitchRow(
+                            label: "Daily alert",
+                            symbol: "bell",
+                            on: settings.dailyAlert && alertsAllowed,
+                            onChange: onDailyAlert
+                        )
+                    }
+                    Text("The daily alert tells you at 5:30 AM that today's devotional is ready.")
+                        .typeStyle(.note)
+                        .foregroundStyle(Palette.muted)
+                        .padding(.horizontal, 4)
+                        .padding(.top, 8)
+                    if alertsRefused { RefusedNote().padding(.top, 10) }
                 }
                 SettingsGroup(title: "About") {
                     SettingRow(label: "Church", value: "God's Embassy") {
@@ -112,6 +129,53 @@ private struct SettingRow<Picture: View>: View {
 
     private var valueText: some View {
         Text(value).typeStyle(.note).foregroundStyle(Palette.muted)
+    }
+}
+
+private struct SwitchRow: View {
+    let label: LocalizedStringKey
+    let symbol: String
+    let on: Bool
+    let onChange: (Bool) -> Void
+
+    var body: some View {
+        HStack(spacing: 14) {
+            RowIcon { Image(systemName: symbol) }.accessibilityHidden(true)
+            Toggle(isOn: Binding(get: { on }, set: onChange)) {
+                Text(label).typeStyle(.dayNumber).foregroundStyle(Palette.text)
+            }
+            .tint(Palette.accent)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .frame(minHeight: 56)
+    }
+}
+
+// Shown when someone turns an alert on but iOS isn't allowed to show it.
+private struct RefusedNote: View {
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Notifications are off for Selah, so this stays off. To turn it on, open iPhone Settings, then Selah, then Notifications.")
+                .typeStyle(.note)
+                .foregroundStyle(Palette.text)
+            Button {
+                if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+            } label: {
+                Text("Open Settings")
+                    .typeStyle(.label)
+                    .foregroundStyle(Palette.accent)
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.verseCard, in: .rect(cornerRadius: 20))
     }
 }
 
