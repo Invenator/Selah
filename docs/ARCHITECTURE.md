@@ -2,7 +2,7 @@
 
 Repo: https://github.com/Invenator/Selah
 
-Status: updated 2026-12-28. `crates/core`, the Today screen on Android and iPhone, and CI exist. `crates/domain`, `crates/import` and `crates/api` are planned for after the 2026-12-29 demo. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
+Status: updated 2026-12-28. `crates/core`, the Android screens (Today, Past, Settings, Share), the iPhone Today screen and CI exist. `crates/domain`, `crates/import` and `crates/api` are planned for after the 2026-12-29 demo. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
 
 ## Summary
 
