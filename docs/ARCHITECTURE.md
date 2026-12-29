@@ -2,7 +2,7 @@
 
 Repo: https://github.com/Invenator/Selah
 
-Status: updated 2026-12-28. `crates/core`, the Android Today screen, the iOS starter app and CI exist. `crates/domain`, `crates/import` and `crates/api` are planned for after the 2026-12-29 demo. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
+Status: updated 2026-12-28. `crates/core`, the screens on both phones (Today, Past, Settings, Share) and CI exist. `crates/domain`, `crates/import` and `crates/api` are planned for after the 2026-12-29 demo. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
 
 ## Summary
 
@@ -44,7 +44,7 @@ The Pastor's Google Docs --> content/devotionals/*.md --> crates/import --> Post
 crates/domain: shared types used by core, api and import
 ```
 
-Android shows today's devotional in the Morning Light theme. The iPhone app still shows only the greeting from `crates/core`. Phone storage and sync are built in the core. The API and database are not built yet, so the apps read the devotionals stored inside them.
+Both apps show today's devotional in the Morning Light theme. Phone storage and sync are built in the core. The API and database are not built yet, so the apps read the devotionals stored inside them.
 
 ## Repo layout
 
@@ -53,7 +53,7 @@ crates/domain    shared data types (core, API, import)     planned
 crates/core      phone logic, exposed to Swift and Kotlin  exists
 crates/api       Axum server for AWS Lambda, and the alert job   planned
 crates/import    checks the .md devotionals and loads Postgres    planned
-apps/ios         SwiftUI app                               exists (starter)
+apps/ios         SwiftUI app                               exists (Today)
 apps/android     Compose app                               exists (Today screen)
 openspec/        specs and change proposals                exists
 docs/            this file, RISKS.md, decisions/           exists
@@ -180,7 +180,7 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 | Dec 27-29 | Shared core, devotional files and the Today screens for the sandbox app |
 | Dec 29, evening | Shown to the Pastor |
 | Dec 30-31 | Database, import tool and API |
-| Dec 30 - Jan 7 | Alerts, remaining iPhone screens, polish |
+| Dec 30 - Jan 7 | Alerts, polish |
 | Jan 8 | Private beta |
 
 Stage-by-stage status is in [ROADMAP.md](ROADMAP.md).
