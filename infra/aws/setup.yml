@@ -83,7 +83,8 @@ Resources:
                 Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/selah-api/*
               - Effect: Allow
                 Action: cloudformation:DescribeStacks
-                Resource: !Ref AWS::StackId
+                # The deploy asks for this stack by name, so its full ID would not match.
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${AWS::StackName}/*
               - Effect: Allow
                 Action: [s3:GetObject, s3:PutObject]
                 Resource: !Sub ${Builds.Arn}/*

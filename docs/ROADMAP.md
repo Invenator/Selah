@@ -50,7 +50,7 @@ The demo needs no server or alerts. It reads the devotionals stored inside the a
 | 5. Shared core | Dec 27-28 | Saving on the phone, midnight opening, settings, sync | Done |
 | 6. Sandbox app | Dec 28-29 | Today screen on both phones, offline. More screens if time allows | Android done, except alerts. iPhone has the same screens, still to be tried on a real phone |
 | 7. Show the Pastor | Dec 29, evening | Android app file for anyone; up to 3 iPhones set up from Xcode | Not started |
-| 8. Server | Dec 30-31 | Neon tables, import tool, API on AWS Lambda | Started: tables and API on `main`, AWS deploy ready. Still to do: import tool, encrypted Neon connection |
+| 8. Server | Dec 30-31 | Neon tables, import tool, API on AWS Lambda | Started: tables, import tool, API and AWS deploy on `main`. Still to do: first live deploy, and loading the Neon sandbox branch |
 | 9. Alerts and remaining screens | Dec 30 - Jan 5 | 5:30 AM alert, personal reminder | Not started |
 | 10. Polish and beta | Jan 6-8 | Final builds; private beta on Jan 8 for Android testers. iPhone testing through TestFlight waits for the church's Apple account | Not started |
 

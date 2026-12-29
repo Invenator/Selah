@@ -52,7 +52,7 @@ Both apps show today's devotional in the Morning Light theme. Phone storage and 
 crates/domain    shared data types (core, API, import)     exists
 crates/core      phone logic, exposed to Swift and Kotlin  exists
 crates/api       Axum server for AWS Lambda, and the alert job   exists (server)
-crates/import    checks the .md devotionals and loads Postgres    planned
+crates/import    checks the .md devotionals and loads Postgres    exists
 apps/ios         SwiftUI app                               exists (Today)
 apps/android     Compose app                               exists (Today screen)
 infra/aws        AWS setup and deploy templates            exists

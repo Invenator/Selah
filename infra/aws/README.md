@@ -11,7 +11,7 @@ No address, key or account number goes in this repo. Reasons for all of this: [d
 
 ## Set up an AWS account
 
-1. In the AWS console, pick the region **US East (N. Virginia)** at the top right, and open **CloudFormation**.
+1. In the AWS console, pick the region **US East (N. Virginia)** at the top right, and open **CloudFormation**. The region matters: in any other one, the deploy is refused.
 2. Choose **Create stack > With new resources**, then **Upload a template file**, and pick `infra/aws/setup.yml`.
 3. Name the stack exactly `selah-setup`. Type the email for abuse alerts, and leave the other two boxes as they are.
 4. Keep choosing **Next**. Tick the box about IAM resources, then **Submit**. Wait for `CREATE_COMPLETE`.
