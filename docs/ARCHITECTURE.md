@@ -157,7 +157,7 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 ## Distribution
 
 - Sandbox (2026-12-29): Android testers install the app file directly. iPhone installs come from Xcode with a free Apple account, on up to 3 iPhones, and stop opening after 7 days. It uses the test ID `org.godsembassy.selah.dev`.
-- iPhone, once the church's Apple account exists: TestFlight. Up to 100 team members need no review. Church members outside the team need a short Apple review.
+- iPhone, once the church's Apple account exists: TestFlight. Up to 100 team members need no review. Church members outside the team need a short Apple review. Before the first upload, finish the app's privacy file (risk N19, [issue #75](https://github.com/Invenator/Selah/issues/75)).
 - Android beta: the app file, then Play internal testing once a Play account exists.
 - Public Android launch: a new personal account needs a closed test with at least 12 testers for 14 straight days, then about 7 days of review. Start that early.
 - Store accounts will belong to the church. Neon, AWS and Firebase start on personal accounts and are handed over ([decision 0010](decisions/0010-accounts.md)).
