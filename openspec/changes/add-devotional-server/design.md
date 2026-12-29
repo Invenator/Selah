@@ -20,8 +20,10 @@ Phones read offline and must hide devotionals that have not opened yet. The API 
 - **The import tool reads only our `.md` format.** Google Docs are converted before that and checked by a person.
 - **Import is one transaction per file set.** If one file is wrong, nothing is loaded.
 - **`updated_at` changes only when the content changes,** so re-running the import does not make phones download everything again.
+- **GitHub deploys the API to Lambda from templates in `infra/aws/`,** with short-lived AWS access and a cap on how many copies run. Reasons: decision 0017.
 
 ## Risks / Trade-offs
 
 - [Upcoming text can be read from the API] → Accepted for now (decision 0009).
 - [Neon sleeps when unused, so the first call can be slow] → Phones show saved devotionals first and sync in the background.
+- [The address is public, so anyone can call it] → A cap, an email warning and an off switch (decision 0017).

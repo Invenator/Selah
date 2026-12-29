@@ -44,17 +44,18 @@ The Pastor's Google Docs --> content/devotionals/*.md --> crates/import --> Post
 crates/domain: shared types used by core, api and import
 ```
 
-Both apps show today's devotional in the Morning Light theme. Phone storage and sync are built in the core. The API and database are not built yet, so the apps read the devotionals stored inside them.
+Both apps show today's devotional in the Morning Light theme. Phone storage and sync are built in the core. The API is built but not live yet, so the apps read the devotionals stored inside them.
 
 ## Repo layout
 
 ```
-crates/domain    shared data types (core, API, import)     planned
+crates/domain    shared data types (core, API, import)     exists
 crates/core      phone logic, exposed to Swift and Kotlin  exists
-crates/api       Axum server for AWS Lambda, and the alert job   planned
+crates/api       Axum server for AWS Lambda, and the alert job   exists (server)
 crates/import    checks the .md devotionals and loads Postgres    planned
 apps/ios         SwiftUI app                               exists (Today)
 apps/android     Compose app                               exists (Today screen)
+infra/aws        AWS setup and deploy templates            exists
 openspec/        specs and change proposals                exists
 docs/            this file, RISKS.md, decisions/           exists
 .claude/         shared settings, hooks and skills         exists

@@ -1,0 +1,69 @@
+# The API on AWS Lambda, with its public HTTPS address.
+# Deployed by .github/workflows/deploy-api.yml. Never edit the function in the AWS console.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Selah - the API that sends devotionals to phones
+
+Parameters:
+  BuildsBucket:
+    Type: String
+  BuildKey:
+    Type: String
+  RoleArn:
+    Type: String
+  DatabaseUrl:
+    Type: String
+    NoEcho: true
+  MaxCopies:
+    Type: String
+    Description: The most copies of the server that can run at once. Empty means the account's own limit
+
+Conditions:
+  HasCap: !Not [!Equals [!Ref MaxCopies, ""]]
+
+Resources:
+  Api:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: selah-api
+      Runtime: provided.al2023
+      Architectures: [arm64]
+      Handler: bootstrap
+      Code:
+        S3Bucket: !Ref BuildsBucket
+        S3Key: !Ref BuildKey
+      Role: !Ref RoleArn
+      MemorySize: 256
+      # Phones give up after 20 seconds.
+      Timeout: 15
+      ReservedConcurrentExecutions: !If [HasCap, !Ref MaxCopies, !Ref AWS::NoValue]
+      Environment:
+        Variables:
+          DATABASE_URL: !Ref DatabaseUrl
+
+  # Replacing this changes the address that phones use.
+  Address:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !Ref Api
+      AuthType: NONE
+
+  # AWS needs both permissions before anyone can open the address.
+  AllowAddress:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Api
+      Principal: "*"
+      Action: lambda:InvokeFunctionUrl
+      FunctionUrlAuthType: NONE
+
+  AllowInvokeFromAddress:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Api
+      Principal: "*"
+      Action: lambda:InvokeFunction
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  ApiUrl:
+    Value: !GetAtt Address.FunctionUrl
