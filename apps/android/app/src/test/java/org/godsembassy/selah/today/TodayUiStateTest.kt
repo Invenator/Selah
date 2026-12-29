@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import uniffi.selah_core.AlertTime
-import uniffi.selah_core.Appearance
 import uniffi.selah_core.Devotional
 import uniffi.selah_core.DevotionalLibraryInterface
 import uniffi.selah_core.KeyVerse
@@ -12,11 +11,6 @@ import uniffi.selah_core.Settings
 import uniffi.selah_core.Summary
 
 class TodayUiStateTest {
-    private val settings = Settings(
-        textSize = 2u, appearance = Appearance.SYSTEM, dailyAlert = true,
-        reminder = false, reminderHour = 6u, reminderMinute = 30u, welcomed = false,
-    )
-
     private fun devotional(date: String) = Devotional(
         date, "Title", "Series", "Author", KeyVerse("Joshua 1:1", "NKJV", "Text"),
         emptyList(), "Blessing", emptyList(), emptyList(),
@@ -24,7 +18,7 @@ class TodayUiStateTest {
 
     // Stands in for the Rust core, holding devotionals for the given dates.
     private inner class FakeLibrary(vararg val dates: String) : DevotionalLibraryInterface {
-        override fun settings() = settings
+        override fun settings(): Settings = error("unused")
         override fun today(today: String) = devotional(today, today)
         override fun devotional(date: String, today: String) =
             if (date in dates && date <= today) devotional(date) else null

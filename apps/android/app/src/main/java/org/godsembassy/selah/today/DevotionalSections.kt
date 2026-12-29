@@ -323,6 +323,14 @@ fun PageFooter(modifier: Modifier = Modifier) {
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(Dimens.grid * 4))
+        AppSignature()
+    }
+}
+
+// The app's name and tagline, at the bottom of Today and Settings.
+@Composable
+fun AppSignature(modifier: Modifier = Modifier) {
+    CenteredColumn(modifier) {
         Text(
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.titleLarge,

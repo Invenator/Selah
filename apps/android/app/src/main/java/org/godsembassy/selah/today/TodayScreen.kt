@@ -9,9 +9,12 @@ import org.godsembassy.selah.past.OpenedDays
 fun TodayScreen(
     state: TodayUiState,
     opened: OpenedDays?,
+    textSize: Int,
     onRetry: () -> Unit,
     onOpenDay: (String) -> Unit,
     onOpenCalendar: () -> Unit,
+    onOpenText: () -> Unit,
+    onOpenShare: () -> Unit,
     onReadPast: () -> Unit,
 ) {
     fun header(partOfDay: PartOfDay, date: String) = TodayHeader(
@@ -19,12 +22,15 @@ fun TodayScreen(
         week = opened ?: OpenedDays(LocalDate.parse(date)),
         onPickDay = { onOpenDay(it.toString()) },
         onOpenCalendar = onOpenCalendar,
+        onOpenText = onOpenText,
+        // Nothing to share until there is a devotional.
+        onOpenShare = onOpenShare.takeIf { state is TodayUiState.Ready },
     )
     when (state) {
         TodayUiState.Loading -> LoadingPage()
         is TodayUiState.Ready -> DevotionalPage(
             devotional = state.devotional,
-            textSize = state.settings.textSize.toInt(),
+            textSize = textSize,
             header = header(state.partOfDay, state.devotional.date),
         )
         is TodayUiState.Empty -> EmptyPage(

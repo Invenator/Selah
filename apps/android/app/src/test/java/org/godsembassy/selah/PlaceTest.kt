@@ -23,6 +23,14 @@ class PlaceTest {
     }
 
     @Test
+    fun settingsHasNoReaderAndGoesBackToToday() {
+        val settings = past.read("2026-12-22").choose(Tab.Settings)
+        assertNull(settings.reading)
+        assertEquals(Tab.Today, settings.back()?.tab)
+        assertEquals("2026-12-22", settings.choose(Tab.Past).reading)
+    }
+
+    @Test
     fun choosingTheSameTabClosesItsReader() {
         assertNull(past.read("2026-12-22").choose(Tab.Past).reading)
     }

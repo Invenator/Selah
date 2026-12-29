@@ -23,16 +23,24 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import org.godsembassy.selah.past.CalendarSheet
 import org.godsembassy.selah.past.PastScreen
 import org.godsembassy.selah.past.PastUiState
 import org.godsembassy.selah.reader.ReaderScreen
 import org.godsembassy.selah.reader.ReaderUiState
+import org.godsembassy.selah.settings.SettingsScreen
+import org.godsembassy.selah.settings.TextSheet
+import org.godsembassy.selah.share.ShareSheet
+import org.godsembassy.selah.share.ShareUiState
+import org.godsembassy.selah.share.openShareSheet
 import org.godsembassy.selah.today.TodayScreen
 import org.godsembassy.selah.today.TodayUiState
 import org.godsembassy.selah.ui.TabBar
+import org.godsembassy.selah.ui.theme.DEFAULT_TEXT_SIZE
 import org.godsembassy.selah.ui.theme.Dimens
+import uniffi.selah_core.Settings
 
 // The whole app: a page for the chosen tab, the Reader on top when a day is open, and the bottom bar.
 @OptIn(ExperimentalLayoutApi::class)
@@ -41,14 +49,19 @@ fun SelahApp(
     today: TodayUiState,
     past: PastUiState,
     reader: ReaderUiState,
+    settings: Settings?,
+    share: ShareUiState,
     onRetryToday: () -> Unit,
     onRetryPast: () -> Unit,
     onLoadReader: (String) -> Unit,
+    onPrepareShare: (String) -> Unit,
+    onChangeSettings: (Settings.() -> Settings) -> Unit,
 ) {
     var place by rememberSaveable(stateSaver = Place.Saver) { mutableStateOf(Place()) }
-    var calendarOpen by rememberSaveable { mutableStateOf(false) }
+    var sheet by rememberSaveable { mutableStateOf<Sheet?>(null) }
     var backSwipe by remember { mutableStateOf<BackEventCompat?>(null) }
     val pages = rememberSaveableStateHolder() // remembers each page's scroll place
+    val textSize = settings?.textSize?.toInt() ?: DEFAULT_TEXT_SIZE
     val opened = (past as? PastUiState.Ready)?.opened
 
     fun readerKey(date: String) = "${place.tab} $date"
@@ -57,8 +70,15 @@ fun SelahApp(
         place.reading?.let { if (next.tab == place.tab) pages.removeState(readerKey(it)) }
         place = next
     }
+    // Nothing to change until the settings have loaded.
+    fun openText() {
+        if (settings != null) sheet = Sheet.Text
+    }
+    fun openCalendar() {
+        if (opened != null) sheet = Sheet.Calendar
+    }
     fun openDay(date: String) {
-        calendarOpen = false
+        sheet = null
         // On Today, today's devotional is already the page itself.
         val alreadyShown = place.tab == Tab.Today && date == opened?.today?.toString()
         go(place.read(if (alreadyShown) null else date))
@@ -85,17 +105,21 @@ fun SelahApp(
                         Tab.Today -> TodayScreen(
                             state = today,
                             opened = opened,
+                            textSize = textSize,
                             onRetry = onRetryToday,
                             onOpenDay = ::openDay,
-                            onOpenCalendar = { calendarOpen = true },
+                            onOpenCalendar = ::openCalendar,
+                            onOpenText = ::openText,
+                            onOpenShare = { sheet = Sheet.Share },
                             onReadPast = { go(place.copy(tab = Tab.Past)) },
                         )
                         Tab.Past -> PastScreen(
                             state = past,
                             onRetry = onRetryPast,
                             onOpenDay = ::openDay,
-                            onOpenCalendar = { calendarOpen = true },
+                            onOpenCalendar = ::openCalendar,
                         )
+                        Tab.Settings -> SettingsScreen(settings, onOpenText = ::openText)
                     }
                 }
             }
@@ -105,11 +129,14 @@ fun SelahApp(
                     ReaderScreen(
                         date = reading,
                         state = reader,
+                        textSize = textSize,
                         backLabel = stringResource(
                             if (place.tab == Tab.Past) R.string.back_to_past else R.string.back_to_today,
                         ),
                         onBack = { place.back()?.let(::go) },
                         onRetry = { onLoadReader(reading) },
+                        onOpenText = ::openText,
+                        onOpenShare = { sheet = Sheet.Share },
                         modifier = Modifier.followBackSwipe(backSwipe),
                     )
                 }
@@ -117,10 +144,31 @@ fun SelahApp(
         }
         TabBar(place.tab, onChoose = { go(place.choose(it)) })
     }
-    if (calendarOpen && opened != null) {
-        CalendarSheet(opened, onPick = { openDay(it.toString()) }, onClose = { calendarOpen = false })
+    when (sheet) {
+        Sheet.Calendar -> if (opened != null) {
+            CalendarSheet(opened, onPick = { openDay(it.toString()) }, onClose = { sheet = null })
+        }
+        Sheet.Text -> if (settings != null) TextSheet(settings, onChangeSettings, onClose = { sheet = null })
+        Sheet.Share -> {
+            val context = LocalContext.current
+            // The open page's day: the Reader's, or today's.
+            val date = reading ?: (today as? TodayUiState.Ready)?.devotional?.date
+            if (date != null) {
+                LaunchedEffect(date) { onPrepareShare(date) }
+                ShareSheet(
+                    date = date,
+                    state = share,
+                    onShare = { sheet = null; openShareSheet(context, it) },
+                    onRetry = { onPrepareShare(date) },
+                    onClose = { sheet = null },
+                )
+            }
+        }
+        null -> Unit
     }
 }
+
+private enum class Sheet { Calendar, Text, Share }
 
 private fun Modifier.followBackSwipe(swipe: BackEventCompat?): Modifier {
     if (swipe == null) return this

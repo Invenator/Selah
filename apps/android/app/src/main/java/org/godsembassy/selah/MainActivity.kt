@@ -13,6 +13,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import org.godsembassy.selah.past.PastViewModel
 import org.godsembassy.selah.reader.ReaderViewModel
+import org.godsembassy.selah.settings.SettingsViewModel
+import org.godsembassy.selah.share.ShareViewModel
+import org.godsembassy.selah.today.TodayUiState
 import org.godsembassy.selah.today.TodayViewModel
 import org.godsembassy.selah.ui.theme.SelahTheme
 import org.godsembassy.selah.ui.theme.useDarkTheme
@@ -21,13 +24,16 @@ class MainActivity : ComponentActivity() {
     private val today: TodayViewModel by viewModels()
     private val past: PastViewModel by viewModels()
     private val reader: ReaderViewModel by viewModels()
+    private val share: ShareViewModel by viewModels()
+    private val settings: SettingsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             val state by today.state.collectAsState()
-            val dark = useDarkTheme(state.settings?.appearance, isSystemInDarkTheme())
+            val saved by settings.state.collectAsState()
+            val dark = useDarkTheme(saved.settings?.appearance, isSystemInDarkTheme())
             // Keeps the clock and battery icons readable when the app's look differs from the phone's.
             LaunchedEffect(dark) {
                 val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
@@ -35,13 +41,18 @@ class MainActivity : ComponentActivity() {
             }
             SelahTheme(darkTheme = dark) {
                 SelahApp(
-                    today = state,
+                    // Waits for the saved text size, so the page never opens at the wrong one.
+                    today = if (saved.loaded) state else TodayUiState.Loading,
                     past = past.state.collectAsState().value,
                     reader = reader.state.collectAsState().value,
                     // Both read the same storage, so once one works again the other should too.
-                    onRetryToday = { today.retry(); past.refresh() },
-                    onRetryPast = { past.retry(); today.refresh() },
+                    onRetryToday = { today.retry(); past.refresh(); settings.load() },
+                    onRetryPast = { past.retry(); today.refresh(); settings.load() },
+                    settings = saved.settings,
+                    share = share.state.collectAsState().value,
                     onLoadReader = reader::open,
+                    onPrepareShare = share::prepare,
+                    onChangeSettings = settings::change,
                 )
             }
         }
@@ -51,6 +62,7 @@ class MainActivity : ComponentActivity() {
     // Android skips it when someone leaves and returns quickly.
     override fun onResume() {
         super.onResume()
+        settings.load()
         today.refresh()
         past.refresh()
     }

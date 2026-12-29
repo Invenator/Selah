@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +31,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import org.godsembassy.selah.R
+import org.godsembassy.selah.ui.PrimaryButton
 import org.godsembassy.selah.ui.theme.Dimens
 import org.godsembassy.selah.ui.theme.SelahTheme
 
@@ -139,19 +138,6 @@ private fun StateText(title: String, body: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
     )
-}
-
-@Composable
-private fun PrimaryButton(label: String, onClick: () -> Unit) {
-    Spacer(Modifier.height(Dimens.sunDot))
-    Button(
-        onClick = onClick,
-        shape = MaterialTheme.shapes.medium,
-        contentPadding = PaddingValues(horizontal = Dimens.cardPadding, vertical = Dimens.grid),
-        modifier = Modifier.fillMaxWidth().heightIn(min = Dimens.buttonHeight),
-    ) {
-        Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
-    }
 }
 
 // A small sun just coming up over the horizon.
