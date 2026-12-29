@@ -185,7 +185,10 @@ async fn only_a_day_with_a_devotional_alerts() {
         .unwrap();
         let all = api::alerts::messages(&db, slot, slot).await.unwrap();
         assert!(topics(&all).contains(&toronto.to_string()), "{all:?}");
-        assert!(all.iter().all(|m| m["message"]["data"]["date"] == "2026-12-29"));
+        assert!(
+            all.iter()
+                .all(|m| m["message"]["data"]["date"] == "2026-12-29")
+        );
 
         // The next morning has no devotional.
         let next = "2026-12-30T10:30:00Z".parse().unwrap();
