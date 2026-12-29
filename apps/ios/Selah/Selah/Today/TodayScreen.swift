@@ -15,6 +15,7 @@ struct TodayScreen: View {
 
     var body: some View {
         page
+            .id(model.state.date) // a new day starts at the top, not where yesterday was left
             .navigationTitle("Today") // names the way back from the Reader
             .toolbar {
                 if #available(iOS 26, *) {

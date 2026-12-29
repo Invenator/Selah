@@ -26,6 +26,7 @@ struct SelahApp: App {
         today.refresh()
         past.refresh()
         settings.load()
+        settings.settings?.appearance.apply() // a new window starts without it
     }
 }
 
