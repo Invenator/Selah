@@ -13,10 +13,18 @@ enum Palette {
     static let accentTint = Color(dawn: 0xB4492A, dusk: 0xF2A27E).opacity(0.12)
     static let outline = Color(dawn: 0x9A8E85, dusk: 0x7A7390)
     static let verseCard = Color(dawn: 0xFFF1E6, dusk: 0x2E2A3C)
+    // The day circles in the Past list: gold, fainter on dark.
+    static let dayTint = Color(uiColor: UIColor {
+        UIColor(hex: 0xFFD700).withAlphaComponent($0.userInterfaceStyle == .dark ? 0.16 : 0.24)
+    })
+    static let sheet = Color(dawn: 0xFFF8F1, dusk: 0x211F2C)
+    static let hairline = Color(dawn: 0xF1E7DD, dusk: 0x34313F)
+    static let doneTick = Color(dawn: 0x3F7D5A, dusk: 0x8CCFA8)
     static let shadow = Color(dawn: 0x784828, dusk: 0x000000)
 
     // The sun looks the same in both modes.
     static let sunGold = Color(hex: 0xFFD700)
+    static let onSunGold = Color(hex: 0x2B2420)
     static let sunLight = Color(hex: 0xFFE866)
     static let sunEdge = Color(hex: 0xF7C600)
     static let sunHaze = Color(hex: 0xFFC850)

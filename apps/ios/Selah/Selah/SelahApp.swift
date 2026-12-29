@@ -3,21 +3,27 @@ import SwiftUI
 @main
 struct SelahApp: App {
     @State private var today = TodayModel()
+    @State private var past = PastModel()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
-            TodayScreen(model: today)
+            RootView(today: today, past: past)
                 .preferredColorScheme(today.settings?.appearance.colorScheme)
-                .task { today.refresh() }
+                .task { refresh() }
                 .onChange(of: scenePhase) {
-                    if scenePhase == .active { today.refresh() }
+                    if scenePhase == .active { refresh() }
                 }
                 // Sent at midnight and when the time zone changes, while the app is open.
                 .onReceive(NotificationCenter.default.publisher(
                     for: UIApplication.significantTimeChangeNotification
-                )) { _ in today.refresh() }
+                )) { _ in refresh() }
         }
+    }
+
+    private func refresh() {
+        today.refresh()
+        past.refresh()
     }
 }
 

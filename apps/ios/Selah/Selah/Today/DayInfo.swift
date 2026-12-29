@@ -37,14 +37,53 @@ enum Day {
     }
 
     static func before(_ day: String) -> String? {
-        let iso = formatter("yyyy-MM-dd", .gmt)
-        return iso.date(from: day).map { iso.string(from: $0.addingTimeInterval(-24 * 60 * 60)) }
+        moved(day, by: -1)
+    }
+
+    static func moved(_ day: String, by days: Int) -> String? {
+        date(day).map { text($0.addingTimeInterval(Double(days) * 24 * 60 * 60)) }
     }
 
     // "2026-12-24" becomes "Thursday, December 24".
     static func written(_ day: String) -> String {
-        guard let date = formatter("yyyy-MM-dd", .gmt).date(from: day) else { return day }
-        return formatter("EEEE, MMMM d", .gmt).string(from: date)
+        written(day, as: "EEEE, MMMM d")
+    }
+
+    // "2026-12-24" becomes "Thu".
+    static func shortWeekday(_ day: String) -> String {
+        written(day, as: "EEE")
+    }
+
+    // "2026-12-24" becomes "24".
+    static func number(_ day: String) -> String {
+        written(day, as: "d")
+    }
+
+    // Days since the last Sunday, so 0 to 6.
+    static func daysSinceSunday(_ day: String) -> Int {
+        (Int(written(day, as: "e")) ?? 1) - 1
+    }
+
+    // Months are the first part of a date: "2026-12".
+    static func month(of day: String) -> String {
+        String(day.prefix(7))
+    }
+
+    // "2026-12" becomes "December 2026".
+    static func writtenMonth(_ month: String) -> String {
+        written("\(month)-01", as: "MMMM yyyy")
+    }
+
+    private static func date(_ day: String) -> Date? {
+        formatter("yyyy-MM-dd", .gmt).date(from: day)
+    }
+
+    private static func text(_ date: Date) -> String {
+        formatter("yyyy-MM-dd", .gmt).string(from: date)
+    }
+
+    private static func written(_ day: String, as format: String) -> String {
+        date(day).map { formatter(format, .gmt).string(from: $0) } ?? day
     }
 
     // The fixed locale keeps the ordinary calendar, even on phones set to another one.

@@ -5,9 +5,17 @@ import OSLog
 enum TodayState: Equatable, Sendable {
     case loading
     case ready(Devotional)
-    // No devotional for today. `yesterday` is nil when that one isn't saved either.
-    case empty(date: String, yesterday: Devotional?)
+    // No devotional for today. `yesterday` is its date, or nil when that one isn't saved either.
+    case empty(date: String, yesterday: String?)
     case failed(date: String)
+
+    var date: String? {
+        switch self {
+        case .loading: nil
+        case .ready(let devotional): devotional.date
+        case .empty(let date, _), .failed(let date): date
+        }
+    }
 }
 
 @MainActor
@@ -17,7 +25,9 @@ final class TodayModel {
     // The saved settings, once they have been read.
     private(set) var settings: Settings?
     private(set) var partOfDay = PartOfDay.now
-    var readingYesterday = false
+
+    // Medium until the settings have been read.
+    var textSize: Int { Int(settings?.textSize ?? 2) }
 
     private var loading: Task<Void, Never>?
 
@@ -31,11 +41,7 @@ final class TodayModel {
             guard !Task.isCancelled else { return }
             partOfDay = .now
             if let settings { self.settings = settings }
-            if fresh != state {
-                // Still the same page: leave them where they were, even in yesterday's devotional.
-                state = fresh
-                readingYesterday = false
-            }
+            if fresh != state { state = fresh }
         }
     }
 
@@ -59,6 +65,6 @@ final class TodayModel {
     nonisolated static func state(for today: String, in library: DevotionalLibraryProtocol) throws -> TodayState {
         if let devotional = try library.today(today: today) { return .ready(devotional) }
         let yesterday = try Day.before(today).flatMap { try library.devotional(date: $0, today: today) }
-        return .empty(date: today, yesterday: yesterday)
+        return .empty(date: today, yesterday: yesterday?.date)
     }
 }
