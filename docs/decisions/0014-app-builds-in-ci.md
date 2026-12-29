@@ -2,6 +2,8 @@
 
 Date: 2026-12-28. Status: ACCEPTED. Plan: `openspec/changes/add-sandbox-app/`.
 
+**Decided by:** Greatness (to build both apps in CI).
+
 **Decision:** a second workflow, `apps`, builds the Android and iPhone apps on pull requests that touch `apps/`, `crates/core`, `crates/domain`, the Cargo files or the workflow itself. It needs no secrets. This replaces one line of [0007](0007-verify-skill-and-ci.md): app builds were to stay out of CI for the beta.
 
 **Why:** both apps now have real screens on a shared core, so a change on one side can break the other. We want to know before trying it on a phone.
