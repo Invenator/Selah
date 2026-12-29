@@ -40,6 +40,15 @@
             </intent-filter>
         </receiver>
 
+        <!-- Receives the daily alert from Firebase. -->
+        <service android:name=".alerts.DailyAlertService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- Turns on onRegistered, which replaces the older onNewToken. -->
+        <meta-data android:name="firebase_messaging_installation_id_enabled" android:value="true" />
+
         <!-- Lends the share picture to the app the person picks. Nothing else can be read. -->
         <provider
             android:name="androidx.core.content.FileProvider"

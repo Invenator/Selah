@@ -111,7 +111,12 @@ class MainActivity : ComponentActivity() {
     private fun switchAlert(kind: AlertKind, on: Boolean) {
         if (!on) {
             alerts.forgetWanted()
-            changeAlerts { copy(reminder = false) }
+            changeAlerts {
+                when (kind) {
+                    AlertKind.Daily -> copy(dailyAlert = false)
+                    AlertKind.Reminder -> copy(reminder = false)
+                }
+            }
             return
         }
         alerts.want(kind)
@@ -125,11 +130,12 @@ class MainActivity : ComponentActivity() {
         val wanted = alerts.takeWanted() ?: return false
         if (wanted.firstTime) changeAlerts { onlyAsked() }
         when (wanted.kind) {
+            AlertKind.Daily -> changeAlerts { copy(dailyAlert = true) }
             AlertKind.Reminder -> alerts.setChoosingTime(true) // it comes on once a time is picked
         }
         return true
     }
 
-    // The alarm is worked out from what is saved, so save first.
+    // The alerts are worked out from what is saved, so save first.
     private fun changeAlerts(edit: Settings.() -> Settings) = settings.change(edit, onSaved = alerts::refresh)
 }

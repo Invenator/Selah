@@ -23,6 +23,7 @@ enum class AlertKind(
     @param:StringRes val title: Int,
     @param:StringRes val text: Int,
 ) {
+    Daily("daily-alert", R.string.daily_alert, R.string.daily_alert_title, R.string.daily_alert_text),
     Reminder("reminder", R.string.personal_reminder, R.string.reminder_title, R.string.reminder_text),
 }
 

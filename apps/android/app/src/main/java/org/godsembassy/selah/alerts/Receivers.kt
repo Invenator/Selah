@@ -17,10 +17,11 @@ class ReminderReceiver : BroadcastReceiver() {
     }
 }
 
-// Sets the reminder again when Android has dropped it (a restart or an app update), or when its
-// moment has moved (a new time zone or clock). The full list is in AndroidManifest.xml.
+// Sets both alerts again when Android has dropped the reminder (a restart or an app update), or
+// when their moment has moved (a new time zone or clock). The full list is in AndroidManifest.xml.
 class AlertsResetReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = withSettings(context) { settings ->
+        DailyAlert.update(context, settings)
         Reminder.update(context, settings)
     }
 }
