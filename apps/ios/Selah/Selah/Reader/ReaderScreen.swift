@@ -4,13 +4,17 @@ import SwiftUI
 struct ReaderScreen: View {
     let textSize: Int
     let onOpenText: (() -> Void)?
+    let onShare: (String) -> Void
 
     @State private var model: ReaderModel
     @Environment(\.colorScheme) private var colorScheme
 
-    init(date: String, textSize: Int, onOpenText: (() -> Void)?) {
+    init(
+        date: String, textSize: Int, onOpenText: (() -> Void)?, onShare: @escaping (String) -> Void
+    ) {
         self.textSize = textSize
         self.onOpenText = onOpenText
+        self.onShare = onShare
         _model = State(initialValue: ReaderModel(date: date))
     }
 
@@ -34,8 +38,15 @@ struct ReaderScreen: View {
             .pageColumn(edges)
             .background(alignment: .top) { sky(height: edges.top + 194).pinnedToTop() }
         }
-        .toolbar { TextButton(action: onOpenText) }
+        .toolbar {
+            TextButton(action: onOpenText)
+            ShareButton(action: share)
+        }
         .task { await model.load() }
+    }
+
+    private var share: (() -> Void)? {
+        if case .ready(let devotional) = model.state { { onShare(devotional.date) } } else { nil }
     }
 
     private var title: String {

@@ -74,10 +74,10 @@ private extension UIColor {
     }
 }
 
-// Fills its space with a gradient at the mockup's angle: 180 degrees runs straight down, 165 leans right.
+// Fills its space with a gradient at the mockup's angle: 180 degrees runs straight down, less leans right.
 struct AngledGradient: View {
     let gradient: Gradient
-    private let angle = Angle(degrees: 165)
+    var angle = Angle(degrees: 165)
 
     var body: some View {
         GeometryReader { proxy in

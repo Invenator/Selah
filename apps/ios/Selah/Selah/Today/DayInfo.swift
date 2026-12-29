@@ -49,6 +49,11 @@ enum Day {
         written(day, as: "EEEE, MMMM d")
     }
 
+    // "2026-12-24" becomes "December 24, 2026".
+    static func writtenWithYear(_ day: String) -> String {
+        written(day, as: "MMMM d, yyyy")
+    }
+
     // "2026-12-24" becomes "Thu".
     static func shortWeekday(_ day: String) -> String {
         written(day, as: "EEE")

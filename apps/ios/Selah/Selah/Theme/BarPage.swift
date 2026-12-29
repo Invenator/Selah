@@ -57,6 +57,21 @@ struct BarPage<Content: View>: View {
     }
 }
 
+// Opens the share preview. Only there when the page has a devotional to send.
+struct ShareButton: ToolbarContent {
+    let action: (() -> Void)?
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            if let action {
+                Button(action: action) { Image(systemName: "square.and.arrow.up") }
+                    .foregroundStyle(Palette.text)
+                    .accessibilityLabel("Share")
+            }
+        }
+    }
+}
+
 // The "Aa" button that opens the text and appearance sheet.
 struct TextButton: ToolbarContent {
     let action: (() -> Void)?

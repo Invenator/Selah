@@ -10,6 +10,7 @@ struct TodayScreen: View {
     let onOpenCalendar: () -> Void
     // Nil until there are settings to change.
     let onOpenText: (() -> Void)?
+    let onShare: (String) -> Void
     let onReadPast: () -> Void
 
     var body: some View {
@@ -22,7 +23,12 @@ struct TodayScreen: View {
                     ToolbarItem(placement: .topBarLeading) { SelahName() }
                 }
                 TextButton(action: onOpenText)
+                ShareButton(action: share)
             }
+    }
+
+    private var share: (() -> Void)? {
+        if case .ready(let devotional) = model.state { { onShare(devotional.date) } } else { nil }
     }
 
     @ViewBuilder
