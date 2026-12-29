@@ -41,8 +41,31 @@ object Dimens {
     val sunEveningGap = 4.dp       // below the date
     val sunEveningRight = 118.dp
     val sunEveningSize = 58.dp
-    val sunLargeTextTop = 16.dp    // above the greeting when system text is large
     val sunInnerRing = 16.dp
     val sunOuterRing = 34.dp
     val sunHazeReach = 90.dp
+
+    // Bars
+    val topBarHeight = 64.dp       // below the status bar
+    val tabPillWidth = 56.dp
+    val tabPillHeight = 32.dp
+    val barEdge = 8.dp             // icon buttons sit closer to the edge than text
+    val titleShrinks = 44.dp       // scroll distance before the big title moves into the bar
+
+    // Past list
+    val rowGap = 10.dp
+    val rowHeight = 76.dp
+    val dayCircle = 52.dp
+
+    // Week strip and calendar
+    val weekLift = 44.dp           // how far the strip rises over the sky
+    val weekHeight = 64.dp
+    val weekDay = 40.dp
+    val calendarRow = 52.dp
+    val dayGlow = 4.dp             // soft gold ring around today
+    val dayDot = 5.dp              // marks a day with a devotional
+
+    // Back gesture: the Reader shrinks and moves aside, showing the page behind it
+    val backShift = 21.dp
+    val backCorner = 32.dp
 }

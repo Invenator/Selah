@@ -50,14 +50,14 @@ fun LoadingPage(modifier: Modifier = Modifier) {
 // Without it, the page doesn't promise one.
 @Composable
 fun EmptyPage(
-    partOfDay: PartOfDay,
+    header: TodayHeader,
     date: String,
     onReadYesterday: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val arrives = stringResource(R.string.empty_arrives)
     val yesterdayReady = stringResource(R.string.empty_yesterday_ready)
-    SkyPage(partOfDay, date, modifier) {
+    SkyPage(header, date, modifier) {
         StateCard {
             RisingSun()
             StateText(
@@ -71,35 +71,38 @@ fun EmptyPage(
     }
 }
 
-// onReadPast stays null until the Past screen exists.
 @Composable
 fun ErrorPage(
-    partOfDay: PartOfDay,
+    header: TodayHeader,
     date: String,
     onRetry: () -> Unit,
+    onReadPast: () -> Unit,
     modifier: Modifier = Modifier,
-    onReadPast: (() -> Unit)? = null,
 ) {
-    SkyPage(partOfDay, date, modifier) {
-        StateCard {
-            Box(
-                Modifier
-                    .size(Dimens.stateIcon)
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f), CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_sync),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            }
-            StateText(stringResource(R.string.error_title), stringResource(R.string.error_body))
-            PrimaryButton(stringResource(R.string.try_again), onRetry)
-            if (onReadPast != null) {
-                TextButton(onReadPast, Modifier.fillMaxWidth().heightIn(min = Dimens.touchTarget)) {
-                    Text(stringResource(R.string.read_past), style = MaterialTheme.typography.labelLarge)
-                }
+    SkyPage(header, date, modifier) { ErrorCard(onRetry, onReadPast) }
+}
+
+// Also shown by Past and the Reader, which leave out onReadPast.
+@Composable
+fun ErrorCard(onRetry: () -> Unit, onReadPast: (() -> Unit)? = null) {
+    StateCard {
+        Box(
+            Modifier
+                .size(Dimens.stateIcon)
+                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_sync),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+        StateText(stringResource(R.string.error_title), stringResource(R.string.error_body))
+        PrimaryButton(stringResource(R.string.try_again), onRetry)
+        if (onReadPast != null) {
+            TextButton(onReadPast, Modifier.fillMaxWidth().heightIn(min = Dimens.touchTarget)) {
+                Text(stringResource(R.string.read_past), style = MaterialTheme.typography.labelLarge)
             }
         }
     }
