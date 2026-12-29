@@ -11,6 +11,18 @@ if (file("google-services.json").exists()) {
     logger.warn("No app/google-services.json, so this build can't get the daily alert.")
 }
 
+// The server's address stays out of this public repo too. Without it the app works but never syncs.
+val apiUrlFile = rootProject.file("../api-url.txt")
+val apiUrl = if (apiUrlFile.exists()) apiUrlFile.readText().trim() else ""
+if (apiUrl.isEmpty()) {
+    logger.warn("No address in apps/api-url.txt, so this build won't sync. See README.md.")
+} else {
+    // 10.0.2.2 is how an emulator reaches the computer it runs on.
+    require(Regex("(https://|http://10\\.0\\.2\\.2:)[^/\\s\"]+/?").matches(apiUrl)) {
+        "apps/api-url.txt must hold only the server's address, starting with https://"
+    }
+}
+
 android {
     namespace = "org.godsembassy.selah"
     compileSdk {
@@ -24,6 +36,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+
+        buildConfigField("String", "API_URL", "\"$apiUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

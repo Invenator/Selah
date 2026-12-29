@@ -10,9 +10,9 @@
 
 ## 3. Android
 
-- [ ] 3.1 Sync on opening, reload the pages, and show loading or the error on Today.
-- [ ] 3.2 Test the 15 minutes and what Today shows.
-- [ ] 3.3 Try it in the emulator: first sync, a correction, and no connection.
+- [x] 3.1 Sync on opening, reload the pages, and show loading or the error on Today.
+- [x] 3.2 Test the 15 minutes and what Today shows.
+- [x] 3.3 Try it in the emulator: first sync, a correction, and no connection.
 
 ## 4. Live server
 
