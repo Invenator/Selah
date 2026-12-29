@@ -30,6 +30,7 @@ class SyncViewModel(app: Application) : AndroidViewModel(app) {
     val status: StateFlow<SyncStatus> = _status.asStateFlow()
 
     private var running = false
+    private var askedAgain = false // while one was running
     private var lastWorked: Long? = null
 
     // Runs every time the app comes to the front, so it only asks when it is due. `onNew` runs when
@@ -38,21 +39,34 @@ class SyncViewModel(app: Application) : AndroidViewModel(app) {
     fun run(byHand: Boolean = false, onNew: suspend () -> Unit) {
         if (server.isEmpty()) return
         if (byHand) _status.value = SyncStatus.Checking
-        if (running || !(byHand || isDue(lastWorked, SystemClock.elapsedRealtime()))) return
+        if (!byHand && !isDue(lastWorked, SystemClock.elapsedRealtime())) return
+        if (running) {
+            askedAgain = true
+            return
+        }
         running = true
         viewModelScope.launch {
-            _status.value = try {
-                // This can take 20 seconds. The core lets the pages read while it waits for the network.
-                val arrived = withContext(Dispatchers.IO) { SelahLibrary.get(getApplication()).sync(server) }
-                if (arrived > 0u) onNew()
-                lastWorked = SystemClock.elapsedRealtime()
-                SyncStatus.Done
-            } catch (e: CoreException) {
-                Log.w("Selah", "Couldn't sync", e)
-                SyncStatus.Failed
-            }
+            var worked: Boolean
+            do {
+                askedAgain = false
+                worked = check(onNew)
+                // A check that began before the phone slept or lost its signal says nothing about
+                // now, so when someone has asked since, ask the server once more.
+            } while (!worked && askedAgain)
+            _status.value = if (worked) SyncStatus.Done else SyncStatus.Failed
             running = false
         }
+    }
+
+    private suspend fun check(onNew: suspend () -> Unit): Boolean = try {
+        // This can take 20 seconds. The core lets the pages read while it waits for the network.
+        val arrived = withContext(Dispatchers.IO) { SelahLibrary.get(getApplication()).sync(server) }
+        if (arrived > 0u) onNew()
+        lastWorked = SystemClock.elapsedRealtime()
+        true
+    } catch (e: CoreException) {
+        Log.w("Selah", "Couldn't sync", e)
+        false
     }
 }
 

@@ -144,8 +144,10 @@ class MainActivity : ComponentActivity() {
     private fun sync(byHand: Boolean = false) {
         val today = today
         val past = past
+        val reader = reader
         sync.run(byHand) {
             past.refresh()
+            reader.reload()
             today.reload()
         }
     }

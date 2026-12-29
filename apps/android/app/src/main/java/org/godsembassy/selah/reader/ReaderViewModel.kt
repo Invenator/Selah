@@ -48,6 +48,17 @@ class ReaderViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // Reads the same day again after a sync, in case it was corrected. The page stays up while it
+    // checks, and also when it can't be read again.
+    fun reload() {
+        val date = _state.value.date ?: return
+        loading?.cancel()
+        loading = viewModelScope.launch {
+            val fresh = withContext(Dispatchers.IO) { load(date) }
+            if (fresh is ReaderUiState.Ready || _state.value !is ReaderUiState.Ready) _state.value = fresh
+        }
+    }
+
     private fun load(date: String): ReaderUiState = try {
         val library = SelahLibrary.get(getApplication())
         val devotional = library.devotional(date, phoneToday())
