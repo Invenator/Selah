@@ -1,4 +1,4 @@
-# Builds the API for AWS Lambda. On main it also deploys it.
+# Builds the API and the daily alert job for AWS Lambda. On main it also deploys them.
 # Setup and reasons: infra/aws/README.md and docs/decisions/0017-api-on-lambda.md
 name: deploy-api
 
@@ -47,20 +47,26 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -qy musl-tools
 
       - name: Build
-        run: cargo build --release --locked -p api --bin api --target aarch64-unknown-linux-musl
+        run: cargo build --release --locked -p api --bin api --bin alert-job --target aarch64-unknown-linux-musl
 
       # Lambda runs a program called "bootstrap".
       - name: Zip
         run: |
-          cp target/aarch64-unknown-linux-musl/release/api bootstrap
-          strip bootstrap
-          zip api.zip bootstrap
+          pack() {
+            cp "target/aarch64-unknown-linux-musl/release/$1" bootstrap
+            strip bootstrap
+            zip "$2" bootstrap
+          }
+          pack api api.zip
+          pack alert-job alerts.zip
 
       # actions/upload-artifact v7.0.2
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: selah-api
-          path: api.zip
+          path: |
+            api.zip
+            alerts.zip
           retention-days: 7
 
   deploy:
@@ -94,8 +100,10 @@ jobs:
           mask-aws-account-id: true
 
       - name: Deploy
+        id: deploy
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           [ -n "$DATABASE_URL" ] || { echo "::error::The DATABASE_URL secret is empty"; exit 1; }
 
@@ -108,6 +116,23 @@ jobs:
           key="api/$GITHUB_SHA.zip"
           aws s3 cp api.zip "s3://$bucket/$key" --only-show-errors
 
+          # The alert job needs the Firebase key, and permissions that a selah-setup stack
+          # made before it doesn't give. Without either, only the server is deployed.
+          firebase=""
+          alerts_key="alerts/$GITHUB_SHA.zip"
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::warning::No FIREBASE_SERVICE_ACCOUNT secret, so the daily alert job is not deployed"
+          elif [ "$(setup AlertsReady)" != yes ]; then
+            echo "::warning::Update the selah-setup stack to deploy the daily alert job: infra/aws/README.md"
+          else
+            # Only the three parts the job uses, on one line. jq's own errors could quote the key.
+            firebase=$(jq -ce '{project_id, client_email, private_key} | select(all(.[]; type == "string"))' \
+              <<<"$FIREBASE_SERVICE_ACCOUNT" 2>/dev/null) ||
+              { echo "::error::FIREBASE_SERVICE_ACCOUNT is not a service account key file"; exit 1; }
+            echo "::add-mask::$firebase"
+            aws s3 cp alerts.zip "s3://$bucket/$alerts_key" --only-show-errors
+          fi
+
           # AWS keeps 100 copies free for everything else, so a small new account can't
           # set a cap. Its own limit is then the cap.
           limit=$(aws lambda get-account-settings --query AccountLimit.ConcurrentExecutions --output text)
@@ -115,6 +140,13 @@ jobs:
           if [ "$limit" -lt $((100 + MAX_COPIES)) ]; then
             cap=""
             echo "::notice::At most $limit copies can run, which is this AWS account's own limit"
+          fi
+
+          # Deploying without the key would delete a job that is working, so stop instead.
+          if [ -z "$firebase" ] && aws cloudformation describe-stack-resource --stack-name selah-api \
+            --logical-resource-id AlertJob >/dev/null 2>&1; then
+            echo "::error::The alert job is running, and this deploy would delete it. See infra/aws/README.md"
+            exit 1
           fi
 
           # A first deploy that failed leaves an empty stack that can't be updated.
@@ -128,7 +160,9 @@ jobs:
           aws cloudformation deploy --stack-name selah-api --template-file infra/aws/api.yml \
             --no-fail-on-empty-changeset --parameter-overrides \
             "BuildsBucket=$bucket" "BuildKey=$key" "RoleArn=$role" \
-            "MaxCopies=$cap" "DatabaseUrl=$DATABASE_URL"
+            "MaxCopies=$cap" "DatabaseUrl=$DATABASE_URL" \
+            "AlertsBuildKey=$alerts_key" "FirebaseAccount=$firebase"
+          if [ -n "$firebase" ]; then echo "alerts=yes" >> "$GITHUB_OUTPUT"; fi
 
       - name: Say why AWS refused
         if: failure()
@@ -154,3 +188,14 @@ jobs:
           curl -sS --fail --max-time 20 --retry 5 --retry-all-errors \
             "$url/v1/devotionals?updated_since=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           echo
+
+      # Runs the job once for a day with no devotional: it reaches the database and signs in
+      # to Firebase, and sends nothing. Its reply stays out of this public log.
+      - name: Check the alert job
+        if: steps.deploy.outputs.alerts == 'yes'
+        run: |
+          failed=$(aws lambda invoke --function-name selah-alerts --output text \
+            --cli-binary-format raw-in-base64-out --payload '{"time":"2000-01-01T00:00:00Z"}' \
+            --query FunctionError reply.json)
+          [ "$failed" = None ] ||
+            { echo "::error::The alert job failed. See the log group /aws/lambda/selah-alerts"; exit 1; }

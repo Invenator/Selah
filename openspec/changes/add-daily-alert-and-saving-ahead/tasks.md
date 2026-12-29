@@ -5,11 +5,11 @@
 
 ## 2. Server job
 
-Open as of 2026-12-29, David's part. Until it is built, no 5:30 AM alert reaches Android; the iPhone sets its own and doesn't wait. The Android half of 3.4 waits on 2.2, and 4.1 comes last. What the job must send is in `design.md`.
+Built by Greatness instead of David. It sends once it is deployed: see `infra/aws/README.md`. What the job must send is in `design.md`. The Android half of 3.4 comes after the deploy, and 4.1 comes last.
 
-- [ ] 2.1 Add the timed job that finds the time zones at 5:30 AM and sends through Firebase.
-- [ ] 2.2 Add a command that sends one alert now, for demos and tests.
-- [ ] 2.3 Test time zones, clock changes, topic names and days with no devotional.
+- [x] 2.1 Add the timed job that finds the time zones at 5:30 AM and sends through Firebase.
+- [x] 2.2 Add a command that sends one alert now, for demos and tests.
+- [x] 2.3 Test time zones, clock changes, topic names and days with no devotional.
 
 ## 3. Apps
 

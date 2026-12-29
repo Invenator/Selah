@@ -40,7 +40,13 @@ Resources:
       LogGroupName: /aws/lambda/selah-api
       RetentionInDays: 30
 
-  # What the running server may do in AWS: write its log, nothing else.
+  AlertLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/selah-alerts
+      RetentionInDays: 30
+
+  # What the running server and the alert job may do in AWS: write their logs, nothing else.
   ApiRole:
     Type: AWS::IAM::Role
     Properties:
@@ -57,9 +63,9 @@ Resources:
             Statement:
               - Effect: Allow
                 Action: [logs:CreateLogStream, logs:PutLogEvents]
-                Resource: !GetAtt ApiLogs.Arn
+                Resource: [!GetAtt ApiLogs.Arn, !GetAtt AlertLogs.Arn]
 
-  # What a GitHub deploy may do: only the API's own function, stack and builds.
+  # What a GitHub deploy may do: only Selah's own functions, schedule, stack and builds.
   DeployRole:
     Type: AWS::IAM::Role
     Properties:
@@ -90,7 +96,13 @@ Resources:
                 Resource: !Sub ${Builds.Arn}/*
               - Effect: Allow
                 Action: lambda:*
-                Resource: !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:selah-api
+                Resource:
+                  - !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:selah-api
+                  - !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:selah-alerts
+              # The alert job's timer.
+              - Effect: Allow
+                Action: events:*
+                Resource: !Sub arn:${AWS::Partition}:events:${AWS::Region}:${AWS::AccountId}:rule/selah-alerts
               - Effect: Allow
                 Action: lambda:GetAccountSettings
                 Resource: "*"
@@ -129,7 +141,31 @@ Resources:
       TreatMissingData: notBreaching
       AlarmActions: [!Ref AbuseTopic]
 
+  # A failed run means some phones got no alert.
+  AlertsFailing:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: selah-alerts-failing
+      AlarmDescription: >-
+        The daily alert job failed. Some Android phones may not have got the 5:30 AM alert.
+        The reason is in the log group /aws/lambda/selah-alerts.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: selah-alerts
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AbuseTopic]
+
 Outputs:
+  # The deploy leaves the alert job out until this stack is new enough to allow it.
+  AlertsReady:
+    Value: "yes"
   DeployRoleArn:
     Description: Save this in GitHub as the Actions secret AWS_DEPLOY_ROLE_ARN
     Value: !GetAtt DeployRole.Arn

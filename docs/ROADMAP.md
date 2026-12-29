@@ -8,20 +8,18 @@ Update this file in the same pull request whenever a stage starts, finishes or m
 
 **Before the Pastor sees it (the evening of Dec 29)**
 
-1. **Apps get devotionals from the server** (Greatness). Open: #82 (iPhone), then #83 (Android).
-2. **Check the server** (Greatness). #81 makes a deploy fail if the live server can't return devotionals.
-3. **Send one Android alert by hand** (David). Task 2.2 of `add-daily-alert-and-saving-ahead`, not started. Until it exists, Android's daily alert can't arrive.
-4. **Try on real phones** (both). Welcome, both alerts, share and the sync. Greatness's iPhone app worked online and offline on Dec 28, before alerts and sync.
-5. **Build and install** (both). The Android app file comes from David's laptop, with the server's address and `google-services.json`. Both installs start fresh, so the Pastor sees the first launch.
-6. **App icon** (both). iPhone has none and Android still has the default one.
+1. **Turn on the alert job** (Greatness). Update `selah-setup`, merge the job and check the deploy (`infra/aws/README.md`).
+2. **Send one Android alert** (Greatness). `send-alert`, to the phone used at the demo.
+3. **Try on real phones** (both). Welcome, both alerts, share and the sync. Greatness's iPhone app worked online and offline on Dec 28, before alerts and sync.
+4. **Build and install** (both). The Android app file comes from David's laptop, with the server's address and `google-services.json`. Both installs start fresh, so the Pastor sees the first launch.
+5. **App icon** (both). iPhone has none and Android still has the default one.
 
 If the sync isn't ready, the apps show the devotionals stored inside them.
 
 **After the demo, up to the beta (Jan 8)**
 
-1. **Timed 5:30 AM job** (David). Tasks 2.1 and 2.3 of `add-daily-alert-and-saving-ahead`.
-2. **Overnight alert checks** on both phones (both).
-3. **Polish:** Android under 20 MB (the release build was 28.8 MB in #72), final builds.
+1. **Overnight alert checks** on both phones (both).
+2. **Polish:** Android under 20 MB (the release build was 28.8 MB in #72), final builds.
 
 ## Done (on main)
 
@@ -34,7 +32,8 @@ If the sync isn't ready, the apps show the devotionals stored inside them.
 - Devotionals: 35 with a date (Nov 2 to Dec 29, with gaps) and 5 undated ones that are never shown ([decision 0012](decisions/0012-november-december-devotionals.md)). Seven are also stored inside the app: Dec 18, 21 to 24, 28 and 29.
 - Specs for the server, alerts and saving ahead (`openspec/changes/`).
 - Database table, import tool and API (#65, #66, #67, #78), deployed to AWS from GitHub (#74, #79).
-- The personal reminder, the 5:30 AM alert's phone side and the welcome screens on both phones (#68 to #73). Android's alert still needs the server to send it.
+- The personal reminder, the 5:30 AM alert's phone side and the welcome screens on both phones (#68 to #73). Android's alert is sent by the server job, once it is deployed.
+- Apps sync from the live server when opened (#82, #83).
 - Both apps are built on every pull request that touches them (#41).
 - AWS, Neon and Firebase accounts ([decision 0010](decisions/0010-accounts.md)).
 
@@ -42,12 +41,12 @@ If the sync isn't ready, the apps show the devotionals stored inside them.
 
 - Protect `main` on GitHub (require a pull request, block force pushes and deletion). See risk R9.
 
-## Waiting on the server: daily alert
+## Daily alert: still to do
 
-The alerts in both apps are on `main`. Android gets no 5:30 AM alert until David builds the server job:
+The timed job and the send-now command are built (decision 0020). Still to do:
 
-- The timed job, the send-now command and their tests (tasks 2.1 to 2.3).
-- After that, the overnight test on an Android phone (task 3.4) and the final repo check (4.1).
+- Deploy the job.
+- The overnight test on an Android phone (task 3.4) and the final repo check (4.1).
 
 The task list is in `openspec/changes/add-daily-alert-and-saving-ahead/tasks.md`.
 
@@ -63,7 +62,7 @@ The task list is in `openspec/changes/add-daily-alert-and-saving-ahead/tasks.md`
 | 6. Sandbox app | Dec 28-29 | Today screen on both phones, offline. More screens if time allows | Screens, reminder and welcome on both. Both tried on real phones before the alerts were added |
 | 7. Show the Pastor | Dec 29, evening | Android app file for anyone; up to 3 iPhones set up from Xcode | 1 iPhone set up |
 | 8. Server | Dec 29-31 | Neon tables, import tool, API on AWS Lambda | Live on AWS since Dec 29, with the Neon sandbox branch loaded. Both apps sync from it when opened (`add-app-sync`). Still to do: try that on real phones |
-| 9. Alerts and remaining screens | Dec 28 - Jan 5 | 5:30 AM alert, personal reminder | Phone side done. Server job and send-now command not started |
+| 9. Alerts and remaining screens | Dec 28 - Jan 5 | 5:30 AM alert, personal reminder | Phone side and server job built. Still to do: deploy the job and test overnight |
 | 10. Polish and beta | Jan 6-8 | Final builds; private beta on Jan 8 for Android testers. iPhone testing through TestFlight waits for the church's Apple account | Not started |
 
 After the beta: the church's Apple and Google accounts, then a public App Store submission. No date until the accounts exist. Not part of the beta.
