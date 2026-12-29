@@ -18,7 +18,7 @@ All of these are in Greatness's name for now. No address, key, password or accou
 
 | Account | Signed in with | What was set up |
 | --- | --- | --- |
-| AWS | A `+selah` alias of Greatness's personal email | New account that holds only Selah, on the paid plan, in US East (N. Virginia). Card on file, spend limit of US$20 a month |
+| AWS | A `+selah` alias of Greatness's personal email | New account that holds only Selah, on the paid plan, in US East (Ohio). Card on file, spend limit of US$20 a month |
 | Neon | The same `+selah` alias | Organization `Selah`, project `selah`, in AWS US East (N. Virginia). Postgres only. A `sandbox` branch made from `production` |
 | Firebase | Greatness's main Google account, because an alias is not a separate Google account | Project `selah`, Google Analytics off. Android app `org.godsembassy.selah.dev` |
 | GitHub | The existing Selah repo | Two Actions secrets: `DATABASE_URL` and `FIREBASE_SERVICE_ACCOUNT` |
@@ -32,7 +32,7 @@ All of these are in Greatness's name for now. No address, key, password or accou
 | Open AWS and Neon with a `+selah` alias | Keeps Selah's sign-ins and mail apart from personal ones, and gives AWS an account that can be handed over whole | A separate Gmail for Selah; an existing AWS account | Greatness |
 | AWS paid plan | A free-plan account closes after 6 months or when its credits run out, which would stop the server | Free plan | Greatness, on Claude's advice |
 | US$20 a month AWS spend limit | Protects the card. It is the lowest AWS allows | not recorded | Greatness, on Claude's advice |
-| AWS and Neon both in N. Virginia | Keeps the server close to its database | not recorded | Greatness, on Claude's advice |
+| AWS and Neon both in N. Virginia. **Replaced on 2026-12-29:** AWS is in Ohio ([decision 0017](0017-api-on-lambda.md)) | Keeps the server close to its database | not recorded | Greatness, on Claude's advice |
 | Neon for Postgres only | The app has no sign-in or file uploads, and the API runs on AWS | Neon's extra services and its automatic code setup | Greatness, on Claude's advice |
 | A Neon `sandbox` branch that never auto-deletes, used by `DATABASE_URL` | The sandbox app's server will read from it, so nothing touches `production` | Deleting it on a timer | Greatness, on Claude's advice |
 | Firebase under Greatness's main Google account | An alias is not a separate Google account | not recorded | Greatness, on Claude's advice |
