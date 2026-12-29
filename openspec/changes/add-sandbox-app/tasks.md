@@ -25,4 +25,4 @@
 ## 5. Verify
 
 - [ ] 5.1 Fill the backup set from the Pastor's documents
-- [ ] 5.2 Run /verify
+- [ ] 5.2 Run /repo-verify-change

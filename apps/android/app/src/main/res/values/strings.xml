@@ -1,3 +1,73 @@
 <resources>
     <string name="app_name">Selah</string>
+
+    <!-- Today. Wording comes from the Morning Light Android mockup. -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="key_verse">Key verse</string>
+    <string name="readings">Readings</string>
+    <string name="readings_note">Read these in your own Bible.</string>
+    <string name="prayer">Prayer</string>
+    <string name="blessing">Blessing</string>
+    <string name="church_name">God\'s Embassy</string>
+    <string name="saved_on_phone">Every devotional is saved on this phone, so you can read without a connection.</string>
+    <string name="app_tagline">A daily devotional from God\'s Embassy</string>
+
+    <!-- Today, when there is no devotional to show -->
+    <string name="empty_title">Today\'s devotional isn\'t here yet</string>
+    <string name="empty_arrives">It usually arrives early in the morning.</string>
+    <string name="empty_yesterday_ready">Yesterday\'s is ready to read while you wait.</string>
+    <string name="read_yesterday">Read yesterday\'s devotional</string>
+    <string name="error_title">We couldn\'t get new devotionals</string>
+    <string name="error_body">Check your connection and try again. Everything saved on this phone still opens.</string>
+    <string name="try_again">Try again</string>
+    <string name="read_past">Read past devotionals</string>
+
+    <!-- Bottom bar -->
+    <string name="tab_today">Today</string>
+    <string name="tab_past">Past</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Past list, week strip and calendar -->
+    <string name="past_intro">Every devotional, newest first.</string>
+    <string name="past_saved">All %1$d devotionals are saved on this phone.</string>
+    <string name="past_empty">No devotionals yet.</string>
+    <string name="today_badge">Today</string>
+    <string name="choose_date">Choose a date</string>
+    <string name="calendar_note">A dot means a devotional is there. Every one reads offline.</string>
+
+    <!-- Settings, and the text and appearance sheet -->
+    <string name="settings_reading">Reading</string>
+    <string name="settings_about">About</string>
+    <string name="text_and_appearance">Text and appearance</string>
+    <string name="text_size">Text size</string>
+    <string name="size_extra_small">Extra small</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="size_extra_large">Extra large</string>
+    <string name="size_letter" translatable="false">A</string>
+    <string name="size_button" translatable="false">Aa</string>
+    <string name="size_sample">The time to go forward does not always look like it…</string>
+    <string name="appearance">Appearance</string>
+    <string name="appearance_system">System</string>
+    <string name="appearance_dawn">Dawn</string>
+    <string name="appearance_dusk">Dusk</string>
+    <string name="church">Church</string>
+    <string name="version">Version</string>
+    <string name="version_beta">%1$s beta</string>
+
+    <!-- Share preview -->
+    <string name="share">Share</string>
+    <string name="share_intro">This is what people will receive.</string>
+    <string name="share_note">Shared as a square picture with the key verse.</string>
+
+    <!-- Read aloud by TalkBack -->
+    <string name="this_week">This week</string>
+    <string name="today_date">Today, %1$s</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="back_to_past">Back to Past</string>
+    <string name="back_to_today">Back to Today</string>
 </resources>

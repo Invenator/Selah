@@ -7,11 +7,15 @@ Defines what the server returns, so the phone core and the server can be built s
 ## ADDED Requirements
 
 ### Requirement: List devotionals
-`GET /v1/devotionals` SHALL return every past and upcoming devotional as JSON, sorted by date, with `date`, `title`, `series`, `author`, `key_verse` (`reference`, `translation`, `text`), `body` (Markdown), `blessing`, `prayer_points`, `readings` (`book`, `chapter`) and `updated_at`. The response SHALL also hold `server_time`.
+`GET /v1/devotionals` SHALL return every past and upcoming devotional that has a date, as JSON, sorted by date, with `date`, `title`, `series`, `author`, `key_verse` (`reference`, `translation`, `text`), `body` (Markdown), `blessing`, `prayer_points`, `readings` (`book`, `chapter`) and `updated_at`. The response SHALL also hold `server_time`.
 
 #### Scenario: First sync
 - **WHEN** a phone calls the route with no parameters
-- **THEN** it gets every stored devotional and the server's time
+- **THEN** it gets every dated devotional and the server's time
+
+#### Scenario: An undated devotional
+- **WHEN** the database holds a devotional with no date
+- **THEN** the route never returns it, with or without `updated_since`
 
 ### Requirement: Only what changed
 With `updated_since`, the route SHALL return only devotionals changed at or after that time. An invalid time SHALL get a 400 response.

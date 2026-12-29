@@ -13,6 +13,8 @@ Phones read offline and must hide devotionals that have not opened yet. The API 
 ## Decisions
 
 - **One route, `GET /v1/devotionals`.** It returns every day, or only days changed since `updated_since`. A few hundred small texts fit in one response.
+- **`devotionals.date` may be empty.** It stays unique for dated rows (Postgres allows many empty values in a unique column). Each row is also known by its file name, so an undated one can be re-imported without making a copy.
+- **The API leaves undated rows out,** so phones never receive them and the apps need no rule of their own.
 - **The phone decides what has opened,** because midnight depends on the person's time zone.
 - **`server_time` in each response** is what the phone sends next as `updated_since`, so a wrong phone clock cannot skip changes.
 - **The import tool reads only our `.md` format.** Google Docs are converted before that and checked by a person.

@@ -11,7 +11,7 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = "org.godsembassy.selah"
+        applicationId = "org.godsembassy.selah.dev"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -34,6 +34,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

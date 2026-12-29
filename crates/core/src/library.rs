@@ -23,13 +23,13 @@ type Result<T> = std::result::Result<T, CoreError>;
 /// Open one of these when the app starts and keep it.
 // `Object` means Swift and Kotlin hold a reference to it instead of a copy.
 #[derive(uniffi::Object)]
-pub struct Library {
+pub struct DevotionalLibrary {
     // `Mutex` lets only one thread use the database at a time.
     db: Mutex<Connection>,
 }
 
 #[uniffi::export]
-impl Library {
+impl DevotionalLibrary {
     /// Opens (or creates) the database in `folder` and loads the backup set.
     #[uniffi::constructor]
     pub fn open(folder: String) -> Result<Arc<Self>> {
@@ -75,6 +75,17 @@ impl Library {
             Some(json) => Some(to_devotional(serde_json::from_str(&json)?)),
             None => None,
         })
+    }
+
+    /// The text people receive when someone shares this devotional.
+    pub fn share_text(&self, date: String, today: String) -> Result<Option<String>> {
+        Ok(self.devotional(date, today)?.map(|d| {
+            let verse = &d.key_verse;
+            format!(
+                "\u{201c}{}\u{201d}\n{} ({})\n\n{}\n{}\n\nShared from Selah, the daily devotional app from God's Embassy",
+                verse.text, verse.reference, verse.translation, d.title, d.author
+            )
+        }))
     }
 
     /// Every devotional that has opened, newest first. Never mentions later ones.
@@ -208,7 +219,7 @@ impl Library {
 }
 
 // Helpers the apps don't see.
-impl Library {
+impl DevotionalLibrary {
     fn db(&self) -> MutexGuard<'_, Connection> {
         // If another thread crashed mid-read, the database itself is still fine to use.
         self.db.lock().unwrap_or_else(|e| e.into_inner())
@@ -331,8 +342,8 @@ fn network(error: ureq::Error) -> CoreError {
 mod tests {
     use super::*;
 
-    fn open(dir: &tempfile::TempDir) -> Arc<Library> {
-        Library::open(dir.path().to_str().unwrap().to_string()).unwrap()
+    fn open(dir: &tempfile::TempDir) -> Arc<DevotionalLibrary> {
+        DevotionalLibrary::open(dir.path().to_str().unwrap().to_string()).unwrap()
     }
 
     fn reply(dates: &[&str], title: &str) -> String {
@@ -358,6 +369,19 @@ mod tests {
         assert_eq!(d.title, "IT IS TIME TO GO FORWARD");
         assert_eq!(d.prayer_points.len(), 5);
         assert!(d.body.len() > 5);
+    }
+
+    #[test]
+    fn backup_set_has_each_day_so_far() {
+        let dir = tempfile::tempdir().unwrap();
+        let lib = open(&dir);
+        for day in [18, 21, 22, 23, 24, 28] {
+            let date = format!("2026-12-{day}");
+            assert!(
+                lib.today(date.clone()).unwrap().is_some(),
+                "{date} is missing"
+            );
+        }
     }
 
     #[test]
@@ -408,9 +432,21 @@ mod tests {
     }
 
     #[test]
+    fn share_text_holds_the_verse_and_hides_later_days() {
+        let dir = tempfile::tempdir().unwrap();
+        let lib = open(&dir);
+        let share = |today: &str| lib.share_text("2026-12-18".into(), today.into()).unwrap();
+        assert!(share("2026-12-17").is_none());
+        let text = share("2026-12-18").unwrap();
+        assert!(text.contains("Joshua 1:1-2 (NKJV)"));
+        assert!(text.contains("IT IS TIME TO GO FORWARD"));
+    }
+
+    #[test]
     fn server_text_wins_over_the_backup_set() {
         let dir = tempfile::tempdir().unwrap();
-        let title = |lib: &Library| lib.today("2026-12-18".into()).unwrap().unwrap().title;
+        let title =
+            |lib: &DevotionalLibrary| lib.today("2026-12-18".into()).unwrap().unwrap().title;
         let lib = open(&dir);
         lib.store_reply("x", &reply(&["2026-12-18"], "From server"))
             .unwrap();

@@ -29,6 +29,7 @@ private val DawnColorScheme = lightColorScheme(
     onPrimaryContainer = DawnText,
     outline = DawnOutline,
     outlineVariant = DawnHairline,
+    surfaceContainerLow = DawnBackground,      // bottom sheets use this
     surfaceContainer = DawnBarContainer,       // NavigationBar uses this
     surfaceContainerHighest = DawnSwitchOff,   // Switch track (off) uses this
     inverseSurface = DawnSnackbar,             // Snackbar background
@@ -49,6 +50,7 @@ private val DuskColorScheme = darkColorScheme(
     onPrimaryContainer = DuskText,
     outline = DuskOutline,
     outlineVariant = DuskHairline,
+    surfaceContainerLow = DuskSheet,
     surfaceContainer = DuskBarContainer,
     surfaceContainerHighest = DuskSwitchOff,
     inverseSurface = DuskSnackbar,
@@ -61,21 +63,26 @@ private val DuskColorScheme = darkColorScheme(
 data class SelahColors(
     val doneTick: Color,
     val sunGold: Color,
+    val onSunGold: Color,
+    val sunLight: Color,
+    val sunEdge: Color,
+    val sunHaze: Color,
     val headerMuted: Color,
     val segmentOff: Color,
+    val dayTint: Color,
     val skyMorning: List<Color>,
     val skyAfternoon: List<Color>,
     val skyEvening: List<Color>,
 )
 
 private val DawnSelahColors = SelahColors(
-    DawnDoneTick, SunGold, DawnHeaderMuted, DawnSegmentOff,
-    DawnSkyMorning, DawnSkyAfternoon, DawnSkyEvening,
+    DawnDoneTick, SunGold, DawnText, SunLight, SunEdge, SunHaze, DawnHeaderMuted, DawnSegmentOff,
+    DawnDayTint, DawnSkyMorning, DawnSkyAfternoon, DawnSkyEvening,
 )
 
 private val DuskSelahColors = SelahColors(
-    DuskDoneTick, SunGold, DuskHeaderMuted, DuskSegmentOff,
-    DuskSkyMorning, DuskSkyAfternoon, DuskSkyEvening,
+    DuskDoneTick, SunGold, DawnText, SunLight, SunEdge, SunHaze, DuskHeaderMuted, DuskSegmentOff,
+    DuskDayTint, DuskSkyMorning, DuskSkyAfternoon, DuskSkyEvening,
 )
 
 private val LocalSelahColors = staticCompositionLocalOf { DawnSelahColors }
