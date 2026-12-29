@@ -71,12 +71,14 @@
       "id": "E6BFB5C030E3332D005B0614",
       "product": "Products/SelahTests.xctest",
       "product-type": "bundle.unit-test",
+      "dependencies": [
+        "Selah",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
       ],
-      "dependencies": [ "Selah" ],
       "build-settings": {
         "BUNDLE_LOADER": "$(TEST_HOST)",
         "CODE_SIGN_STYLE": "Automatic",

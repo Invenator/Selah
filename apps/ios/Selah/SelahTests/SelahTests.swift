@@ -30,12 +30,13 @@ struct TodayStateTests {
         return try DevotionalLibrary.open(folder: folder.path(percentEncoded: false))
     }
 
-    @Test func showsTheDaysDevotional() throws {
-        guard case .ready(let devotional) = try TodayModel.state(for: "2026-12-24", in: library()) else {
-            Issue.record("Dec 24 should have a devotional")
+    @Test(arguments: ["2026-12-18", "2026-12-24", "2026-12-28"])
+    func showsTheDaysDevotional(day: String) throws {
+        guard case .ready(let devotional) = try TodayModel.state(for: day, in: library()) else {
+            Issue.record("\(day) should have a devotional")
             return
         }
-        #expect(devotional.date == "2026-12-24")
+        #expect(devotional.date == day)
     }
 
     @Test func offersYesterdayWhenItIsSaved() throws {
@@ -48,7 +49,7 @@ struct TodayStateTests {
     }
 
     @Test func promisesNothingWhenYesterdayIsMissingToo() throws {
-        #expect(try TodayModel.state(for: "2026-12-29", in: library()) == .empty(date: "2026-12-29", yesterday: nil))
+        #expect(try TodayModel.state(for: "2026-12-26", in: library()) == .empty(date: "2026-12-26", yesterday: nil))
     }
 
     // Dec 20 has none. Dec 21 is saved but hasn't opened, so nothing may give it away.

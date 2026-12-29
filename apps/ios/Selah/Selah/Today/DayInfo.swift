@@ -27,13 +27,11 @@ enum PartOfDay {
 
 // Dates travel as YYYY-MM-DD text, the way the core wants them.
 enum Day {
-    // The user's own date. Test (Debug) builds use a fixed day, because no devotional is
-    // stored after Dec 24. To try another day, add the launch argument `-today 2026-12-25`
-    // in Xcode, or `-today real` for the iPhone's date. Release builds always use the real date.
+    // The iPhone's own date, in every build. To try another day from Xcode, add the launch
+    // argument `-today 2026-12-29`. Release builds ignore it.
     static func today() -> String {
         #if DEBUG
-        let chosen = UserDefaults.standard.string(forKey: "today") ?? "2026-12-24"
-        if chosen != "real" { return chosen }
+        if let chosen = UserDefaults.standard.string(forKey: "today") { return chosen }
         #endif
         return formatter("yyyy-MM-dd", .current).string(from: .now)
     }
