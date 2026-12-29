@@ -1,6 +1,6 @@
 ## 1. Shared types and database
 
-- [ ] 1.1 Add `crates/domain` with the types in the API response.
+- [x] 1.1 Add `crates/domain` with the types in the API response.
 - [ ] 1.2 Add the tables as a migration. `devotionals.date` may be empty and is unique when set.
 
 ## 2. Import tool
