@@ -11,8 +11,23 @@ struct AlertTests {
         try! Date(text, strategy: .iso8601)
     }
 
-    private func dates(_ now: String, _ zone: TimeZone, sent: Set<String> = []) throws -> [String] {
-        try DailyAlert.plan(at: moment(now), in: zone, sent: sent, library: library()).map(\.date)
+    private func dates(_ now: String, _ zone: TimeZone) throws -> [String] {
+        try DailyAlert.plan(at: moment(now), in: zone, library: library()).map(\.date)
+    }
+
+    // Which of the scheduled alerts count as arrived, at this moment in this time zone.
+    private func sent(
+        _ scheduled: [String: String], waiting: [String] = [], delivered: [String] = [],
+        at now: String, in zone: TimeZone
+    ) throws -> Set<String> {
+        Set(DailyAlert.sent(
+            scheduled.mapValues(moment),
+            waiting: Set(waiting.map(DailyAlert.id)),
+            delivered: Set(delivered.map(DailyAlert.id)),
+            planned: Set(try dates(now, zone)),
+            today: Day.text(moment(now), in: zone),
+            now: moment(now)
+        ).keys)
     }
 
     // The backup set has Dec 24, then nothing until Dec 28 and 29.
@@ -31,31 +46,49 @@ struct AlertTests {
         let library = try library()
         try SettingsModel.save({ $0.dailyAlert = false }, in: library)
         #expect(try DailyAlert.plan(
-            at: moment("2026-12-24T01:00:00Z"), in: toronto, sent: [], library: library
+            at: moment("2026-12-24T01:00:00Z"), in: toronto, library: library
         ).isEmpty)
     }
 
     @Test func flyingWestDoesNotRepeatAnAlert() throws {
         // It arrived at 5:30 in Toronto. In Los Angeles it is now 3 AM on the same date.
-        let now = moment("2026-12-28T11:00:00Z")
-        let scheduled = ["2026-12-28": moment("2026-12-28T10:30:00Z"), "2026-12-29": moment("2026-12-29T10:30:00Z")]
-        let sent = DailyAlert.sent(scheduled, waiting: [DailyAlert.id("2026-12-29")], now: now)
-        #expect(Set(sent.keys) == ["2026-12-28"])
-        #expect(try dates("2026-12-28T11:00:00Z", losAngeles, sent: Set(sent.keys)) == ["2026-12-29"])
+        #expect(try sent(
+            ["2026-12-28": "2026-12-28T10:30:00Z", "2026-12-29": "2026-12-29T10:30:00Z"],
+            waiting: ["2026-12-29"], at: "2026-12-28T11:00:00Z", in: losAngeles
+        ) == ["2026-12-28"])
     }
 
-    @Test func flyingWestBeforeItArrivesKeepsTheAlert() {
-        let scheduled = ["2026-12-28": moment("2026-12-28T10:30:00Z")]
-        let sent = DailyAlert.sent(
-            scheduled, waiting: [DailyAlert.id("2026-12-28")], now: moment("2026-12-28T11:00:00Z")
+    @Test func flyingWestBeforeItArrivesKeepsTheAlert() throws {
+        #expect(try sent(
+            ["2026-12-28": "2026-12-28T10:30:00Z"],
+            waiting: ["2026-12-28"], at: "2026-12-28T11:00:00Z", in: losAngeles
+        ).isEmpty)
+    }
+
+    // Set in Chicago, due 11:30 UTC, but it came at 5:30 in Toronto, an hour sooner.
+    @Test func crossingEastAndBackDoesNotRepeatAnAlert() throws {
+        let scheduled = ["2026-12-28": "2026-12-28T11:30:00Z"]
+        #expect(try sent(scheduled, at: "2026-12-28T10:35:00Z", in: toronto) == ["2026-12-28"])
+        let chicago = TimeZone(identifier: "America/Chicago")!
+        #expect(try sent(
+            scheduled, delivered: ["2026-12-28"], at: "2026-12-28T11:10:00Z", in: chicago
+        ) == ["2026-12-28"])
+    }
+
+    // If iOS drops waiting alerts, later days must be set again, not taken as arrived.
+    @Test func alertsThatWentMissingAreSetAgain() throws {
+        #expect(try sent(["2026-12-29": "2026-12-29T10:30:00Z"], at: "2026-12-28T12:00:00Z", in: toronto).isEmpty)
+    }
+
+    @Test(arguments: [(Calendar.Identifier.gregorian, 2027), (.buddhist, 2570), (.japanese, 9)])
+    func goesOffAtHalfPastFiveOnAnyCalendar(calendar: Calendar.Identifier, year: Int) {
+        let when = DailyAlert.when(
+            AlertTime(date: "2027-01-08", hour: 5, minute: 30), in: Calendar(identifier: calendar)
         )
-        #expect(sent.isEmpty)
-    }
-
-    @Test func goesOffAtHalfPastFiveWithNoFixedTimeZone() {
-        let when = DailyAlert.trigger(AlertTime(date: "2027-01-08", hour: 5, minute: 30)).dateComponents
-        #expect([when.year, when.month, when.day, when.hour, when.minute] == [2027, 1, 8, 5, 30])
+        #expect([when.year, when.month, when.day, when.hour, when.minute] == [year, 1, 8, 5, 30])
+        // Either of these would tie it to one time zone.
         #expect(when.timeZone == nil)
+        #expect(when.calendar == nil)
     }
 
     @Test func saysNothingAboutLaterDays() {

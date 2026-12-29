@@ -12,10 +12,8 @@ enum DailyAlert {
 
     static func isDaily(_ id: String) -> Bool { id.hasPrefix(prefix) }
 
-    // `sent` holds alerts that already arrived, so flying west can't bring the same one twice.
-    static func plan(
-        at now: Date, in zone: TimeZone, sent: Set<String>, library: DevotionalLibraryProtocol
-    ) throws -> [AlertTime] {
+    // Every alert still to come by this phone's clock.
+    static func plan(at now: Date, in zone: TimeZone, library: DevotionalLibraryProtocol) throws -> [AlertTime] {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
         let time = calendar.dateComponents([.hour, .minute], from: now)
@@ -24,13 +22,20 @@ enum DailyAlert {
             hour: UInt8(time.hour ?? 0),
             minute: UInt8(time.minute ?? 0),
             limit: limit
-        ).filter { !sent.contains($0.date) }
+        )
     }
 
-    // An alert has arrived when its time has passed and the iPhone no longer holds it. Both are
-    // checked: after flying west its first time can pass while it still waits for 5:30 here.
-    static func sent(_ scheduled: [String: Date], waiting: Set<String>, now: Date) -> [String: Date] {
-        scheduled.filter { $0.value <= now && !waiting.contains(id($0.key)) }
+    // The alerts that already arrived, so crossing time zones can't bring the same one twice.
+    // One still waiting never arrived. Otherwise it did if any of these is true: its first time
+    // has passed, it is in Notification Center, or 5:30 on its date has passed here.
+    static func sent(
+        _ scheduled: [String: Date], waiting: Set<String>, delivered: Set<String>,
+        planned: Set<String>, today: String, now: Date
+    ) -> [String: Date] {
+        scheduled.filter { date, due in
+            !waiting.contains(id(date))
+                && (due <= now || delivered.contains(id(date)) || (date <= today && !planned.contains(date)))
+        }
     }
 
     static func request(_ alert: AlertTime) -> UNNotificationRequest {
@@ -41,15 +46,28 @@ enum DailyAlert {
         return UNNotificationRequest(identifier: id(alert.date), content: content, trigger: trigger(alert))
     }
 
-    // No time zone is set, so it means 5:30 AM wherever the phone is.
     static func trigger(_ alert: AlertTime) -> UNCalendarNotificationTrigger {
+        UNCalendarNotificationTrigger(dateMatching: when(alert, in: .current), repeats: false)
+    }
+
+    // No time zone or calendar is set, because a calendar brings its own time zone. So it means
+    // 5:30 AM wherever the phone is.
+    static func when(_ alert: AlertTime, in calendar: Calendar) -> DateComponents {
         let parts = alert.date.split(separator: "-").compactMap { Int($0) }
         var when = DateComponents()
         if parts.count == 3 { (when.year, when.month, when.day) = (parts[0], parts[1], parts[2]) }
+        // A phone set to the Buddhist calendar, say, calls 2026 the year 2569.
+        if calendar.identifier != .gregorian {
+            var gregorian = Calendar(identifier: .gregorian)
+            gregorian.timeZone = calendar.timeZone
+            when.hour = 12 // midday is on the right date whatever the clocks do
+            if let midday = gregorian.date(from: when) {
+                when = calendar.dateComponents([.era, .year, .month, .day], from: midday)
+                when.isLeapMonth = nil
+            }
+        }
         when.hour = Int(alert.hour)
         when.minute = Int(alert.minute)
-        // Phones set to another calendar would read 2026 as a different year.
-        if Calendar.current.identifier != .gregorian { when.calendar = Calendar(identifier: .gregorian) }
-        return UNCalendarNotificationTrigger(dateMatching: when, repeats: false)
+        return when
     }
 }

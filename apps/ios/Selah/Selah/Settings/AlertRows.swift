@@ -6,7 +6,8 @@ struct AlertRows: View {
     // Without permission both switches show off, whatever is saved.
     let allowed: Bool
     let refused: Bool
-    let onSwitch: (AlertKind, Bool) -> Void
+    // Returns whether the alert is on afterwards.
+    let onSwitch: (AlertKind, Bool) async -> Bool
     let onTime: (Date) -> Void
 
     @State private var choosingTime = false
@@ -15,12 +16,12 @@ struct AlertRows: View {
         let reminderOn = settings.reminder && allowed
         SettingsGroup(title: "Alerts") {
             SwitchRow(label: "Daily alert", symbol: "bell", on: settings.dailyAlert && allowed) {
-                onSwitch(.daily, $0)
+                await onSwitch(.daily, $0)
             }
             RowLine()
             SwitchRow(label: "Personal reminder", symbol: "alarm", on: reminderOn) {
-                choosingTime = $0 // turning it on goes straight to picking a time
-                onSwitch(.reminder, $0)
+                choosingTime = await onSwitch(.reminder, $0) // turning it on goes straight to picking a time
+                return choosingTime
             }
             if reminderOn {
                 RowLine()
@@ -54,15 +55,27 @@ private struct SwitchRow: View {
     let label: LocalizedStringKey
     let symbol: String
     let on: Bool
-    let onChange: (Bool) -> Void
+    // Returns where the switch should end up.
+    let onChange: (Bool) async -> Bool
+
+    // What the switch shows. It moves with the tap, then back if permission is refused.
+    @State private var shown = false
 
     var body: some View {
         HStack(spacing: 14) {
             RowIcon { Image(systemName: symbol) }.accessibilityHidden(true)
-            Toggle(isOn: Binding(get: { on }, set: onChange)) {
+            Toggle(isOn: $shown) {
                 Text(label).typeStyle(.dayNumber).foregroundStyle(Palette.text)
             }
             .tint(Palette.accent)
+        }
+        .onChange(of: on, initial: true) { shown = on }
+        .onChange(of: shown) { _, wanted in
+            guard wanted != on else { return }
+            Task {
+                let result = await onChange(wanted)
+                if result != wanted { shown = result }
+            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
@@ -130,7 +143,7 @@ private struct RefusedNote: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Notifications are off for Selah, so alerts stay off. To turn them on, open iPhone Settings, then Selah, then Notifications.")
+            Text("Notifications are off for Selah, so alerts stay off. To turn them on, open iPhone Settings, then Notifications, then Selah.")
                 .typeStyle(.note)
                 .foregroundStyle(Palette.text)
             Button {

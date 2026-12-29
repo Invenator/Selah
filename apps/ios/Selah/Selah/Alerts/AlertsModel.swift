@@ -59,11 +59,15 @@ final class AlertsModel: NSObject {
         do {
             let waiting = Set(await center.pendingNotificationRequests().map(\.identifier))
             let now = Date.now
-            var scheduled = DailyAlert.sent(Self.scheduled, waiting: waiting, now: now)
-            let sent = Set(scheduled.keys)
-            let (alerts, settings) = try await SelahLibrary.shared.use {
-                (try DailyAlert.plan(at: now, in: .current, sent: sent, library: $0), try $0.settings())
+            let delivered = Set(await center.deliveredNotifications().map(\.request.identifier))
+            let (planned, settings) = try await SelahLibrary.shared.use {
+                (try DailyAlert.plan(at: now, in: .current, library: $0), try $0.settings())
             }
+            var scheduled = DailyAlert.sent(
+                Self.scheduled, waiting: waiting, delivered: delivered,
+                planned: Set(planned.map(\.date)), today: Day.text(now, in: .current), now: now
+            )
+            let alerts = planned.filter { scheduled[$0.date] == nil }
             if settings.reminder {
                 try await center.add(Reminder.request(hour: settings.reminderHour, minute: settings.reminderMinute))
             } else {
