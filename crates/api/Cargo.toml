@@ -1,0 +1,13 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Runs the files in migrations/ in order, and remembers which ones a database already has.
+refinery = { version = "0.10", default-features = false, features = ["tokio-postgres"] }
+# Runs async code. tokio-postgres needs it, and so will Axum.
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# Talks to Postgres.
+tokio-postgres = "0.7"
