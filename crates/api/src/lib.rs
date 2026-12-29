@@ -1,8 +1,10 @@
-//! The server that sends devotionals to phones.
+//! The server that sends devotionals to phones, and the timed job for the daily alert.
 
+pub mod alerts;
 mod database;
 mod devotionals;
 mod error;
+mod firebase;
 
 use axum::routing::get;
 use axum::{Json, Router};
@@ -10,6 +12,7 @@ use deadpool_postgres::Pool;
 use serde_json::{Value, json};
 
 pub use database::{address, confirm_if_remote, connect, is_local, migrate, pool};
+pub use firebase::Firebase;
 
 /// Every route. The same router runs on a laptop and on AWS Lambda.
 pub fn router(db: Pool) -> Router {

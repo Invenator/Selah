@@ -9,10 +9,14 @@ default-run = "api"
 # The web server: routes, query parameters and JSON replies.
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
 # Times in requests. The domain types use it too.
-chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono = { version = "0.4", default-features = false, features = ["now", "std"] }
+# The rules and names of every time zone, so the alert goes out at 5:30 AM in each.
+chrono-tz = "0.10"
 # Keeps a few database connections open and shares them between requests.
 deadpool-postgres = "0.15"
-# Lets the same routes run on AWS Lambda.
+# Signs the request that lets the alert job use Firebase. Uses the same encryption as above.
+jsonwebtoken = { version = "10", features = ["aws_lc_rs"] }
+# Lets the same routes, and the timed job, run on AWS Lambda.
 lambda_http = { version = "1", default-features = false, features = ["apigw_http"] }
 # Runs the files in migrations/ in order, and remembers which ones a database already has.
 refinery = { version = "0.10", default-features = false, features = ["tokio-postgres"] }
@@ -33,9 +37,15 @@ tokio-postgres-rustls = { version = "0.14", default-features = false }
 tracing = "0.1"
 # Prints what tracing records.
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
+# Sends the alerts to Firebase. The phone core uses it too.
+ureq = "3"
 # The public list of certificate authorities to trust, so Neon's certificate can be checked.
 webpki-roots = "1"
 
 [dev-dependencies]
+# Reads the sign-in request in a test. Already part of the build.
+base64 = "0.22"
+# Lets a test check that the server and the phones name the alert topics the same way.
+selah-core = { path = "../core" }
 # Sends requests to the routes in tests, without opening a port.
 tower = { version = "0.5", default-features = false, features = ["util"] }

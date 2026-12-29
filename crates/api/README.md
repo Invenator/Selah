@@ -1,6 +1,6 @@
 # API
 
-The server that sends devotionals to phones.
+The server that sends devotionals to phones, and the job that sends the daily alert.
 
 | Route | What it returns |
 | --- | --- |
@@ -38,6 +38,19 @@ curl localhost:8080/v1/devotionals
 ```
 
 Set `PORT` to use another port. Only your own computer can reach it. On AWS Lambda the same program answers Lambda's requests instead of opening a port. It never runs the migrations itself.
+
+## The daily alert
+
+`alert-job` runs on AWS every 15 minutes (`infra/aws/README.md`). It only runs there.
+
+To send today's alert to one time zone now, for a demo or a test, run this from the repo root. It needs the Firebase key file, which must stay outside the repo:
+
+```
+export GOOGLE_APPLICATION_CREDENTIALS=~/path/to/the-firebase-key.json
+cargo run -p api --bin send-alert -- America/Toronto
+```
+
+Use the time zone the phone is set to. It asks you to type `yes`, then **every Android phone in that time zone with the daily alert on** shows it. It skips the once-a-day check, so it can be sent again.
 
 ## Test on Postgres
 
