@@ -3,12 +3,14 @@ import SwiftUI
 // One past devotional, in the same layout as Today.
 struct ReaderScreen: View {
     let textSize: Int
+    let onOpenText: (() -> Void)?
 
     @State private var model: ReaderModel
     @Environment(\.colorScheme) private var colorScheme
 
-    init(date: String, textSize: Int) {
+    init(date: String, textSize: Int, onOpenText: (() -> Void)?) {
         self.textSize = textSize
+        self.onOpenText = onOpenText
         _model = State(initialValue: ReaderModel(date: date))
     }
 
@@ -32,6 +34,7 @@ struct ReaderScreen: View {
             .pageColumn(edges)
             .background(alignment: .top) { sky(height: edges.top + 194).pinnedToTop() }
         }
+        .toolbar { TextButton(action: onOpenText) }
         .task { await model.load() }
     }
 

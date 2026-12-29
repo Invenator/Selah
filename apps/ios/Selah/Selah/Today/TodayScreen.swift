@@ -5,8 +5,11 @@ struct TodayScreen: View {
     let model: TodayModel
     // Nil until the opened days have loaded.
     let opened: OpenedDays?
+    let textSize: Int
     let onOpenDay: (String) -> Void
     let onOpenCalendar: () -> Void
+    // Nil until there are settings to change.
+    let onOpenText: (() -> Void)?
     let onReadPast: () -> Void
 
     var body: some View {
@@ -18,6 +21,7 @@ struct TodayScreen: View {
                 } else {
                     ToolbarItem(placement: .topBarLeading) { SelahName() }
                 }
+                TextButton(action: onOpenText)
             }
     }
 
@@ -34,7 +38,7 @@ struct TodayScreen: View {
             SkyPage(partOfDay: model.partOfDay, date: devotional.date) {
                 weekStrip(devotional.date)
                 VStack(spacing: 32) {
-                    DevotionalContent(devotional: devotional, textSize: model.textSize)
+                    DevotionalContent(devotional: devotional, textSize: textSize)
                     PageFooter()
                 }
                 .padding(.top, 24)

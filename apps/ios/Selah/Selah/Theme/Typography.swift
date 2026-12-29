@@ -57,6 +57,7 @@ struct TypeStyle {
     static let cardTitle = TypeStyle(face: .fraunces, weight: 600, size: 23, line: 29, growsLike: .title2)
     static let footerName = TypeStyle(face: .fraunces, weight: 600, size: 22, line: 28, growsLike: .title2)
     static let author = TypeStyle(face: .fraunces, weight: 600, size: 18, line: 24)
+    static let iconLetters = TypeStyle(face: .fraunces, weight: 600, size: 15, line: 18)
     static let date = TypeStyle(face: .nunitoSans, weight: 600, size: 16, line: 22)
     static let sheetTitle = TypeStyle(face: .nunitoSans, weight: 800, size: 17, line: 24)
     static let dayNumber = TypeStyle(face: .nunitoSans, weight: 600, size: 16, line: 22)
