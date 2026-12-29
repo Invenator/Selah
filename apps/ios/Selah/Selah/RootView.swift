@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Tab {
-    case today, past
+    case today, past, settings
 }
 
 // The whole app: a page for each tab, with the Reader on top when a day is open.
@@ -9,12 +9,13 @@ enum Tab {
 struct RootView: View {
     let today: TodayModel
     let past: PastModel
+    let settings: SettingsModel
 
     @State private var tab = Tab.today
     // The dates open in the Reader, one list per tab.
     @State private var todayPath: [String] = []
     @State private var pastPath: [String] = []
-    @State private var choosingDate = false
+    @State private var sheet: Sheet?
 
     var body: some View {
         TabView(selection: $tab) {
@@ -22,8 +23,10 @@ struct RootView: View {
                 TodayScreen(
                     model: today,
                     opened: past.opened,
+                    textSize: settings.textSize,
                     onOpenDay: open,
-                    onOpenCalendar: { choosingDate = true },
+                    onOpenCalendar: { sheet = .calendar },
+                    onOpenText: openText,
                     onReadPast: { tab = .past }
                 )
                 .navigationDestination(for: String.self, destination: reader)
@@ -36,16 +39,27 @@ struct RootView: View {
                     state: past.state,
                     onRetry: past.retry,
                     onOpenDay: open,
-                    onOpenCalendar: { choosingDate = true }
+                    onOpenCalendar: { sheet = .calendar }
                 )
                 .navigationDestination(for: String.self, destination: reader)
             }
             .tabItem { Label("Past", image: tab == .past ? .pastTabChosen : .pastTab) }
             .tag(Tab.past)
+
+            NavigationStack {
+                SettingsScreen(settings: settings.settings, onOpenText: { sheet = .text })
+            }
+            .tabItem { Label("Settings", image: tab == .settings ? .settingsTabChosen : .settingsTab) }
+            .tag(Tab.settings)
         }
         .tint(Palette.accent)
-        .sheet(isPresented: $choosingDate) {
-            if let opened = past.opened { CalendarSheet(opened: opened, onPick: open) }
+        .sheet(item: $sheet) { sheet in
+            switch sheet {
+            case .calendar:
+                if let opened = past.opened { CalendarSheet(opened: opened, onPick: open) }
+            case .text:
+                if let saved = settings.settings { TextSheet(settings: saved, onChange: settings.change) }
+            }
         }
         // A new day starts on its own page, not in the devotional left open yesterday.
         .onChange(of: today.state.date) { old, _ in
@@ -54,15 +68,26 @@ struct RootView: View {
     }
 
     private func reader(_ date: String) -> some View {
-        ReaderScreen(date: date, textSize: today.textSize)
+        ReaderScreen(date: date, textSize: settings.textSize, onOpenText: openText)
+    }
+
+    private var openText: (() -> Void)? {
+        settings.settings == nil ? nil : { sheet = .text }
     }
 
     private func open(_ date: String) {
-        choosingDate = false
+        sheet = nil
         switch tab {
         // On Today, today's devotional is already the page itself.
         case .today: todayPath = date == past.opened?.today ? [] : [date]
         case .past: pastPath = [date]
+        case .settings: break // nothing opens a day from Settings
         }
     }
+}
+
+private enum Sheet: Identifiable {
+    case calendar, text
+
+    var id: Self { self }
 }

@@ -22,12 +22,7 @@ enum TodayState: Equatable, Sendable {
 @Observable
 final class TodayModel {
     private(set) var state = TodayState.loading
-    // The saved settings, once they have been read.
-    private(set) var settings: Settings?
     private(set) var partOfDay = PartOfDay.now
-
-    // Medium until the settings have been read.
-    var textSize: Int { Int(settings?.textSize ?? 2) }
 
     private var loading: Task<Void, Never>?
 
@@ -36,11 +31,9 @@ final class TodayModel {
     func refresh() {
         loading?.cancel()
         loading = Task {
-            let today = Day.today()
-            let (fresh, settings) = await Self.load(today)
+            let fresh = await Self.load(Day.today())
             guard !Task.isCancelled else { return }
             partOfDay = .now
-            if let settings { self.settings = settings }
             if fresh != state { state = fresh }
         }
     }
@@ -50,15 +43,13 @@ final class TodayModel {
         refresh()
     }
 
-    private nonisolated static func load(_ today: String) async -> (TodayState, Settings?) {
+    private nonisolated static func load(_ today: String) async -> TodayState {
         do {
-            return try await SelahLibrary.shared.use { library in
-                (try state(for: today, in: library), try library.settings())
-            }
+            return try await SelahLibrary.shared.use { try state(for: today, in: $0) }
         } catch {
             Logger(subsystem: "org.godsembassy.selah", category: "today")
                 .error("Couldn't load today's devotional: \(error)")
-            return (.failed(date: today), nil)
+            return .failed(date: today)
         }
     }
 

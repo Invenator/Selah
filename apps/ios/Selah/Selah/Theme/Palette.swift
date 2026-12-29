@@ -18,6 +18,7 @@ enum Palette {
         UIColor(hex: 0xFFD700).withAlphaComponent($0.userInterfaceStyle == .dark ? 0.16 : 0.24)
     })
     static let sheet = Color(dawn: 0xFFF8F1, dusk: 0x211F2C)
+    static let track = Color(dawn: 0xF3E9DF, dusk: 0x302D3D)
     static let hairline = Color(dawn: 0xF1E7DD, dusk: 0x34313F)
     static let doneTick = Color(dawn: 0x3F7D5A, dusk: 0x8CCFA8)
     static let shadow = Color(dawn: 0x784828, dusk: 0x000000)

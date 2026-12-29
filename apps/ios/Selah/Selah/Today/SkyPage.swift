@@ -76,11 +76,11 @@ private struct Sky: View {
     }
 
     // From the mockup: beside the greeting in the morning, high in the afternoon, and setting
-    // under the date in the evening. Large text leaves no room beside it, so it stays under the date.
+    // under the date in the evening. In the afternoon it keeps clear of the bar's buttons. Large text leaves no room beside it, so it stays under the date.
     private var sun: (top: CGFloat, right: CGFloat, size: CGFloat) {
         if partOfDay == .evening || typeSize > .xxLarge { return (dateBottom - 2, 118, 58) }
         if partOfDay == .morning { return (greetingTop + 20, 40, 60) }
-        return (greetingTop - 60, 66, 52)
+        return (greetingTop - 62, 128, 52)
     }
 }
 

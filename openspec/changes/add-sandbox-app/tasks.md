@@ -20,7 +20,7 @@
 
 - [x] 4.1 Today in Morning Light
 - [x] 4.2 Past, Reader, week strip, calendar and bottom bar, as `ui-flows` describes. Verify with unit tests that future days and days with no devotional cannot be picked, and look the same
-- [ ] 4.3 Settings, and the text and appearance sheet. Verify the page behind changes at once and the choice survives a restart
+- [x] 4.3 Settings, and the text and appearance sheet. Verify the page behind changes at once and the choice survives a restart
 - [ ] 4.4 Share: preview, picture and text. Verify every key verse in the backup set fits, and dark mode and large text give the same picture
 - [ ] 4.5 Daily alert and personal reminder set by the phone
 - [ ] 4.6 Try it on a real phone

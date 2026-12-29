@@ -8,7 +8,7 @@ Update this file in the same pull request whenever a stage starts, finishes or m
 
 **Before the Pastor sees it (Dec 28-29)**
 
-1. **iPhone screens** (Greatness). Today, Past and the Reader are built and checked in the simulator. Settings and Share come next, each in its own pull request. Still to do: try them on a real iPhone.
+1. **iPhone screens** (Greatness). Today, Past, the Reader and Settings are built and checked in the simulator. Share comes next. Still to do: try them on a real iPhone.
 2. **Android Past, Settings and Share** (David). Done, on `main` (#48, #49, #50). The iPhone will share the same way ([decision 0013](decisions/0013-share-picture-and-text.md)).
 3. **The demo shows the real date** (both). Chosen by Greatness. Every build follows the phone's own date. On Dec 29 both apps show "Today's devotional isn't here yet" and offer Dec 28, unless the Pastor's Dec 29 devotional is added and both apps are rebuilt.
 4. **Install on real phones** (both). The Android app file comes from David's laptop. iPhones are set up from Xcode with the test ID `org.godsembassy.selah.dev`.
@@ -29,7 +29,7 @@ The demo needs no server or alerts. It reads the devotionals stored inside the a
 - Shared core: devotionals saved on the phone, opened at local midnight, settings, alert times, sync and share text (#44).
 - Android Today screen, tried on a real phone (#46).
 - Android Past, Reader, calendar, Settings and Share screens (#48, #49, #50).
-- iPhone Today, Past, Reader and calendar screens, tried in the simulator.
+- iPhone Today, Past, Reader, calendar and Settings screens, tried in the simulator.
 - Devotionals: 34 with a date (Nov 2 to Dec 28, with gaps) and 5 undated ones that are never shown ([decision 0012](decisions/0012-november-december-devotionals.md)). Six are also stored inside the app: Dec 18, 21 to 24, and 28.
 - Specs for the server, alerts and saving ahead (`openspec/changes/`).
 - AWS, Neon and Firebase accounts ([decision 0010](decisions/0010-accounts.md)).
@@ -48,7 +48,7 @@ The demo needs no server or alerts. It reads the devotionals stored inside the a
 | 3. Design lock | Dec 27 | Morning Light. Both apps build from `design/themes/morning-light.md` | Done |
 | 4. Devotional files | Dec 27-28 | The Pastor's devotionals as `.md` files | Done for everything received. Nothing yet after Dec 28 |
 | 5. Shared core | Dec 27-28 | Saving on the phone, midnight opening, settings, sync | Done |
-| 6. Sandbox app | Dec 28-29 | Today screen on both phones, offline. More screens if time allows | Android done, except alerts. iPhone has Today, Past and the Reader, still to be tried on a real phone |
+| 6. Sandbox app | Dec 28-29 | Today screen on both phones, offline. More screens if time allows | Android done, except alerts. iPhone has Today, Past, the Reader and Settings, still to be tried on a real phone |
 | 7. Show the Pastor | Dec 29, evening | Android app file for anyone; up to 3 iPhones set up from Xcode | Not started |
 | 8. Server | Dec 30-31 | Neon tables, import tool, API on AWS Lambda | Not started; specs and accounts ready |
 | 9. Alerts and remaining screens | Dec 30 - Jan 5 | 5:30 AM alert, personal reminder | Not started |

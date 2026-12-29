@@ -57,6 +57,23 @@ struct BarPage<Content: View>: View {
     }
 }
 
+// The "Aa" button that opens the text and appearance sheet.
+struct TextButton: ToolbarContent {
+    let action: (() -> Void)?
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            if let action {
+                Button(action: action) {
+                    Text(verbatim: "Aa").typeStyle(.author).dynamicTypeSize(.large)
+                }
+                .foregroundStyle(Palette.text)
+                .accessibilityLabel("Text and appearance")
+            }
+        }
+    }
+}
+
 private extension View {
     // iOS 26 adds its own fade under the bar. Our page always reaches behind the bar, so the
     // fade would show even before scrolling.
