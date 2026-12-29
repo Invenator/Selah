@@ -41,8 +41,8 @@ class MainActivity : ComponentActivity() {
     private var alertTaps by mutableIntStateOf(0)
 
     // Android's own question. After two refusals it stops showing and answers no by itself.
-    private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-        if (!turnOnWanted()) alerts.setRefused(true)
+    private val askPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        if (!turnOnWanted() && !allowed) alerts.setRefused(true)
     }
 
     private val alertActions = AlertActions(
@@ -105,6 +105,7 @@ class MainActivity : ComponentActivity() {
     // Only an alert opens the app this way while it is already running.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        alerts.setChoosingTime(false)
         alertTaps++
     }
 
