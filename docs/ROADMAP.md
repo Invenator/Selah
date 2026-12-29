@@ -39,6 +39,15 @@ The demo needs no server or alerts. It reads the devotionals stored inside the a
 - Protect `main` on GitHub (require a pull request, block force pushes and deletion). See risk R9.
 - Build both phone apps on every pull request (#41). It still points at the old core branch, so move it to `main` first.
 
+## Waiting on the server: daily alert
+
+The Android side of the alerts is built (#71 to #73) and the iPhone's is on `main`. Android gets no 5:30 AM alert until David builds the server job:
+
+- The timed job, the send-now command and their tests (tasks 2.1 to 2.3).
+- After that, the overnight test on an Android phone (task 3.4) and the final repo check (4.1).
+
+The task list is in `openspec/changes/add-daily-alert-and-saving-ahead/tasks.md`.
+
 ## Stages
 
 | Stage | Dates | What | Status |
