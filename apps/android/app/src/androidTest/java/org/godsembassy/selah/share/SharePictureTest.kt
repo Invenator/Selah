@@ -60,6 +60,7 @@ class SharePictureTest {
     }
 
     private companion object {
-        const val LAST_DAY = "2026-12-24"
+        // Far ahead, so every devotional in the backup set is checked, including ones added later.
+        const val LAST_DAY = "2099-12-31"
     }
 }
