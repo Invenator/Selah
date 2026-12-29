@@ -2,7 +2,6 @@
 
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use tokio_postgres::config::Host;
 use tokio_postgres::{Client, Config, NoTls};
 
 /// Runs `test` on a new, migrated database. Deletes the database even if the test fails.
@@ -40,13 +39,8 @@ where
 pub fn local_server() -> Config {
     let url = std::env::var("DATABASE_URL").expect("set DATABASE_URL: see crates/api/README.md");
     let config: Config = url.parse().expect("DATABASE_URL is not a Postgres address");
-    let local = config.get_hosts().iter().all(|host| match host {
-        Host::Tcp(name) => ["localhost", "127.0.0.1", "::1"].contains(&name.as_str()),
-        Host::Unix(_) => true,
-    });
-    // A separate numeric address would be used instead of the host name.
     assert!(
-        local && config.get_hostaddrs().is_empty(),
+        api::is_local(&config),
         "the tests only run on a Postgres on this computer"
     );
     config

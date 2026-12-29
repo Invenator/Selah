@@ -28,7 +28,7 @@ export DATABASE_URL=postgres://localhost/selah_dev
 cargo run -p api --bin migrate
 ```
 
-It applies every new file in `migrations/` and is safe to run again. To change a table, add a new file. Never edit one that is already on `main`, because databases remember which files they have run.
+It applies every new file in `migrations/` and is safe to run again. If the database is not on your computer, it shows the host and asks first. `-- --yes` skips the question, for an automatic deploy. To change a table, add a new file. Never edit one that is already on `main`, because databases remember which files they have run.
 
 ## Run the server
 
@@ -46,6 +46,10 @@ DATABASE_URL=postgres://localhost/selah_test cargo test -p api -- --ignored
 ```
 
 Each test gets its own new database on the same Postgres, deleted afterwards. The tests refuse any address that is not on your own computer. These tests are skipped by a plain `cargo test`, so nobody needs Postgres just to work on the apps.
+
+## Encryption
+
+A Postgres on your own computer is reached without encryption. Any other must offer it, with a certificate we can check, or the connection fails. `sslmode` in the address can't turn this off. The rule is in `src/database.rs`, and the server, `migrate` and the import tool all use it.
 
 ## For the import tool
 

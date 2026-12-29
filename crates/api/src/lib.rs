@@ -9,7 +9,7 @@ use axum::{Json, Router};
 use deadpool_postgres::Pool;
 use serde_json::{Value, json};
 
-pub use database::{migrate, pool};
+pub use database::{address, confirm_if_remote, connect, is_local, migrate, pool};
 
 /// Every route. The same router runs on a laptop and on AWS Lambda.
 pub fn router(db: Pool) -> Router {
