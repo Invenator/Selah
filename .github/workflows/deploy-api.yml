@@ -149,10 +149,8 @@ jobs:
           curl -sS --fail --max-time 20 --retry 5 --retry-all-errors "$url/health"
           echo
 
-          # TODO: make this an error once the server can reach Neon (task 4.2).
-          code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' "$url/v1/devotionals" || true)
-          if [ "$code" = 200 ]; then
-            echo "Devotionals: OK"
-          else
-            echo "::warning::The server is up, but /v1/devotionals answered $code"
-          fi
+          # Asks for changes since now, so the public log never shows a devotional. It still
+          # goes through the database, which can take a moment to wake up.
+          curl -sS --fail --max-time 20 --retry 5 --retry-all-errors \
+            "$url/v1/devotionals?updated_since=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo
