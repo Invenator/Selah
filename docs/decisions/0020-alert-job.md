@@ -11,6 +11,8 @@ Date: 2026-12-29. Status: PROPOSED, accepted when its pull request is merged. Pl
 | The key is a setting on the function, cut down to the three parts used | The same way as `DATABASE_URL`, and free | AWS Secrets Manager, which costs money per secret | Claude |
 | Talk to Google with two plain web requests | Google has no Rust library of its own, and two requests are all the job needs | A community Google library, with many more parts | Claude |
 | The job is left out until `selah-setup` is updated and the key secret exists | Merging can't break the API's deploy | Failing the deploy | Claude |
+| Once the job is running, a deploy that would delete it fails | A removed secret would otherwise stop the alerts with only a warning | Deleting it with a warning | Claude |
+| Every run that has a time zone due signs in to Firebase, and so does the deploy's check | A bad key shows at deploy, not on the morning of an alert | Signing in only when there is something to send | Claude |
 | The job works from the time its run was meant for | A late or repeated run sends the same alerts | The time it happens to start | Claude |
 | AWS tries a failed run twice more, and emails after a failure | Phones show one alert a day, so a repeat does no harm, and a silent failure would go unnoticed | No retry; no email | Claude |
 | `send-alert` takes one time zone, asks for "yes", and runs on a laptop | It can't alert everyone by accident | Sending to every time zone; a button on GitHub | Claude |

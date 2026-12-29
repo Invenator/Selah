@@ -100,6 +100,7 @@ jobs:
           mask-aws-account-id: true
 
       - name: Deploy
+        id: deploy
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -141,6 +142,13 @@ jobs:
             echo "::notice::At most $limit copies can run, which is this AWS account's own limit"
           fi
 
+          # Deploying without the key would delete a job that is working, so stop instead.
+          if [ -z "$firebase" ] && aws cloudformation describe-stack-resource --stack-name selah-api \
+            --logical-resource-id AlertJob >/dev/null 2>&1; then
+            echo "::error::The alert job is running, and this deploy would delete it. See infra/aws/README.md"
+            exit 1
+          fi
+
           # A first deploy that failed leaves an empty stack that can't be updated.
           status=$(aws cloudformation describe-stacks --stack-name selah-api --output text \
             --query 'Stacks[0].StackStatus' 2>/dev/null || true)
@@ -154,16 +162,7 @@ jobs:
             "BuildsBucket=$bucket" "BuildKey=$key" "RoleArn=$role" \
             "MaxCopies=$cap" "DatabaseUrl=$DATABASE_URL" \
             "AlertsBuildKey=$alerts_key" "FirebaseAccount=$firebase"
-
-          # Runs the job once for a day with no devotional, so it reaches the database and
-          # sends nothing. Its reply stays out of this public log.
-          if [ -n "$firebase" ]; then
-            failed=$(aws lambda invoke --function-name selah-alerts --output text \
-              --cli-binary-format raw-in-base64-out --payload '{"time":"2000-01-01T00:00:00Z"}' \
-              --query FunctionError reply.json)
-            [ "$failed" = None ] ||
-              { echo "::error::The alert job failed. See the log group /aws/lambda/selah-alerts"; exit 1; }
-          fi
+          if [ -n "$firebase" ]; then echo "alerts=yes" >> "$GITHUB_OUTPUT"; fi
 
       - name: Say why AWS refused
         if: failure()
@@ -189,3 +188,14 @@ jobs:
           curl -sS --fail --max-time 20 --retry 5 --retry-all-errors \
             "$url/v1/devotionals?updated_since=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           echo
+
+      # Runs the job once for a day with no devotional: it reaches the database and signs in
+      # to Firebase, and sends nothing. Its reply stays out of this public log.
+      - name: Check the alert job
+        if: steps.deploy.outputs.alerts == 'yes'
+        run: |
+          failed=$(aws lambda invoke --function-name selah-alerts --output text \
+            --cli-binary-format raw-in-base64-out --payload '{"time":"2000-01-01T00:00:00Z"}' \
+            --query FunctionError reply.json)
+          [ "$failed" = None ] ||
+            { echo "::error::The alert job failed. See the log group /aws/lambda/selah-alerts"; exit 1; }

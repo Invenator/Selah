@@ -26,7 +26,7 @@ When `setup.yml` changes, open the `selah-setup` stack, choose **Update**, and u
 
 `selah-alerts` runs every 15 minutes and sends the 5:30 AM alert to the time zones where it has just turned 5:30, if that day has a devotional ([decision 0020](../../docs/decisions/0020-alert-job.md)).
 
-It needs two things. Until both are there, the deploy leaves it out and says so:
+It needs two things. Until both are there, the deploy leaves it out and says so. Once it is running, a deploy that is missing either one fails, so it is never deleted by accident. The deploy also runs it once, which checks that the key can sign in:
 
 1. The GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT`: the whole key file from **Firebase console > Project settings > Service accounts > Generate new private key**.
 2. A `selah-setup` stack made from the current `setup.yml`. To update an older one: **CloudFormation > `selah-setup` > Update stack > Make a direct update > Replace existing template > Upload**, keep the values, tick the IAM box, **Submit**, and wait for `UPDATE_COMPLETE`.

@@ -45,6 +45,7 @@ fn run(args: &[String]) -> Result<(), String> {
         "This shows the alert on every Android phone on the topic {} that has the daily alert on.",
         topic(zone.name())
     );
+    println!("It does not check that today has a devotional.");
     if ask && !says_yes()? {
         return Err("Stopped. Nothing was sent.".to_string());
     }

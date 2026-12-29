@@ -50,7 +50,7 @@ export GOOGLE_APPLICATION_CREDENTIALS=~/path/to/the-firebase-key.json
 cargo run -p api --bin send-alert -- America/Toronto
 ```
 
-Use the time zone the phone is set to. It asks you to type `yes`, then **every Android phone in that time zone with the daily alert on** shows it. It skips the once-a-day check, so it can be sent again.
+Use the time zone the phone is set to. It asks you to type `yes`, then **every Android phone in that time zone with the daily alert on** shows it. It skips the once-a-day check, so it can be sent again. It does not look in the database, so on a day with no devotional it still says one is ready.
 
 ## Test on Postgres
 

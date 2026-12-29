@@ -14,7 +14,8 @@ async fn main() -> Result<(), Error> {
     lambda_runtime::run(service_fn(|event| async move {
         // Returning an error makes AWS try again, twice. Phones show one alert a day, so
         // a message that arrives twice does no harm.
-        run(event).await.inspect_err(|e| tracing::error!("{e}"))
+        // The long form names the cause, such as why the database refused. It holds no secret.
+        run(event).await.inspect_err(|e| tracing::error!("{e:?}"))
     }))
     .await
 }
@@ -26,6 +27,10 @@ async fn run(event: LambdaEvent<Value>) -> Result<(), Error> {
         Some(time) => DateTime::parse_from_rfc3339(time)?.to_utc(),
         None => now,
     };
+    // Some quarter hours are nobody's 5:30 AM. Leaving the database alone then lets it sleep.
+    if api::alerts::due(slot).is_empty() {
+        return Ok(());
+    }
     // Neither value is ever printed.
     let url = env::var("DATABASE_URL").map_err(|_| "DATABASE_URL is not set")?;
     let key =
@@ -37,10 +42,9 @@ async fn run(event: LambdaEvent<Value>) -> Result<(), Error> {
     let db = api::connect(config).await?;
     let messages = api::alerts::messages(&db, slot, now).await?;
     let count = messages.len();
-    if count > 0 {
-        // Sending waits on the network, so it gets a thread of its own.
-        tokio::task::spawn_blocking(move || Firebase::sign_in(&key)?.send_all(&messages)).await??;
-    }
+    // Signs in even with nothing to send, so a bad key shows at once and not on the day.
+    // Both steps wait on the network, so they get a thread of their own.
+    tokio::task::spawn_blocking(move || Firebase::sign_in(&key)?.send_all(&messages)).await??;
     tracing::info!("sent the alert to {count} time zones");
     Ok(())
 }

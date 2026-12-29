@@ -181,6 +181,13 @@ mod tests {
     }
 
     #[test]
+    fn some_slots_are_nobodys_morning_but_the_deploy_check_is_not_one() {
+        assert_eq!(due(utc("2026-12-29T10:15:00Z")), vec![]);
+        // The deploy runs the job for this time, so it must reach the database and Firebase.
+        assert!(!due(utc("2000-01-01T00:00:00Z")).is_empty());
+    }
+
+    #[test]
     fn it_expires_at_local_midnight() {
         let due = Due {
             zone: chrono_tz::America::Toronto,
