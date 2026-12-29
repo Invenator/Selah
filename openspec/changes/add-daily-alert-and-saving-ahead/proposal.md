@@ -17,7 +17,7 @@ The Pastor wants people to be told when the day's devotional is ready, to set th
 - `saving-ahead`: what the phone saves, when a devotional opens and what must stay hidden.
 
 ### Modified Capabilities
-None.
+- `ui-flows`: when permission is first given from Settings, only the chosen alert turns on.
 
 ## Impact
 

@@ -1,0 +1,93 @@
+# Builds both phone apps on pull requests that touch them. Needs no secrets.
+# The test builds are kept for 7 days on the run's page, under Artifacts.
+name: apps
+
+on:
+  pull_request:
+    paths:
+      - "apps/**"
+      - "crates/core/**"
+      - "crates/domain/**"
+      - "Cargo.*"
+      - ".github/workflows/apps.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # actions/checkout v7.0.1, pinned to a full commit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust and cargo-ndk
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
+          cargo install cargo-ndk --locked
+
+      - name: Install the Android NDK this project uses
+        run: |
+          ndk=$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' apps/android/app/build.gradle.kts)
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" "platforms;android-36" > /dev/null
+
+      - name: Build and test
+        working-directory: apps/android
+        run: ./gradlew assembleDebug testDebugUnitTest --no-daemon --stacktrace
+
+      - name: No generated files left for Git
+        run: test -z "$(git status --porcelain)" || { git status --short; exit 1; }
+
+      # This file is signed with a throwaway key, so it won't update an app built on a laptop.
+      # actions/upload-artifact v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: selah-android-debug
+          path: apps/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust
+        run: |
+          command -v rustup || { curl --proto '=https' -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal; echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"; }
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+
+      - name: Build the Rust core
+        run: ./apps/ios/build-core.sh
+
+      - name: Build the app for the simulator
+        run: |
+          xcodebuild -project apps/ios/Selah/Selah.xcodeproj -scheme Selah \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build
+
+      - name: No generated files left for Git
+        run: test -z "$(git status --porcelain)" || { git status --short; exit 1; }
+
+      - name: Zip the simulator app
+        run: ditto -c -k --keepParent "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Selah.app" "$RUNNER_TEMP/Selah-simulator.zip"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: selah-ios-simulator
+          path: ${{ runner.temp }}/Selah-simulator.zip
+          retention-days: 7

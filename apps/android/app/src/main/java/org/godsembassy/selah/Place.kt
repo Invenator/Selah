@@ -26,6 +26,9 @@ data class Place(
     // Choosing the tab you're already on closes its Reader.
     fun choose(next: Tab): Place = if (next == tab) read(null) else copy(tab = next)
 
+    // Tapping an alert shows Today itself. A day open in Past stays open there.
+    fun openToday(): Place = copy(tab = Tab.Today, todayReading = null)
+
     // Out of the Reader, then to Today. Null means leave the app.
     fun back(): Place? = when {
         reading != null -> read(null)

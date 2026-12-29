@@ -85,8 +85,10 @@ private struct Sky: View {
     }
 }
 
-private struct Sun: View {
+struct Sun: View {
     let size: CGFloat
+    // How far the first pale ring reaches past the sun. The second goes about twice as far.
+    var ring: CGFloat = 16
 
     var body: some View {
         Circle()
@@ -101,8 +103,8 @@ private struct Sun: View {
                 endRadius: size * 0.85
             ))
             .frame(width: size, height: size)
-            .background { Circle().fill(Palette.sunGold.opacity(0.16)).padding(-16) }
-            .background { Circle().fill(Palette.sunGold.opacity(0.08)).padding(-34) }
+            .background { Circle().fill(Palette.sunGold.opacity(0.16)).padding(-ring) }
+            .background { Circle().fill(Palette.sunGold.opacity(0.08)).padding(-ring * 2.125) }
             .background {
                 let reach = size / 2 + 90
                 RadialGradient(

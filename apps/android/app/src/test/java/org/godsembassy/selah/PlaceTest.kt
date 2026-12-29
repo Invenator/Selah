@@ -34,4 +34,10 @@ class PlaceTest {
     fun choosingTheSameTabClosesItsReader() {
         assertNull(past.read("2026-12-22").choose(Tab.Past).reading)
     }
+
+    @Test
+    fun anAlertShowsTodayAndKeepsThePastDay() {
+        val place = Place(Tab.Past, todayReading = "2026-12-20", pastReading = "2026-12-18")
+        assertEquals(Place(Tab.Today, todayReading = null, pastReading = "2026-12-18"), place.openToday())
+    }
 }

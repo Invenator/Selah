@@ -44,17 +44,18 @@ The Pastor's Google Docs --> content/devotionals/*.md --> crates/import --> Post
 crates/domain: shared types used by core, api and import
 ```
 
-Both apps show today's devotional in the Morning Light theme. Phone storage and sync are built in the core. The API and database are not built yet, so the apps read the devotionals stored inside them.
+Both apps show today's devotional in the Morning Light theme. Phone storage and sync are built in the core. The API is built but not live yet, so the apps read the devotionals stored inside them.
 
 ## Repo layout
 
 ```
-crates/domain    shared data types (core, API, import)     planned
+crates/domain    shared data types (core, API, import)     exists
 crates/core      phone logic, exposed to Swift and Kotlin  exists
-crates/api       Axum server for AWS Lambda, and the alert job   planned
+crates/api       Axum server for AWS Lambda, and the alert job   exists (server)
 crates/import    checks the .md devotionals and loads Postgres    planned
 apps/ios         SwiftUI app                               exists (Today)
 apps/android     Compose app                               exists (Today screen)
+infra/aws        AWS setup and deploy templates            exists
 openspec/        specs and change proposals                exists
 docs/            this file, RISKS.md, decisions/           exists
 .claude/         shared settings, hooks and skills         exists
@@ -157,7 +158,7 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 ## Distribution
 
 - Sandbox (2026-12-29): Android testers install the app file directly. iPhone installs come from Xcode with a free Apple account, on up to 3 iPhones, and stop opening after 7 days. It uses the test ID `org.godsembassy.selah.dev`.
-- iPhone, once the church's Apple account exists: TestFlight. Up to 100 team members need no review. Church members outside the team need a short Apple review.
+- iPhone, once the church's Apple account exists: TestFlight. Up to 100 team members need no review. Church members outside the team need a short Apple review. Before the first upload, finish the app's privacy file (risk N19, [issue #75](https://github.com/Invenator/Selah/issues/75)).
 - Android beta: the app file, then Play internal testing once a Play account exists.
 - Public Android launch: a new personal account needs a closed test with at least 12 testers for 14 straight days, then about 7 days of review. Start that early.
 - Store accounts will belong to the church. Neon, AWS and Firebase start on personal accounts and are handed over ([decision 0010](decisions/0010-accounts.md)).

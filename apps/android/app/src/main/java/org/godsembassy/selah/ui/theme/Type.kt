@@ -44,6 +44,9 @@ val NunitoSans = FontFamily(
 
 // Android sizes from the theme's "Android changes" table; others match iPhone (pt -> sp).
 val Typography = Typography(
+    displayLarge = TextStyle(   // Digits in the clock dialog
+        fontFamily = NunitoSans, fontWeight = FontWeight.Normal, fontSize = 52.sp, lineHeight = 60.sp,
+    ),
     displaySmall = TextStyle(   // Greeting
         fontFamily = Fraunces, fontWeight = FontWeight.Medium, fontSize = 36.sp, lineHeight = 42.sp,
     ),
@@ -113,6 +116,14 @@ val WeekdayStyle = TextStyle(   // "Fri" above the day in the Past list
 
 val BarTitleStyle = TextStyle(  // Devotional title in the Reader's top bar
     fontFamily = NunitoSans, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 25.sp,
+)
+
+val WelcomeNameStyle = TextStyle(  // "Selah" on the first page anyone sees
+    fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = 56.sp, lineHeight = 60.sp,
+)
+
+val WelcomeLineStyle = TextStyle(
+    fontFamily = Fraunces, fontWeight = FontWeight.Normal, fontSize = 22.sp, lineHeight = 30.sp,
 )
 
 // The share picture. Its verse takes the first of these sizes that fits.

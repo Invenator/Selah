@@ -1,0 +1,40 @@
+# The API on AWS
+
+| File | What it is |
+| --- | --- |
+| `setup.yml` | Set up once per AWS account, by hand. Lets GitHub deploy without a stored AWS key, and emails you about abuse |
+| `api.yml` | The server and its public HTTPS address. GitHub deploys it |
+
+GitHub deploys whenever a merge to `main` changes the server. To deploy by hand: **Actions > deploy-api > Run workflow**, on `main`. Never change the function in the AWS console, except to stop it.
+
+No address, key or account number goes in this repo. Reasons for all of this: [decision 0017](../../docs/decisions/0017-api-on-lambda.md).
+
+## Set up an AWS account
+
+1. In the AWS console, pick the region **US East (N. Virginia)** at the top right, and open **CloudFormation**.
+2. Choose **Create stack > With new resources**, then **Upload a template file**, and pick `infra/aws/setup.yml`.
+3. Name the stack exactly `selah-setup`. Type the email for abuse alerts, and leave the other two boxes as they are.
+4. Keep choosing **Next**. Tick the box about IAM resources, then **Submit**. Wait for `CREATE_COMPLETE`.
+5. Open the email from AWS Notifications and choose **Confirm subscription**. No alerts arrive without this.
+6. In the stack's **Outputs** tab, copy `DeployRoleArn`. In GitHub, go to **Settings > Secrets and variables > Actions > New repository secret** and save it as `AWS_DEPLOY_ROLE_ARN`.
+
+The `DATABASE_URL` secret must be there too. It is the address of the database the server reads.
+
+When `setup.yml` changes, open the `selah-setup` stack, choose **Update**, and upload the new file.
+
+## Find the server's address
+
+In CloudFormation, open the `selah-api` stack and its **Outputs** tab. `ApiUrl` is the address. Then, from any folder:
+
+```
+curl <ApiUrl>health
+```
+
+It answers `{"status":"ok"}`. Deleting the `selah-api` stack or renaming the function gives a new address, and phones would lose the server until they get a new build.
+
+## Too many requests
+
+- **The cap:** at most 5 copies of the server run at once, about 50 requests a second. Anything above that gets a 429 answer. A new AWS account may be too small to allow a cap. Then the account's own limit is the cap, and the deploy says so.
+- **The warning:** AWS emails you after more than 1,000 requests in an hour.
+- **The off switch:** in the AWS console, open **Lambda > selah-api** and choose **Throttle**. Phones keep showing their saved devotionals. To turn it back on, go to **Configuration > Concurrency > Edit**, and set 5, or **Use unreserved account concurrency** if the deploy said there is no cap.
+- **The last stop:** the account's monthly spend limit ([decision 0010](../../docs/decisions/0010-accounts.md)).

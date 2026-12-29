@@ -7,6 +7,8 @@ import OSLog
 final class SettingsModel {
     // Nil until they are read, or when they couldn't be. Pages then use the usual look.
     private(set) var settings: Settings?
+    // True once reading them has been tried, whether or not it worked.
+    private(set) var ready = false
 
     private var saving: Task<Void, Never>?
 
@@ -34,6 +36,11 @@ final class SettingsModel {
         }
     }
 
+    // Waits until the latest change is saved.
+    func saved() async {
+        await saving?.value
+    }
+
     // Starts from what is saved now, so changing one setting never undoes another.
     nonisolated static func save(_ edit: (inout Settings) -> Void, in library: DevotionalLibraryProtocol) throws {
         var saved = try library.settings()
@@ -47,6 +54,7 @@ final class SettingsModel {
         } catch {
             Self.log.error("Couldn't read the settings: \(error)")
         }
+        ready = true
     }
 
     private nonisolated static let log = Logger(subsystem: "org.godsembassy.selah", category: "settings")

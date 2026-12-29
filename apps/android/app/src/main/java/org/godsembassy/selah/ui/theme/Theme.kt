@@ -70,6 +70,10 @@ data class SelahColors(
     val headerMuted: Color,
     val segmentOff: Color,
     val dayTint: Color,
+    val sunInk: Color,
+    val sunTint: Color,
+    val moonInk: Color,
+    val moonTint: Color,
     val skyMorning: List<Color>,
     val skyAfternoon: List<Color>,
     val skyEvening: List<Color>,
@@ -77,12 +81,12 @@ data class SelahColors(
 
 private val DawnSelahColors = SelahColors(
     DawnDoneTick, SunGold, DawnText, SunLight, SunEdge, SunHaze, DawnHeaderMuted, DawnSegmentOff,
-    DawnDayTint, DawnSkyMorning, DawnSkyAfternoon, DawnSkyEvening,
+    DawnDayTint, DawnSunInk, SunTint, DawnMoonInk, MoonTint, DawnSkyMorning, DawnSkyAfternoon, DawnSkyEvening,
 )
 
 private val DuskSelahColors = SelahColors(
     DuskDoneTick, SunGold, DawnText, SunLight, SunEdge, SunHaze, DuskHeaderMuted, DuskSegmentOff,
-    DuskDayTint, DuskSkyMorning, DuskSkyAfternoon, DuskSkyEvening,
+    DuskDayTint, DuskSunInk, SunTint, DuskMoonInk, MoonTint, DuskSkyMorning, DuskSkyAfternoon, DuskSkyEvening,
 )
 
 private val LocalSelahColors = staticCompositionLocalOf { DawnSelahColors }

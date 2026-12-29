@@ -24,6 +24,15 @@
     <string name="try_again">Try again</string>
     <string name="read_past">Read past devotionals</string>
 
+    <!-- The first launch. The iPhone uses the same words. -->
+    <string name="welcome_line">A few quiet minutes with God, every morning.</string>
+    <string name="begin">Begin</string>
+    <string name="alerts_page_title">A gentle morning alert</string>
+    <string name="alerts_page_body">Selah can tell you at 5:30 AM when the day\'s devotional is ready. In Settings you can turn this off, or add a reminder at a time you pick.</string>
+    <string name="alerts_page_next">Next, your phone will ask to allow notifications.</string>
+    <string name="continue_label">Continue</string>
+    <string name="not_now">Not now</string>
+
     <!-- Bottom bar -->
     <string name="tab_today">Today</string>
     <string name="tab_past">Past</string>
@@ -57,6 +66,23 @@
     <string name="church">Church</string>
     <string name="version">Version</string>
     <string name="version_beta">%1$s beta</string>
+
+    <!-- Settings: the daily alert and the personal reminder. The iPhone uses the same words. -->
+    <string name="settings_alerts">Alerts</string>
+    <string name="daily_alert">Daily alert</string>
+    <string name="daily_alert_title">Today\'s devotional is ready</string>
+    <string name="daily_alert_text">Take a few quiet minutes with God.</string>
+    <string name="personal_reminder">Personal reminder</string>
+    <string name="reminder_title">Time for your devotional</string>
+    <string name="reminder_text">Your reminder to read today.</string>
+    <string name="reminder_time">Time</string>
+    <string name="reminder_time_title">Choose a time</string>
+    <string name="alerts_note">The daily alert tells you at 5:30 AM that today\'s devotional is ready. The reminder comes every day at the time you pick.</string>
+    <string name="alerts_refused">Notifications are off for Selah, so alerts stay off. To turn them on, allow notifications for Selah in Android Settings.</string>
+    <string name="reminder_late">Your reminder may come late. To get it on time, allow \"Alarms &amp; reminders\" for Selah.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
 
     <!-- Share preview -->
     <string name="share">Share</string>

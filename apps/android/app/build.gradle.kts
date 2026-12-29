@@ -3,6 +3,14 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Firebase's settings file is kept out of this public repo (decision 0010). Without it, as in CI,
+// the app still builds and runs, but the daily alert never arrives.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+} else {
+    logger.warn("No app/google-services.json, so this build can't get the daily alert.")
+}
+
 android {
     namespace = "org.godsembassy.selah"
     compileSdk {
@@ -47,6 +55,13 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
+    constraints {
+        implementation(libs.androidx.fragment) {
+            because("Firebase asks for a copy too old for the permission question, and release builds refuse it")
+        }
+    }
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

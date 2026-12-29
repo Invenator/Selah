@@ -7,7 +7,7 @@
 
 ## 2. Builds
 
-- [ ] 2.1 Build both apps on GitHub for pull requests that touch them
+- [x] 2.1 Build both apps on GitHub for pull requests that touch them
 - [x] 2.2 Use `org.godsembassy.selah.dev` for sandbox builds
 
 ## 3. Android

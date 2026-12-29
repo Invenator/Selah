@@ -1,10 +1,14 @@
 import SwiftUI
 
-// Reading and About. The reminder controls join when the alerts are built.
+// Reading, Alerts and About.
 struct SettingsScreen: View {
     // Nil when they couldn't be read, and then there is nothing to change.
     let settings: Settings?
+    let alertsAllowed: Bool
+    let alertsRefused: Bool
     let onOpenText: () -> Void
+    let onAlert: (AlertKind, Bool) async -> Bool
+    let onReminderTime: (Date) -> Void
 
     var body: some View {
         BarPage(title: "Settings") { edges in
@@ -27,6 +31,13 @@ struct SettingsScreen: View {
                             }
                         }
                     }
+                    AlertRows(
+                        settings: settings,
+                        allowed: alertsAllowed,
+                        refused: alertsRefused,
+                        onSwitch: onAlert,
+                        onTime: onReminderTime
+                    )
                 }
                 SettingsGroup(title: "About") {
                     SettingRow(label: "Church", value: "God's Embassy") {
@@ -50,7 +61,7 @@ struct SettingsScreen: View {
     private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
 }
 
-private struct SettingsGroup<Rows: View>: View {
+struct SettingsGroup<Rows: View>: View {
     let title: LocalizedStringKey
     @ViewBuilder let rows: Rows
 
@@ -115,14 +126,15 @@ private struct SettingRow<Picture: View>: View {
     }
 }
 
-private struct RowIcon<Picture: View>: View {
+struct RowIcon<Picture: View>: View {
     var tint = Palette.accentTint
+    var ink = Palette.accent
     @ViewBuilder let picture: Picture
 
     var body: some View {
         picture
             .font(.system(size: 17, weight: .medium))
-            .foregroundStyle(Palette.accent)
+            .foregroundStyle(ink)
             .dynamicTypeSize(.large) // the circle stays one size, so what is in it does too
             .frame(width: 32, height: 32)
             .background(tint, in: .circle)
@@ -130,7 +142,7 @@ private struct RowIcon<Picture: View>: View {
 }
 
 // Starts under the label, not under the icon.
-private struct RowLine: View {
+struct RowLine: View {
     var body: some View {
         Rectangle().fill(Palette.hairline).frame(height: 1).padding(.leading, 62)
     }
