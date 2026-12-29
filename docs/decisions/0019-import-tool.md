@@ -1,4 +1,4 @@
-# 0018. How devotionals are imported, and how we connect to Neon
+# 0019. How devotionals are imported, and how we connect to Neon
 
 Date: 2026-12-29. Status: PROPOSED, accepted when its pull request is merged. Plan: `openspec/changes/add-devotional-server/` (group 2). How to use it: [crates/import/README.md](../../crates/import/README.md).
 
