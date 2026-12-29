@@ -189,6 +189,10 @@ pub fn check(name: &str, is_undated: bool, text: &str) -> Result<DevotionalFile,
     })?;
 
     let mut wrong = Vec::new();
+    // The database knows a row by its file name, so this would replace that day's devotional.
+    if is_undated && is_real_date(stem) {
+        wrong.push("has a date as its name, but is under undated/".to_string());
+    }
     let date = check_date(stem, is_undated, fields.date, &mut wrong);
     let verse = fields.key_verse.unwrap_or_else(|| {
         wrong.push("key_verse: is missing".to_string());
@@ -270,6 +274,9 @@ fn check_prayer_points(points: Option<Vec<String>>, wrong: &mut Vec<String>) -> 
         wrong.push("prayer_points: is missing".to_string());
         return Vec::new();
     };
+    if points.is_empty() {
+        wrong.push("prayer_points: is empty".to_string());
+    }
     let numbered = (1..).zip(points);
     numbered
         .map(|(n, point)| filled(&format!("prayer_points, number {n}"), Some(point), wrong))
@@ -281,6 +288,9 @@ fn check_readings(readings: Option<Vec<ReadingFields>>, wrong: &mut Vec<String>)
         wrong.push("readings: is missing".to_string());
         return Vec::new();
     };
+    if readings.is_empty() {
+        wrong.push("readings: is empty".to_string());
+    }
     let mut checked = Vec::new();
     for (n, reading) in (1..).zip(readings) {
         let book = filled(&format!("readings, number {n}, book"), reading.book, wrong);
@@ -371,6 +381,23 @@ Second.
         let undated = GOOD.replace("date: 2026-12-18\n", "");
         assert_eq!(problems(&undated), ["date: is missing"]);
         assert_eq!(check("go.md", true, &undated).unwrap().date, None);
+        // It would be saved over that day's devotional.
+        assert_eq!(
+            check("2026-12-18.md", true, &undated).unwrap_err(),
+            ["has a date as its name, but is under undated/"]
+        );
+    }
+
+    #[test]
+    fn empty_lists_are_named() {
+        let text = GOOD
+            .replace("prayer_points:\n  - Pray", "prayer_points: []")
+            .replace(
+                "readings:\n  - { book: Joshua, chapter: 1 }",
+                "readings: []",
+            );
+        let expected = ["prayer_points: is empty", "readings: is empty"];
+        assert_eq!(problems(&text), expected);
     }
 
     #[test]

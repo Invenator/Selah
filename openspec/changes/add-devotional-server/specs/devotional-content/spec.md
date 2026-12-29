@@ -53,6 +53,14 @@ The import tool SHALL check every file before loading any, and SHALL store one d
 - **WHEN** one file is missing a field
 - **THEN** the tool names the file and field, and loads nothing
 
+#### Scenario: Empty prayer points or readings
+- **WHEN** a file's `prayer_points` or `readings` list is empty
+- **THEN** the tool names the file and field, and loads nothing
+
+#### Scenario: An undated file named like a date
+- **WHEN** a file under `undated/` has a date as its name
+- **THEN** the tool names it and loads nothing, because it would replace that day's devotional
+
 ### Requirement: Ask before writing to another computer
 Before writing to a database that is not on the same computer, the import tool SHALL show its host and wait for a person to agree. It MUST NOT show the user name or password.
 
