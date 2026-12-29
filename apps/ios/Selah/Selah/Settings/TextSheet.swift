@@ -58,6 +58,7 @@ struct TextSheet: View {
                     }
                 }
             }
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // three cards share the width
             .padding(.top, 10)
         }
     }
