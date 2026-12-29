@@ -2,7 +2,7 @@
 
 Repo: https://github.com/Invenator/Selah
 
-Status: updated 2026-12-28. `crates/core`, the Android screens (Today, Past, Settings, Share), the iPhone Today screen and CI exist. `crates/domain`, `crates/import` and `crates/api` are planned for after the 2026-12-29 demo. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
+Status: updated 2026-12-28. `crates/core`, the screens on both phones (Today, Past, Settings, Share) and CI exist. `crates/domain`, `crates/import` and `crates/api` are planned for after the 2026-12-29 demo. Grows during development. Rationale for the stack lives in the Tech Stack Brief; this file is the source of truth once the repo exists.
 
 ## Summary
 
@@ -180,7 +180,7 @@ Public repo, so standard GitHub-hosted runners (macOS included) are free. Xcode 
 | Dec 27-29 | Shared core, devotional files and the Today screens for the sandbox app |
 | Dec 29, evening | Shown to the Pastor |
 | Dec 30-31 | Database, import tool and API |
-| Dec 30 - Jan 7 | Alerts, remaining iPhone screens, polish |
+| Dec 30 - Jan 7 | Alerts, polish |
 | Jan 8 | Private beta |
 
 Stage-by-stage status is in [ROADMAP.md](ROADMAP.md).

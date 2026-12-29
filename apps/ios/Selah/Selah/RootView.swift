@@ -27,6 +27,7 @@ struct RootView: View {
                     onOpenDay: open,
                     onOpenCalendar: { sheet = .calendar },
                     onOpenText: openText,
+                    onShare: share,
                     onReadPast: { tab = .past }
                 )
                 .navigationDestination(for: String.self, destination: reader)
@@ -57,6 +58,8 @@ struct RootView: View {
             switch sheet {
             case .calendar:
                 if let opened = past.opened { CalendarSheet(opened: opened, onPick: open) }
+            case .share(let date):
+                ShareSheet(date: date)
             case .text:
                 if let saved = settings.settings { TextSheet(settings: saved, onChange: settings.change) }
             }
@@ -68,7 +71,11 @@ struct RootView: View {
     }
 
     private func reader(_ date: String) -> some View {
-        ReaderScreen(date: date, textSize: settings.textSize, onOpenText: openText)
+        ReaderScreen(date: date, textSize: settings.textSize, onOpenText: openText, onShare: share)
+    }
+
+    private func share(_ date: String) {
+        sheet = .share(date)
     }
 
     private var openText: (() -> Void)? {
@@ -86,8 +93,9 @@ struct RootView: View {
     }
 }
 
-private enum Sheet: Identifiable {
+private enum Sheet: Identifiable, Hashable {
     case calendar, text
+    case share(String) // the date of the devotional to send
 
     var id: Self { self }
 }

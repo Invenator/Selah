@@ -10,10 +10,12 @@ struct TodayScreen: View {
     let onOpenCalendar: () -> Void
     // Nil until there are settings to change.
     let onOpenText: (() -> Void)?
+    let onShare: (String) -> Void
     let onReadPast: () -> Void
 
     var body: some View {
         page
+            .id(model.state.date) // a new day starts at the top, not where yesterday was left
             .navigationTitle("Today") // names the way back from the Reader
             .toolbar {
                 if #available(iOS 26, *) {
@@ -22,7 +24,12 @@ struct TodayScreen: View {
                     ToolbarItem(placement: .topBarLeading) { SelahName() }
                 }
                 TextButton(action: onOpenText)
+                ShareButton(action: share)
             }
+    }
+
+    private var share: (() -> Void)? {
+        if case .ready(let devotional) = model.state { { onShare(devotional.date) } } else { nil }
     }
 
     @ViewBuilder
