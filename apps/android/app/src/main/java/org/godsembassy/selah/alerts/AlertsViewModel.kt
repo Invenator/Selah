@@ -63,9 +63,11 @@ class AlertsViewModel(app: Application, private val kept: SavedStateHandle) : An
         if (Alerts.allowed(app)) notes.edit { putBoolean(ALLOWED_BEFORE, true) }
         viewModelScope.launch(storage) {
             try {
-                Reminder.update(app, SelahLibrary.get(app).settings())
+                val settings = SelahLibrary.get(app).settings()
+                DailyAlert.update(app, settings)
+                Reminder.update(app, settings)
             } catch (e: CoreException) {
-                Log.w("Selah", "Couldn't set the reminder", e)
+                Log.w("Selah", "Couldn't set the alerts", e)
             }
         }
     }

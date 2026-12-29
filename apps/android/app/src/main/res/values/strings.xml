@@ -58,14 +58,17 @@
     <string name="version">Version</string>
     <string name="version_beta">%1$s beta</string>
 
-    <!-- Settings: the personal reminder. The iPhone uses the same words. -->
+    <!-- Settings: the daily alert and the personal reminder. The iPhone uses the same words. -->
     <string name="settings_alerts">Alerts</string>
+    <string name="daily_alert">Daily alert</string>
+    <string name="daily_alert_title">Today\'s devotional is ready</string>
+    <string name="daily_alert_text">Take a few quiet minutes with God.</string>
     <string name="personal_reminder">Personal reminder</string>
     <string name="reminder_title">Time for your devotional</string>
     <string name="reminder_text">Your reminder to read today.</string>
     <string name="reminder_time">Time</string>
     <string name="reminder_time_title">Choose a time</string>
-    <string name="alerts_note">The reminder comes every day at the time you pick.</string>
+    <string name="alerts_note">The daily alert tells you at 5:30 AM that today\'s devotional is ready. The reminder comes every day at the time you pick.</string>
     <string name="alerts_refused">Notifications are off for Selah, so alerts stay off. To turn them on, allow notifications for Selah in Android Settings.</string>
     <string name="reminder_late">Your reminder may come late. To get it on time, allow \"Alarms &amp; reminders\" for Selah.</string>
     <string name="open_settings">Open Settings</string>

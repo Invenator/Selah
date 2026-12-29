@@ -11,7 +11,7 @@
 
 ## 3. Apps
 
-- [ ] 3.1 Android: Firebase, topic for the time zone, alert switch, personal reminder.
+- [x] 3.1 Android: Firebase, topic for the time zone, alert switch, personal reminder.
 - [x] 3.2 iPhone: daily alert from saved days, alert switch, personal reminder.
 - [x] 3.3 iPhone: the Welcome screen, and ask for permission after it and from Settings.
 - [ ] 3.4 Test one alert overnight on a sleeping Android phone and one offline on an iPhone.

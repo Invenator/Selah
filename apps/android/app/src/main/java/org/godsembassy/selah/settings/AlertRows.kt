@@ -42,14 +42,19 @@ class AlertActions(
     val onRefusedSeen: () -> Unit,
 )
 
-// The personal reminder and its time. A switch shows off while Android isn't allowing it,
+// The daily alert, the personal reminder and its time. A switch shows off while Android isn't allowing it,
 // whatever is saved.
 @Composable
 fun AlertRows(settings: Settings, alerts: AlertsUiState, actions: AlertActions) {
     val context = LocalContext.current
+    val dailyOn = settings.dailyAlert && AlertKind.Daily in alerts.allowed
     val reminderOn = settings.reminder && AlertKind.Reminder in alerts.allowed
     val time = LocalTime.of(settings.reminderHour.toInt(), settings.reminderMinute.toInt())
     Group(R.string.settings_alerts) {
+        SwitchRow(R.drawable.ic_bell, R.string.daily_alert, dailyOn) {
+            actions.onSwitch(AlertKind.Daily, it)
+        }
+        Hairline()
         SwitchRow(R.drawable.ic_alarm, R.string.personal_reminder, reminderOn) {
             actions.onSwitch(AlertKind.Reminder, it)
         }
