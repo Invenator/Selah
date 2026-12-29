@@ -3,7 +3,7 @@
 | File | What it is |
 | --- | --- |
 | `setup.yml` | Set up once per AWS account, by hand. Lets GitHub deploy without a stored AWS key, and emails you about abuse |
-| `api.yml` | The server and its public HTTPS address. GitHub deploys it |
+| `api.yml` | The server, its public HTTPS address, and the daily alert job. GitHub deploys it |
 
 GitHub deploys whenever a merge to `main` changes the server. To deploy by hand: **Actions > deploy-api > Run workflow**, on `main`. Never change the function in the AWS console, except to stop it.
 
@@ -21,6 +21,21 @@ No address, key or account number goes in this repo. Reasons for all of this: [d
 The `DATABASE_URL` secret must be there too. It is the address of the database the server reads.
 
 When `setup.yml` changes, open the `selah-setup` stack, choose **Update**, and upload the new file.
+
+## The daily alert job
+
+`selah-alerts` runs every 15 minutes and sends the 5:30 AM alert to the time zones where it has just turned 5:30, if that day has a devotional ([decision 0020](../../docs/decisions/0020-alert-job.md)).
+
+It needs two things. Until both are there, the deploy leaves it out and says so:
+
+1. The GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT`: the whole key file from **Firebase console > Project settings > Service accounts > Generate new private key**.
+2. A `selah-setup` stack made from the current `setup.yml`. To update an older one: **CloudFormation > `selah-setup` > Update stack > Make a direct update > Replace existing template > Upload**, keep the values, tick the IAM box, **Submit**, and wait for `UPDATE_COMPLETE`.
+
+Then run **Actions > deploy-api > Run workflow** on `main`, unless a merge has just deployed. AWS emails you if a run fails. The reason is in **CloudWatch > Log groups > `/aws/lambda/selah-alerts`**.
+
+To stop the alerts: **Amazon EventBridge > Rules > `selah-alerts` > Disable**. The next deploy that changes the job may turn it on again.
+
+To send one alert now, see `crates/api/README.md`.
 
 ## Find the server's address
 

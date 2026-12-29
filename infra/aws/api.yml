@@ -1,7 +1,7 @@
-# The API on AWS Lambda, with its public HTTPS address.
+# The API on AWS Lambda, with its public HTTPS address, and the timed job for the daily alert.
 # Deployed by .github/workflows/deploy-api.yml. Never edit the function in the AWS console.
 AWSTemplateFormatVersion: "2010-09-09"
-Description: Selah - the API that sends devotionals to phones
+Description: Selah - the API that sends devotionals to phones, and the daily alert job
 
 Parameters:
   BuildsBucket:
@@ -16,9 +16,19 @@ Parameters:
   MaxCopies:
     Type: String
     Description: The most copies of the server that can run at once. Empty means the account's own limit
+  AlertsBuildKey:
+    Type: String
+    # Only used when there is a Firebase key, and then the deploy sets it.
+    Default: none
+  FirebaseAccount:
+    Type: String
+    NoEcho: true
+    Default: ""
+    Description: The key the alert job uses to send through Firebase. Empty means no alert job
 
 Conditions:
   HasCap: !Not [!Equals [!Ref MaxCopies, ""]]
+  HasAlerts: !Not [!Equals [!Ref FirebaseAccount, ""]]
 
 Resources:
   Api:
@@ -63,6 +73,46 @@ Resources:
       Principal: "*"
       Action: lambda:InvokeFunction
       InvokedViaFunctionUrl: true
+
+  # Sends the 5:30 AM alert to the time zones where it has just turned 5:30.
+  AlertJob:
+    Type: AWS::Lambda::Function
+    Condition: HasAlerts
+    Properties:
+      FunctionName: selah-alerts
+      Runtime: provided.al2023
+      Architectures: [arm64]
+      Handler: bootstrap
+      Code:
+        S3Bucket: !Ref BuildsBucket
+        S3Key: !Ref AlertsBuildKey
+      Role: !Ref RoleArn
+      MemorySize: 256
+      Timeout: 60
+      Environment:
+        Variables:
+          DATABASE_URL: !Ref DatabaseUrl
+          FIREBASE_SERVICE_ACCOUNT: !Ref FirebaseAccount
+
+  # Every 15 minutes, on the quarter hour, because every time zone is that far apart.
+  AlertTimer:
+    Type: AWS::Events::Rule
+    Condition: HasAlerts
+    Properties:
+      Name: selah-alerts
+      ScheduleExpression: cron(0/15 * * * ? *)
+      Targets:
+        - Id: alert-job
+          Arn: !GetAtt AlertJob.Arn
+
+  AllowTimer:
+    Type: AWS::Lambda::Permission
+    Condition: HasAlerts
+    Properties:
+      FunctionName: !Ref AlertJob
+      Principal: events.amazonaws.com
+      Action: lambda:InvokeFunction
+      SourceArn: !GetAtt AlertTimer.Arn
 
 Outputs:
   ApiUrl:
