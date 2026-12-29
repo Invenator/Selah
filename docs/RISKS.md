@@ -6,7 +6,7 @@ One list of open risks for Selah. Impact and likelihood are High, Medium or Low,
 
 - A pull request that creates, changes or closes a risk updates this file.
 - A risk that needs work gets a GitHub issue, linked in the last column.
-- Review the list together once a week. Last updated: 2026-12-28. Next review: 2026-12-29.
+- Review the list together once a week. Last updated: 2026-12-29. Next review: 2026-12-29.
 - Never delete a row. Set its status to Closed.
 - The repo is public: no secrets or private details here.
 
@@ -30,6 +30,7 @@ One list of open risks for Selah. Impact and likelihood are High, Medium or Low,
 | N4 | No LICENSE file in a public repo (decision 0003 open) | Medium | High | Greatness | Choose Apache-2.0 or dual MIT/Apache-2.0 and add it. Does not cover devotional text (see R6) | Open | |
 | N5 | Android signing keys could be committed by mistake | High | Low | David | `apps/android/.gitignore` exists but lacks `*.jks` and `*.keystore`. The root `.gitignore` now blocks signing keys and Firebase files, and CI rejects tracked keystores | Mitigated | |
 | N6 | The name "Selah" is crowded in the stores and its availability is unchecked | Medium | Medium | Greatness | Check the App Store, Play and a domain before the Apple submission | Open | |
+| N19 | App Store Connect rejects the first iPhone upload. The privacy file (`PrivacyInfo.xcprivacy`) declares `UserDefaults` only, and the Release build also calls file timestamp and disk space functions from the Rust core's library | Medium | High | Greatness | Declare both, with reasons from Apple's list, before any TestFlight or App Store upload. Installs from Xcode are not affected | Open | [#75](https://github.com/Invenator/Selah/issues/75) |
 | N7 | A public Android launch needs a Play closed test of 12 testers for 14 days, then about 7 days of review | Medium | High | Greatness | Does not block the beta. Start the closed test early | Open | |
 | N8 | Apple and Google Play accounts wait for the church. AWS, Neon and Firebase were set up on 2026-12-28 (decision 0010) | High | Medium | Greatness | Ask the church for its registration papers and D-U-N-S number | Open | |
 | N9 | Owner split (Greatness: core and iOS, David: Android and API) was never confirmed by David | Low | Medium | Both | David finished his Android setup and the Android greeting app is merged (PR 8), so he is working to this split | Closed | |
