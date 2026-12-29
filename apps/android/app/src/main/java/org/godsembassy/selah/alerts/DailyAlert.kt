@@ -86,7 +86,12 @@ object DailyAlert {
         update(context, SelahLibrary.get(context).settings())
     }
 
-    fun arrived(context: Context, message: Map<String, String>) {
+    // `from` is the topic, or something else for a message sent to this phone alone, as in a test.
+    fun arrived(context: Context, message: Map<String, String>, from: String?) {
+        if (fromOldTopic(from, ZoneId.systemDefault().id)) {
+            update(context, SelahLibrary.get(context).settings()) // leaving it hasn't worked yet
+            return
+        }
         if (!Alerts.allowed(context, AlertKind.Daily)) return
         if (shouldShow(message, phoneToday(), SelahLibrary.get(context))) Alerts.show(context, AlertKind.Daily)
     }
@@ -101,6 +106,11 @@ object DailyAlert {
     private const val ID = "firebase-id"
 }
 
+// True for another time zone's topic. Its alert would come at the wrong hour, and use up the one
+// this date is allowed.
+fun fromOldTopic(from: String?, zone: String): Boolean =
+    from != null && from.startsWith("/topics/") && from != "/topics/" + alertTopic(zone)
+
 // The core checks the switch and the date, and lets each date through once.
 fun shouldShow(message: Map<String, String>, today: String, library: DevotionalLibraryInterface): Boolean {
     val date = message["date"]
@@ -111,7 +121,7 @@ fun shouldShow(message: Map<String, String>, today: String, library: DevotionalL
 // Firebase runs this when a message arrives, even when the app is closed, and never on the main
 // thread, so reading storage here is fine.
 class DailyAlertService : FirebaseMessagingService() {
-    override fun onMessageReceived(message: RemoteMessage) = logged { DailyAlert.arrived(this, message.data) }
+    override fun onMessageReceived(message: RemoteMessage) = logged { DailyAlert.arrived(this, message.data, message.from) }
 
     override fun onRegistered(installationId: String) = logged { DailyAlert.registered(this, installationId) }
 
