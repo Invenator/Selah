@@ -7,6 +7,8 @@ import OSLog
 final class SettingsModel {
     // Nil until they are read, or when they couldn't be. Pages then use the usual look.
     private(set) var settings: Settings?
+    // True once reading them has been tried, whether or not it worked.
+    private(set) var ready = false
 
     private var saving: Task<Void, Never>?
 
@@ -52,6 +54,7 @@ final class SettingsModel {
         } catch {
             Self.log.error("Couldn't read the settings: \(error)")
         }
+        ready = true
     }
 
     private nonisolated static let log = Logger(subsystem: "org.godsembassy.selah", category: "settings")

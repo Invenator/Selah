@@ -10,7 +10,7 @@ Date: 2026-12-28. Status: ACCEPTED.
 | Personal reminder | Time for your devotional | Your reminder to read today. |
 
 - Allowing notifications after Welcome turns the daily alert on.
-- Someone who first allows them later, by turning on one switch in Settings, gets only that one.
+- Someone who first allows them later, by turning on one switch in Settings, gets only that one. This also holds if iOS refuses first and they then allow it in the phone's settings.
 
 **Why:** the reminder comes every day, even on days with no devotional, so its words must not promise one. Someone who said "Not now" and later asks for an 8 PM reminder has not asked for an alert at 5:30 AM.
 
