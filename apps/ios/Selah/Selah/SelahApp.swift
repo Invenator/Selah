@@ -2,16 +2,26 @@ import SwiftUI
 
 @main
 struct SelahApp: App {
-    @State private var today = TodayModel()
+    @State private var sync: SyncModel
+    @State private var today: TodayModel
     @State private var past = PastModel()
     @State private var settings = SettingsModel()
     // Made as the app starts, so iOS can tell it about a tapped alert.
     private let alerts = AlertsModel.shared
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        let sync = SyncModel()
+        _sync = State(initialValue: sync)
+        _today = State(initialValue: TodayModel(sync: sync))
+    }
+
     var body: some Scene {
         WindowGroup {
-            RootView(today: today, past: past, settings: settings, alerts: alerts)
+            RootView(
+                today: today, past: past, settings: settings, alerts: alerts, sync: sync,
+                onRetryToday: retryToday
+            )
                 .onChange(of: settings.settings?.appearance) { _, chosen in chosen?.apply() }
                 .task { refresh() }
                 .onChange(of: scenePhase) {
@@ -30,6 +40,19 @@ struct SelahApp: App {
         settings.load()
         alerts.refresh()
         settings.settings?.appearance.apply() // a new window starts without it
+        sync.run(onNew: showNew)
+    }
+
+    private func retryToday() {
+        today.retry()
+        sync.run(byHand: true, onNew: showNew)
+    }
+
+    // The alerts are worked out from the saved days, so new days need new alerts.
+    private func showNew() async {
+        past.refresh()
+        alerts.refresh()
+        await today.reload()
     }
 }
 

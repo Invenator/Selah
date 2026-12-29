@@ -27,3 +27,6 @@ google-services.json
 GoogleService-Info.plist
 *service-account*.json
 *firebase-adminsdk*.json
+
+# The server's address, kept out of this public repo (decision 0010)
+/apps/api-url.txt

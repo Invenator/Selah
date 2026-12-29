@@ -12,6 +12,18 @@ actor SelahLibrary {
         try work(try open())
     }
 
+    // Fetches new and changed devotionals, and returns how many arrived. It can take 20 seconds,
+    // so it runs outside this actor: inside it, every page would wait. The core lets the pages
+    // read while a sync waits for the network.
+    nonisolated func sync(from server: URL) async throws -> Int {
+        let library = try await open()
+        return try await withCheckedThrowingContinuation { done in
+            DispatchQueue.global(qos: .userInitiated).async {
+                done.resume(with: Result { Int(try library.sync(apiUrl: server.absoluteString)) })
+            }
+        }
+    }
+
     private func open() throws -> DevotionalLibrary {
         if let library { return library }
         let folder = URL.applicationSupportDirectory
