@@ -23,5 +23,5 @@ Decisions 0008 (alerts), 0009 (saving ahead) and 0010 (accounts). Free Apple acc
 ## Risks / Trade-offs
 
 - [The job runs twice for one slot] → The app shows one alert per date.
-- [A phone joins two topics after a time zone change] → The app leaves the old topic and shows one alert per date.
+- [A phone joins two topics after a time zone change] → The app leaves the old topic, ignores anything still sent to it, and shows one alert per date.
 - [Android delays the personal reminder] → Ask for "Alarms & reminders" when someone sets one.
