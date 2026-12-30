@@ -85,6 +85,7 @@ Each clone and worktree needs its own copy of the file.
    cargo install cargo-ndk
    ```
 4. Open `apps/android` (not the repo root) in Android Studio and press Run. Gradle builds the Rust core and the Kotlin bindings automatically.
+5. Every APK you build is also copied to `apps/android/apks/`, named by date and time. Git ignores that folder. Android Studio's Run button is skipped, because its APK only installs from a computer.
 
 Note: Gradle calls cargo at `~/.cargo/bin/cargo`, so Rust must be installed with rustup.
 
