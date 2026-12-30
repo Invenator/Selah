@@ -30,3 +30,7 @@ GoogleService-Info.plist
 
 # The server's address, kept out of this public repo (decision 0010)
 /apps/api-url.txt
+
+# Android app files we build and keep on our own machines
+/apps/android/apks/
+*.apk
