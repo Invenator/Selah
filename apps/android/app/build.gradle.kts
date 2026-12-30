@@ -1,3 +1,6 @@
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -120,5 +123,24 @@ androidComponents {
     onVariants { variant ->
         variant.sources.jniLibs?.addStaticSourceDirectory(rustOut.absolutePath)
         variant.sources.java?.addStaticSourceDirectory(bindingsOut.absolutePath)
+    }
+}
+
+// Keeps a copy of every APK built here in apps/android/apks/, which Git ignores
+// Android Studio's Run button makes a test-only APK that a phone won't install from a file, so skip it
+val forStudioRun = providers.gradleProperty("android.injected.testOnly").isPresent
+(if (forStudioRun) emptyList() else listOf("Debug", "Release")).forEach { type ->
+    // Local values: Gradle's configuration cache refuses a step that reads the script's own
+    val keptApks = rootProject.file("apks")
+    val built = layout.buildDirectory.dir("outputs/apk/${type.lowercase()}")
+    tasks.matching { it.name == "package$type" }.configureEach {
+        // doLast runs only when packaging worked, so a failed build copies nothing
+        doLast {
+            val time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmmss"))
+            keptApks.mkdirs()
+            built.get().asFile.listFiles().orEmpty()
+                .filter { it.extension == "apk" }
+                .forEach { it.copyTo(keptApks.resolve("Selah-$time-${it.name}"), overwrite = true) }
+        }
     }
 }
